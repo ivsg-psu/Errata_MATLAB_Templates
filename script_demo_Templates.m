@@ -680,22 +680,20 @@ ith_repo = 0;
 ith_repo = ith_repo+1;
 dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary';
 dependencySubfolders{ith_repo} = {'Functions','Data'};
+dependencyInstallRootName{ith_repo} = 'PathClass';
+dependencySubdependencyRootNames{ith_repo} = {'DebugTools','GPSClass'}; 
 
 ith_repo = ith_repo+1;
 dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/PathPlanning_PathTools_GetUserInputPath';
 dependencySubfolders{ith_repo} = {''};
+dependencyInstallRootName{ith_repo} = 'GetUserInputPath';
+dependencySubdependencyRootNames{ith_repo} = {}; 
 
 ith_repo = ith_repo+1;
 dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/FieldDataCollection_VisualizingFieldData_PlotRoad';
 dependencySubfolders{ith_repo} = {'Functions','Data'};
-
-% ith_repo = ith_repo+1;
-% dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/PathPlanning_GeomTools_GeomClassLibrary';
-% dependencySubfolders{ith_repo} = {'Functions','Data'};
-
-% ith_repo = ith_repo+1;
-% dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/PathPlanning_MapTools_MapGenClassLibrary';
-% dependencySubfolders{ith_repo} = {'Functions','testFixtures','GridMapGen'};
+dependencyInstallRootName{ith_repo} = 'PlotRoad';
+dependencySubdependencyRootNames{ith_repo} = {}; %#ok<NASGU>
 
 
 % Check if prior installs exist
@@ -763,14 +761,13 @@ end
 
 % Add this function's folders to the path
 this_project_folders = {...
-	'Functions','Data'};
+	'Functions','Data', 'Assignments', 'Submissions'};
 fprintf(1,'\tAdding this project folders to the path: \n');
 for ith_folder = 1:length(this_project_folders)
 	thisFolder = this_project_folders{ith_folder};
 	fprintf(1,'\t\tAdding subfolder: %s\n',thisFolder);
 end
 fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
-
 
 
 %% Set environment flags for input checking in Laps library
@@ -795,8 +792,6 @@ setenv('MATLABFLAG_PLOTROAD_REFERENCE_ALTITUDE','344.189');
 setenv('MATLABFLAG_PLOTROAD_ALIGNMATLABLLAPLOTTINGIMAGES_LAT','-0.0000008');
 setenv('MATLABFLAG_PLOTROAD_ALIGNMATLABLLAPLOTTINGIMAGES_LON','0.0000054');
 
-
-
 %% Set up warnings
 thisVersion = version('-release');
 thisVersionYear = str2double(thisVersion(1:4));
@@ -810,7 +805,7 @@ if ~strcmpi(thisVersion,'2025b')
 	if thisVersionYear<2025
 		warning('Expected release versions 2025a or 2025b, but found older release %s instead.',thisVersion);
 		fcn_DebugTools_cprintf('*red','Many errors may be introduced by using an older MATLAB version.\n Students using out-of-date versions are far more likely to face additional challenges in completing assignments.\n');
-    elseif thisVersionYear>2025
+	else
 		warning('Expected release versions 2025a or 2025b, but found newer release %s instead.',thisVersion);
 		fcn_DebugTools_cprintf('*red','Newer versions have not been tested yet but should work.\nStudents are asked to report any code discrepancies so that the code can remain up-to-date!.\n');
 	end
@@ -838,15 +833,15 @@ if contains(thisPath,'-')
 end
 
 
-% %% Create Submissions folder
-% if ~exist(fullfile(pwd,'Submissions'),'dir')
-% 	mkdir('Submissions');
-% end
-% 
-% %% Create StudentWork folder
-% if ~exist(fullfile(pwd,'StudentWork'),'dir')
-% 	mkdir('StudentWork');
-% end
+%% Create Submissions folder
+if ~exist(fullfile(pwd,'Submissions'),'dir')
+	mkdir('Submissions');
+end
+
+%% Create StudentWork folder
+if ~exist(fullfile(pwd,'StudentWork'),'dir')
+	mkdir('StudentWork');
+end
 
 end % Ends fcn_INTERNAL_setupWorkspace
 
