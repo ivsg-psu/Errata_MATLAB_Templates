@@ -234,12 +234,13 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
 
-### 2026_11_29 (in progress): Template v1.0
+### 2026_11_29 (in progress): Template v1.0 and v1.1
 
 * The repo is now a runnable skeleton, named Templates, in place of the Laps example. The Laps functions and images were removed; the Laps repo is the full worked example.
 * Demo script: settings each repo changes are gathered in "EDIT HERE" sections; the install code is one verbatim "IVSG BOOTSTRAP" block; the expected MATLAB release is a setting; class-repo folders are switched on by FlagClassRepo; settings for installed libraries are shown commented out.
 * One example function and test pair: fcn_Templates_calculatePathLength.
 * Each template file carries a version line.
+* Bootstrap v1.1 (main demo v1.1): the demo script prints the repo's direct and indirect dependencies before installing, read from DependencySubdependencyRootNames. Taken from the Laps repo, the first repo moved to the template.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
