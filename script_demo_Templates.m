@@ -8,7 +8,7 @@
 % If you have questions or comments, please contact Sean Brennan at
 % sbrennan@psu.edu
 %
-% IVSG template: main demo v1.0 (2026-11-29)
+% IVSG template: main demo v1.1 (2026-11-29)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -42,6 +42,8 @@
 %   %   % alignment) are shown commented out, to uncomment only to override
 %   % * Laps functions replaced by one small example pair:
 %   %   % fcn_Templates_calculatePathLength and its test script
+%   % * Bootstrap v1.1: prints the repo's direct and indirect
+%   %   % dependencies before installing (taken from the Laps repo)
 
 % TO-DO:
 %
@@ -196,7 +198,7 @@ fprintf(1,'Fast mode gives the same answer: %.1f\n', totalLengthFast);
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-%% IVSG BOOTSTRAP v1.0 (2026-11-29) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.1 (2026-11-29) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copy this block verbatim from Errata_MATLAB_Templates. Do not edit it:
 % everything a repo changes is in "Settings for this repo (EDIT HERE)" at
 % the top of this file. A newer version of this block is copied over the
@@ -292,6 +294,29 @@ function fcn_INTERNAL_setupWorkspace(repoSettings)
 dependencyURLs = repoSettings.DependencyURLs;
 dependencySubfolders = repoSettings.DependencySubfolders;
 dependencyInstallRootName = repoSettings.DependencyInstallRootNames;
+dependencySubdependencyRootNames = repoSettings.DependencySubdependencyRootNames;
+
+% Collect all the dependencies together in one list, and print them
+directDependencies = {};
+indirectDependencies = {};
+for jth_repo = 1:length(dependencyURLs)
+	directDependencies = unique([directDependencies; dependencyInstallRootName{jth_repo}], 'stable');
+	indirectDependencies = unique([indirectDependencies; dependencySubdependencyRootNames{jth_repo}(:)], 'stable');
+end
+indirectDependencies = unique([indirectDependencies; directDependencies]);
+
+fprintf(1,'This %s repo has the following direct dependencies:\n',repoSettings.RepoShortName);
+if isempty(directDependencies)
+	fprintf(1,'\t(none besides DebugTools)\n');
+else
+	fprintf(1,'\t%s\n', directDependencies{:});
+end
+fprintf(1,'This %s repo has the following indirect dependencies:\n',repoSettings.RepoShortName);
+if isempty(indirectDependencies)
+	fprintf(1,'\t(none besides DebugTools)\n');
+else
+	fprintf(1,'\t%s\n', indirectDependencies{:});
+end
 
 % Check if prior installs exist
 [flag_previousDebugFound, func_handle_addSubdirectoriesToPath, func_handle_autoInstallReposDebug, func_handle_isThisComputerOnline] = fcn_INTERNAL_checkForPriorDebugInstall;
@@ -431,4 +456,4 @@ end
 
 end % Ends fcn_INTERNAL_setupWorkspace
 
-%% IVSG BOOTSTRAP v1.0 (2026-11-29) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.1 (2026-11-29) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
