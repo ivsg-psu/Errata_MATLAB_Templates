@@ -1,21 +1,22 @@
 # Templates   (project code KT)
 <!-- Kit v0.9 (DRAFT), roles per KIT-D029. Made from Claude_BrennanStarterKit profiles: core, matlab on 2026-12-06. Fill in every <...>; delete sections that don't apply. Keep under ~100 lines: this file loads in every session in this repo. -->
 
-**Owner: Sean Brennan (sbrennan@psu.edu)**   <!-- The repo owner (KIT-D029): creates branches, merges into main, approves exceptions, deletions and copies between repos. Skills say "the repo owner" and mean this person. -->
+**Owner: Sean Brennan (sbrennan@psu.edu)**   <!-- The repo owner (KIT-D029): merges into main, approves exceptions, deletions and copies between repos. In this repo Claude creates its own claude/ branches (D004). Skills say "the repo owner" and mean this person. -->
 
 **Session marker: 📋 Templates**   <!-- One icon per project, from the list in the kit README; no two projects share one (KIT-D022). Every message starts with it, then the time. A second session on this project at the same time adds its role: 📋 Templates·UI. -->
 
 **This file and `Documents/Claude/` are this project's rules and record.** Nothing else holds project rules (no copies in a Claude app project, no stray how-we-work files). If another document disagrees with this one, say so to the user.
 
 ## Never open   <!-- KIT-D042. Files and folders Claude must never read, search, copy or check, even when asked indirectly. Each line here ALSO gets deny rules in .claude/settings.json, so Claude Code enforces it: "Read(/<path>)" and "Edit(/<path>)" (a single leading / means "from the repo root"; use /<folder>/** for a whole folder). The deny rules stop Claude's file tools and common shell reads (cat, type); the rule in the global CLAUDE.md covers everything else (scripts, MATLAB). Delete this section only if the repo has no such files. -->
-- <path from the repo root>: <why, in a few words: e.g. access codes; student data>
+- (none: a public template repo; DRAFT, Sean to confirm, Q009)
 
 ## Git
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json; .claude/settings.owner-commits.json is the kit's copy of the "owner commits" version. add_kit_to_repo.ps1 -GitMode owner already used it; to switch to owner commits later, the repo owner copies it over settings.json. Details: skill git-workflow. -->
-- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) `LargeData/` is backed up by the repo owner, by hand: <where>; Claude reminds them after major data changes and weekly.
+- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) This repo has no `LargeData/` (the template only shows the folder in `.gitignore`), so there is nothing to back up.
+- Claude creates its own `claude/<date>-<topic>` branches from `origin/main` (D004), commits and pushes them; Sean merges (D003).
 
 ## Purpose
-<2–3 sentences: what this repo does, for whom.>
+The IVSG template for MATLAB code repos, used by hundreds of other repos. It sets how every repo's functions, test scripts, demo, data and install look, and its style. It is itself a small working repo: its demo runs, installs DebugTools, and its one example function passes its tests. New repos are copied from it; existing repos move to its newer versions (skill `repo-migration`). The kit's skill `matlab-ivsg-style` names this repo as the source of truth.
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (handoff and queue are printed at session start by the hook in `.claude/settings.json`).
@@ -24,25 +25,38 @@
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- <how to run the demo>
-- <how to run the full test suite>
-- <any rebuild / batch command>
+- Demo: `script_demo_Templates` from the repo root (first run downloads DebugTools into `Utilities/`). Claude runs it hidden: `matlab -batch "claudeRun_demoTemplates" -sd "<Project_Templates>\scratch"`; a first run from an empty `Utilities`: `claudeRun_firstRunTemplates` (same folder).
+- Tests: `script_test_fcn_Templates_calculatePathLength` (the only function). Bootstrap's own functions (no network): `claudeRun_testBootstrapV13` in `<Project_Templates>\scratch`.
+- Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
-- <folder>: <what's in it>
+- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_05). Never edited here; the installer also copies itself in at each install.
+- `dependencies.json` (root): the repo's direct dependencies; `[]` here (bootstrap v1.3).
+- `Documents/ExampleTemplatePowerpoint.pptx`, `Documents/Documentation_Templates_template.md`: templates for slides and design docs.
+- `Images/`: README images (`README_IMAGES.md` only for now).
 
 ## Single sources ("one list in one place")
-- <what list>: <the one function or file that holds it, and its EDIT HERE block>   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
+- The IVSG BOOTSTRAP block: `script_demo_Templates.m`, from its BEGIN line to its END line (now v1.3). Every repo copies it verbatim; it is changed only here, as a new version, with the version in its BEGIN/END lines, the demo's history and README "Release notes".
+- A repo's own settings: the demo's two "EDIT HERE" sections. Its dependencies: `dependencies.json`.
+- Template versions: the `IVSG template: <kind> vX.Y (date)` line in each template file.
 
 ## Conventions for this repo
-- Units and coordinates: <e.g. meters; x forward, y left, z up>
-- <anything else that differs from the global rules>
+- Units: none fixed (the example function's paths are unitless).
+- A change to the template is a change to hundreds of repos: every bootstrap change gets a new version number, a test that needs no network, an end-to-end demo run and a first run from an empty `Utilities` before it is merged.
+- Other repos ask for template changes by change request in `Documents/Claude/requests/`; at session start each one without a `Taken:` line becomes a W-item.
 
 ## Related repos
-- <repo>: <how this one depends on it>; change requests go to `<that repo>\Documents\Claude\requests\` (KIT-D049)
+- DebugTools (`ivsg-psu/Errata_Tutorials_DebugTools`): the installer copy in `Installer/` and the `fcn_DebugTools_*` functions the bootstrap calls; it sends bootstrap change requests here. Change requests go to `<that repo>\Documents\Claude\requests\` (KIT-D049). Its path on this computer is not yet in `CLAUDE.local.md`.
+- Every IVSG MATLAB repo: copies the bootstrap block and layout from here; each moves to a new version in its own session.
+- Laps (`ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps`): the full worked example of the template.
+- The kit (Claude_BrennanStarterKit): skills `matlab-ivsg-style` and `repo-migration` describe this template and must match it (W007).
 
 ## Glossary
-- <term>: <meaning in this project>
+- Bootstrap: the install block at the end of every repo's demo script (IVSG BOOTSTRAP vX.Y).
+- `Utilities/`: where libraries are installed, one folder per release (`DebugTools_2026_12_05`); never committed.
+- Release folder date: newest is picked by the date in the name (a letter after it, `2026_12_04b`, is newer), never by alphabetical order.
 
 ## Gotchas
-- <one line each, with its L- or D-ID>
+- The bootstrap's functions are local functions of the demo script, so a test pulls their code out of the demo; match `^function` at line start, or the `%% function <name>` comment above it is taken instead (2026-12-06, W001 test).
+- `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
+- The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).
