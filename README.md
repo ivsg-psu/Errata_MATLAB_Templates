@@ -104,6 +104,7 @@ To get a local copy up and running follow these simple steps.
 
 The following are the top level directories within the repository:
 <ul>
+ <li>/DemoScripts folder: Demo scripts, named script_demo_&lt;Repo&gt;_&lt;topic&gt;, that show the functions at work; the demo script's menu runs them. They are not functions and have no test scripts. Purpose and rules: Documents/Documentation_Templates_DemoScripts.md.</li>
  <li>/Data folder: Small data files used by the library, with README_DATA.md describing them. Large data does not go here (see /LargeData).</li>
  <li>/Documents folder: Descriptions of the functionality and usage of the functions and scripts in the repository.</li>
  <li>/Functions folder: All functions of the library, each named fcn_&lt;Repo&gt;_&lt;verbNoun&gt; and each with a test script named script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.</li>
@@ -249,6 +250,17 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+### 2026_12_06b (in progress): Template v1.4
+
+* New folder DemoScripts, beside Functions, for demo scripts (see <a href="#directories">Directories</a>), with two examples. The demo script opens with a menu that runs them. To move a repo to v1.4: add the folder and `'DemoScripts'` to ProjectFolders, move any demo scripts into it, and add `Data/answersSoFar_*.mat` to .gitignore.
+
+File versions in release v1.4 (only the changes from v1.3; the rest as listed under v1.3):
+
+| File | Version line |
+|---|---|
+| Demo script (script_demo_&lt;Repo&gt;.m), with IVSG BOOTSTRAP v1.3 | main demo v1.4 (2026-12-06) |
+| Demo scripts (DemoScripts/script_demo_&lt;Repo&gt;_&lt;topic&gt;.m), new | demo script v1.0 (2026-12-06) |
 
 ### 2026_12_06 (in progress): Template v1.3
 

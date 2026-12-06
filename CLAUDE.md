@@ -14,6 +14,7 @@
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json; .claude/settings.owner-commits.json is the kit's copy of the "owner commits" version. add_kit_to_repo.ps1 -GitMode owner already used it; to switch to owner commits later, the repo owner copies it over settings.json. Details: skill git-workflow. -->
 - File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) This repo has no `LargeData/` (the template only shows the folder in `.gitignore`), so there is nothing to back up.
 - Claude creates its own `claude/<date>-<topic>` branches from `origin/main` (D004), commits and pushes them; Sean merges (D003).
+- Bookkeeping only (records in `Documents/Claude/`, no significant code): commit on the current `claude/` branch and do not ask Sean to merge; it goes in with the next code work (L002).
 
 ## Purpose
 The IVSG template for MATLAB code repos, used by hundreds of other repos. It sets how every repo's functions, test scripts, demo, data and install look, and its style. It is itself a small working repo: its demo runs, installs DebugTools, and its one example function passes its tests. New repos are copied from it; existing repos move to its newer versions (skill `repo-migration`). The kit's skill `matlab-ivsg-style` names this repo as the source of truth.
@@ -26,11 +27,12 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 
 ## Commands
 - Demo: `script_demo_Templates` from the repo root (first run downloads DebugTools into `Utilities/`). Claude runs it hidden: `matlab -batch "claudeRun_demoTemplates" -sd "<Project_Templates>\scratch"`; a first run from an empty `Utilities`: `claudeRun_firstRunTemplates` (same folder).
-- Tests: `script_test_fcn_Templates_calculatePathLength` (the only function). Bootstrap's own functions (no network): `claudeRun_testBootstrapV13` in `<Project_Templates>\scratch`.
+- Tests: `script_test_fcn_Templates_calculatePathLength` (the only function). Demo, demo scripts and every menu entry, hidden: `claudeRun_testDemoScriptsTemplates` in `<Project_Templates>\scratch` (the menu itself is skipped under `-batch`). Bootstrap's own functions (no network): `claudeRun_testBootstrapV13` in `<Project_Templates>\scratch`.
 - Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
 - `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_05). Never edited here; the installer also copies itself in at each install.
+- `DemoScripts/`: demo scripts (`script_demo_Templates_<topic>.m`), run by the demo's menu; no test pairs. Purpose and rules: `Documents/Documentation_Templates_DemoScripts.md`.
 - `dependencies.json` (root): the repo's direct dependencies; `[]` here (bootstrap v1.3).
 - `Documents/ExampleTemplatePowerpoint.pptx`, `Documents/Documentation_Templates_template.md`: templates for slides and design docs.
 - `Images/`: README images (`README_IMAGES.md` only for now).
@@ -60,3 +62,4 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - The bootstrap's functions are local functions of the demo script, so a test pulls their code out of the demo; match `^function` at line start, or the `%% function <name>` comment above it is taken instead (2026-12-06, W001 test).
 - `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
 - The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).
+- Times in messages, the git log and commit-file names: read the clock before writing them. Within 5 minutes of the true time is good enough and needs no slip report: the times are for ordering messages against other sessions' work and for pointing back to a message (L003). Off by more: correct it and say so.
