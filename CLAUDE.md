@@ -61,3 +61,4 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - The bootstrap's functions are local functions of the demo script, so a test pulls their code out of the demo; match `^function` at line start, or the `%% function <name>` comment above it is taken instead (2026-12-06, W001 test).
 - `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
 - The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).
+- Times in the git log and commit-file names: read the clock right before writing them, never carry a time forward; guessed times ran 1-2 minutes ahead three times on 2026-12-06.
