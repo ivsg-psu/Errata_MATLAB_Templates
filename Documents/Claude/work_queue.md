@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q011 · S001 · W009 · D008 · T001 · B001 · L002 · R001
+Next IDs: Q013 · S001 · W009 · D010 · T001 · B001 · L002 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -8,8 +8,7 @@ Next IDs: Q011 · S001 · W009 · D008 · T001 · B001 · L002 · R001
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- W007 [P3] Kit fix to propose at the weekly review: skill `matlab-ivsg-style` says "Source of truth: the Errata_MATLAB_Templates repo (template v1.2)"; the template is v1.3, and `dependencies.json` (bootstrap v1.3) is not in the skill's §1 ("short name, dependencies" in EDIT HERE) or in skill `repo-migration`; nor is the per-repo `IVSG template release` line (D007) in SHOULD 3 — done when: both skills name v1.3, `dependencies.json` and the release line
-- W006 [P3] Kit fix to propose at the weekly review: who creates `claude/` branches. D004 says Claude (as skill `git-workflow` §3); the comment on `CLAUDE.md`'s Owner line ("creates branches") and skill `matlab-ivsg-style` §7 ("a `claude/` branch the owner made") say the owner — done when: the kit says one thing in all three — links: D004
+- (none; W006 is in Blocked, waiting on the kit)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -22,14 +21,17 @@ Next IDs: Q011 · S001 · W009 · D008 · T001 · B001 · L002 · R001
 - 
 
 ## Blocked
-- 
+- W006 [P3] **Waiting on the kit** (Claude_BrennanStarterKit): two change requests, written 2026-12-06 10:57 — **still open: closed only when Sean confirms both were passed to the kit agent and fixed** (Sean, 10:55: "Do not close out this question yet… We'll close it out once I can confirm that the issue has been passed along and fixed.")
+  - Request A, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06.md`: the kit's skills disagree on who creates `claude/` branches. `git-workflow` §3 says Claude (as D004 here); `matlab-ivsg-style` Roles and §7 and the `CLAUDE.md` template's Owner comment say the owner. The general rule is Sean's call ("Claude creates branches for now, but this is a test situation", 03:37). Done when: the kit says one thing in all places. — links: D004, Q008
+  - Request B, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_b.md`: skills `matlab-ivsg-style` and `repo-migration` still describe template v1.2: no `dependencies.json`, no `IVSG template release` line. Done when: both name v1.3, `dependencies.json` and the release line. — links: D002, D007 (this was W007, merged in at Sean's suggestion, 10:57)
+  - Where the requests go: both stay in `requests_out`; **Sean hands them to the kit session himself** (D009, Q012: B, 11:09). Nothing written in the kit repo.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
 - 
 
 ## Parked / Someday
-- W006 and W007 parked by Sean, 2026-12-06 03:37: W006 "Claude creates branches for now, but this is a test situation. So far, it's working ok." W007 "We can update that later." (Both items stay in Next with their full text.)
+- (none; W006 and W007, parked at 03:37, became kit change requests at 10:57: see W006 in Blocked)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -37,6 +39,7 @@ Next IDs: Q011 · S001 · W009 · D008 · T001 · B001 · L002 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-06 W007: merged into W006 (Sean, 10:57: "Suggest just for clarity that we just merge these two W items"); its kit request is W006's request B. Not fixed yet: tracked under W006.
 - 2026-12-06 W008 (Q010: A, D007): `function v1.0` line in the example function, `IVSG template release: v1.3` line in the demo header, two-level versions and the v1.3 file-version table in README. Tests 03:30: `script_test_fcn_Templates_calculatePathLength` ran to the end (DEMO, TEST, FAST cases); Code Analyzer 0 messages on both changed `.m` files.
 - 2026-12-06 W004: CLAUDE.md filled in, merged ad03723 (PR #8); Never open: none (D005).
 - 2026-12-06 W005 (Q004: A, 02:48): first run of the demo from an empty `Utilities` PASSED (02:49, `Project_Templates\scratch\claudeRun_firstRunTemplates.m`, separate hidden MATLAB, 7 s): the committed `Installer/` copy downloaded DebugTools_2026_12_05 (installedFrom.txt written), the demo ran to the end, `fcn_DebugTools_cleanPath` on the path; the installer's copy-itself-into-`Installer/` step left the file unchanged, so the committed copy matches the release byte for byte. Temp copy removed.
