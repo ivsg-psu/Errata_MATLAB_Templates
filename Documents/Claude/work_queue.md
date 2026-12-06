@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q010 · S001 · W009 · D006 · T001 · B001 · L002 · R001
+Next IDs: Q010 · S001 · W009 · D007 · T001 · B001 · L002 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -16,7 +16,7 @@ Next IDs: Q010 · S001 · W009 · D006 · T001 · B001 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q002 (2026-12-06 02:16) Offline first run with no DebugTools installed: accept that it now ends in the installer's own error ("connect and run again, or copy a whole Utilities folder…") in place of the bootstrap's? A: accept (recommended; same outcome, clearer message; what v1.3 does now); B: keep a bootstrap-side message before calling the installer.
+- (none)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
