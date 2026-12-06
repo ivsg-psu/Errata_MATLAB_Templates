@@ -3,8 +3,8 @@ Was doing: template v1.4: DemoScripts folder and menu (W009), demo rules and exe
 Files touched (uncommitted): none after this branch's commit
 Running now: nothing
 Next step: W016 when DebugTools' next release is out (rerun the release check; confirm DemoScripts is accepted). W010 (menu details) after DebugTools answers W011. Debugging the demos with Sean (style guidance into section 3 of `Documents/Documentation_Templates_DemoScripts.md`).
-Open questions: Q014 (where the DebugTools menu request goes, W011).
-Waiting on the user: T001 (demos 1, 2 not yet reported); Q014; W006 confirmation once the kit fixes land (requests in `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\`, Sean hands them over, D009).
+Open questions: none. (Q014 closed 15:14, D014: Sean already gave the DebugTools request to DebugTools by path; in process there.)
+Waiting on the user: T001 (demos 1, 2 not yet reported); W006 confirmation once the kit fixes land (requests A-D in `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\`, Sean hands them over, D009; the kit has other items ahead of them, 15:02). Request D (L005) asks the kit for one walled-off, low-friction process so requests land in the other repo without a hand-off.
 Gotchas found this session: in `CLAUDE.md`, Gotchas section. `input()` cannot run under `matlab -batch`, so the demo builds its menu but skips showing it there; the test runs each entry's text instead. Demo figures wait with `waitforbuttonpress`, but under `-batch` or when hidden they pause 5 s instead (skipped by `pause('off')` in tests). The release check (DebugTools_2026_12_05) crashes on `dependencies.json` = `[]`; fixed in DebugTools' next release (D012).
 Commit message ready: none pending (the last file, `C:\Users\snb10\Desktop\Claude\Project_Templates\commits\Templates\commit_message_Templates_2026_12_06_1441_PASTE_THIS.txt`, was used for d12ec5c on `claude/2026-12-06-records`)
 Context not carried over: none

@@ -72,3 +72,13 @@ Affects: `script_demo_Templates.m` (EDIT HERE comment; history entry).
 "Item 1.2 has already been fixed in debug tools. And the fix should show up in the next release. ... Question 016C": no change request for the release check's crash on `dependencies.json` = `[]` (line 691 of `fcn_DebugTools_testRepoForRelease`, DebugTools_2026_12_05). ← Q016
 Why: already fixed in DebugTools, coming in its next release.
 Affects: W016 (rerun the release check on that release, to confirm `DemoScripts/` is accepted).
+
+## D013 · 2026-12-06 15:02 ET · Sean Brennan
+"Q014 (A)": the DebugTools request (`from_Templates_2026-12-06_c.md`, W011) goes into the DebugTools repo's `Documents\Claude\requests\`, copied there by Claude; the DebugTools repo becomes an approved folder on this computer, read plus writing change requests only (KIT-D049). ← Q014
+Why: the DebugTools session checks that folder at start, so nothing depends on Sean carrying files by hand.
+Affects: W011; `CLAUDE.local.md` approved folders and `CLAUDE.md` Related repos once Sean gives the repo's path (asked 15:03).
+
+## D014 · 2026-12-06 15:14 ET · Sean Brennan
+Supersedes D013. "I think there was some confusion. On my part. When the option was given to pass requests by path, I assumed that I would take the path given here and share it with the other agent, where they could perform a read. I've already done that with debug tools, and the issue is already in process.": the DebugTools request (`from_Templates_2026-12-06_c.md`) was delivered by Sean, by path, and DebugTools is working on it. Claude copies nothing; the DebugTools path is not added. ← Q014 (closed)
+Why: already done. Sean added: "A clear issue with this approach, however, is that if I forget to do the pass off, then there's no record in the other repo that a request exists." The general fix is kit request D (W006, L005).
+Affects: W011 (waiting on DebugTools, delivered); W006 request D.
