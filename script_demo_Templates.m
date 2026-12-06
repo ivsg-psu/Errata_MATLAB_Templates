@@ -101,6 +101,8 @@
 %   %   % demo of several steps, each drawn in the figure (distance at each
 %   %   % point, half the total, the segment it falls in, the point, a
 %   %   % check of both halves)
+%   % * Three more demos in the same style, on other topics (W014):
+%   %   % script_demo_Templates_resamplePath, _smoothSignal and _closestPoint
 
 % TO-DO:
 %
@@ -232,6 +234,9 @@ demoList = {
 	'script_demo_Templates_measurePath', 'Measure a path, then close it into a loop', 'about 15 s';
 	'script_demo_Templates_fastMode',    'Fast mode gives the same answer, in less time', 'about 10 s';
 	'script_demo_Templates_findHalfway', 'Find the point halfway along a path',       'about 15 s';
+	'script_demo_Templates_resamplePath', 'Resample a path to evenly spaced points',  'about 10 s';
+	'script_demo_Templates_smoothSignal', 'Smooth a noisy signal with a moving average', 'about 15 s';
+	'script_demo_Templates_closestPoint', 'Find the point on a path closest to a given point', 'about 15 s';
 	};
 
 if flagShowDemoMenu

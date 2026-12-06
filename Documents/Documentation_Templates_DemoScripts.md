@@ -65,6 +65,9 @@ Standard practice for every demo (Sean Brennan, 2026-12-06 12:41). The two examp
 | `DemoScripts/script_demo_Templates_measurePath.m` | the length of a path, then the same path closed into a loop | goal; setup (4 points); each segment's length in turn; the distance along the path, `s`, at each point; the closing segment (`IsClosed=true`); summary |
 | `DemoScripts/script_demo_Templates_fastMode.m` | fast mode (`FigNum=-1`) gives the same answer, in less time | goal; setup (one path, 1000 calls each way); the same answer both ways; time per call with checks on (a bar); time per call in fast mode (a second bar); summary |
 | `DemoScripts/script_demo_Templates_findHalfway.m` | the point halfway along a path, by distance | goal; setup (4 points, segments of different lengths); `s` at each point; half the total, and the segment it falls in (highlighted); the point, by going the rest of the way along that segment (a star); a check, measuring both halves (two colors); summary |
+| `DemoScripts/script_demo_Templates_resamplePath.m` | resampling a path to points evenly spaced along it | goal; setup (4 unevenly spaced points); `s` at each point; new points every 2 units of `s`, by interpolating x and y in `s`; a check: the straight gap across a corner is shorter (red); summary |
+| `DemoScripts/script_demo_Templates_smoothSignal.m` | smoothing a noisy signal with a moving average | goal; setup (the true signal, dashed); noisy measurements; one window of 7 points and its average (shaded, a star); the moving average; the RMS error before and after (a text box); summary |
+| `DemoScripts/script_demo_Templates_closestPoint.m` | the point on a path closest to a given point | goal; setup (the path and the point Q); each segment's closest point and its distance, one segment per step (dotted); the nearest of them (red, a star); how far along the path it is (green); summary |
 
 Both call the function without `FigNum`, so the function draws no figure of its own: the demo's one figure does the showing. Their three local functions, copied as they are into a new demo:
 - `fcn_INTERNAL_openDemoFigure(figureTag, figureName)`: opens the demo's figure, or clears and reuses it if open.
@@ -94,7 +97,7 @@ Choose 1, read the figure to the end, press a key in the figure; read the Comman
 - (C) After each demo, the Command Window shows only the run command, until a key is pressed.
 - (D) Known, not a bug here: choosing s before both demos are shown asks "Do you really want to submit this?" (DebugTools, W011).
 
-(results)
+(Sean, 2026-12-06 12:50, demo 3: "demo works. Very simple and clear also." Demos 1, 2 and 4 to 6 not yet reported.)
 
 ## Open questions
 
