@@ -1,13 +1,13 @@
 # Design: the DemoScripts folder
 
-*Where a repo's demo scripts live, and why. Written so other repos (and, later, a kit skill) can follow it. Layout from `Documentation_Templates_template.md`.*
+*Where a repo's demo scripts live, why, and how a demo shows its work. Written so other repos (and, later, a kit skill) can follow it. Layout from `Documentation_Templates_template.md`.*
 
-**Status:** BUILT in template v1.4 (in progress), 2026-12-06, Sean Brennan (drafted with Claude). The menu that runs the demos (section 4) is described in full in the next task.
+**Status:** BUILT in template v1.4 (in progress), 2026-12-06, Sean Brennan (drafted with Claude). The menu that runs the demos (section 5) is described in full in W010.
 
 ## Review now
 
-- Section 2, the rules for what goes in DemoScripts.
-- Section 4 is a placeholder until the menu task is done.
+- Section 3, how a demo shows its work (Sean's rules of 2026-12-06 12:41), and the two examples that follow it (section 4).
+- T001 below: try both demos from the menu.
 
 ## 1. What it is for
 
@@ -18,7 +18,7 @@ Many repos need scripts that show their functions at work: the scripts a repo's 
 
 So demo scripts go in their own folder, `DemoScripts/`, beside `Functions/` (Sean Brennan, 2026-12-06).
 
-## 2. The rules
+## 2. Where and what
 
 1. **Where:** `DemoScripts/` at the repo root, beside `Functions/`. No subfolders for now.
 2. **On the path:** `'DemoScripts'` is listed in the demo's `repoSettings.ProjectFolders` (EDIT HERE), so its scripts can be run by name.
@@ -28,30 +28,72 @@ So demo scripts go in their own folder, `DemoScripts/`, beside `Functions/` (Sea
    - has a REVISION HISTORY and a TO-DO, like every template file;
    - checks first that the repo is set up (one of the repo's functions is on the path), and if not, stops with an error that says to run `script_demo_<Repo>` first;
    - uses only the repo's functions and its installed libraries; it installs nothing and changes no path;
-   - is split into `%%` sections, each with a short comment saying what it shows.
+   - is split into `%%` sections, one per step of section 3, each with a short comment;
+   - may end with local functions (`fcn_INTERNAL_...`, after `%% Functions follow`) for its figure: the examples have three (section 4).
 5. **Not tested like a function:** a demo script has no test-script pair. Whatever it shows that must stay correct is tested in the functions' own test scripts.
-6. **Runs on its own or from the menu:** after the main demo has run once, each script can be typed by name. It also runs from the main demo's menu (section 4).
+6. **Runs on its own or from the menu:** after the main demo has run once, each script can be typed by name. It also runs from the main demo's menu (section 5).
 7. **What does not go here:** functions (even small helpers: those go in `Functions/` with their tests), test scripts, and the main demo itself.
 
-## 3. The examples in this repo
+## 3. How a demo shows its work
 
-| Script | Shows |
-|---|---|
-| `DemoScripts/script_demo_Templates_measurePath.m` | the length of a path, then the same path closed into a loop (figures 1 and 2) |
-| `DemoScripts/script_demo_Templates_fastMode.m` | fast mode (`FigNum=-1`) gives the same answer, and the time it saves over 1000 calls |
+Standard practice for every demo (Sean Brennan, 2026-12-06 12:41). The two examples in section 4 follow it.
 
-## 4. The demo menu
+1. **The run command is echoed, and stays on screen.** After a demo, the user sees the one command that runs it outside the menu, for example:
+   ```
+   The previous demonstration can be run outside the menu via the following command:
+       script_demo_Templates_measurePath
+   ```
+   It stays until the user presses a key or Enter, so the user knows which script ran. It points to the script; it does not repeat the script's details. A short sequence of commands that the demo is about may be echoed too.
+2. **Little in the Command Window.** At most a third to half a page is shown after a demo. Apart from rule 1, a demo prints little or nothing: the user's attention belongs on the figure.
+3. **One figure per demo, which narrates.** The figure's activity narrates the key steps of the script.
+   - One figure only, preferably with no subplots, and never more than three or four.
+   - Its name says the menu option (number or character) and what the demo shows: `Demo 1: measure a path, then close it into a loop`. The menu tells the demo its option (the variable `demoMenuChoice`); run on its own, the demo is named `Demo: ...`.
+   - The title area (`title`, or `sgtitle` with subplots) is the main place for the narration text.
+   - Running the demo again reuses its figure rather than opening another.
+4. **The order of the narration:**
+   1. **The goal**, stated clearly at the top of the title area. It stays there for the whole demo.
+   2. **The setup and assumptions**, where there are any.
+   3. **Each step**, with a visible change in the figure, and the aspects that matter labeled in a legend, text boxes, or both. The plot updates with the narration, so the user can tie each change to its words.
+   4. **A summary**, which restates the goal and tells the user what to notice.
+5. **Pace:** at least 2 seconds per step, so the user can read and take in each one (`secondsPerStep` at the top of each example).
+6. **The end:** the final figure stays as long as the user wants, until a key press in the figure, a click, or the figure is closed. Where that does not suit (as under `matlab -batch`, with no one at the keyboard), a pause of at least 5 seconds.
 
-*(To be written in the menu task.)* In short, for now: `script_demo_Templates` opens with a menu of the demo scripts, built from one EDIT HERE list (`demoList`: script name, title, about how long it takes) and run by `fcn_DebugTools_menuManageSelections`, as in VDClass's `script_demo_VD`. Under `matlab -batch` the menu is skipped.
+## 4. The examples in this repo
 
-## 5. Plan
+| Script | Shows | Steps |
+|---|---|---|
+| `DemoScripts/script_demo_Templates_measurePath.m` | the length of a path, then the same path closed into a loop | goal; setup (4 points); each segment's length in turn; the distance along the path, `s`, at each point; the closing segment (`IsClosed=true`); summary |
+| `DemoScripts/script_demo_Templates_fastMode.m` | fast mode (`FigNum=-1`) gives the same answer, in less time | goal; setup (one path, 1000 calls each way); the same answer both ways; time per call with checks on (a bar); time per call in fast mode (a second bar); summary |
 
-1. The menu task: decide the details of the menu and write section 4.
+Both call the function without `FigNum`, so the function draws no figure of its own: the demo's one figure does the showing. Their three local functions, copied as they are into a new demo:
+- `fcn_INTERNAL_openDemoFigure(figureTag, figureName)`: opens the demo's figure, or clears and reuses it if open.
+- `fcn_INTERNAL_narrate(demoAxes, goalText, stepLines, secondsToShow)`: puts the goal and this step's lines in the title, then pauses.
+- `fcn_INTERNAL_waitForUser(demoFigure)`: waits for a key press, click or close; under `matlab -batch` or with a hidden figure, 5 s.
+
+## 5. The demo menu
+
+*(To be written in W010.)* In short, for now: `script_demo_Templates` opens with a menu of the demo scripts, built from one EDIT HERE list (`demoList`: script name, title, about how long it takes) and run by `fcn_DebugTools_menuManageSelections`, as in VDClass's `script_demo_VD`. For each demo it sets `demoMenuChoice` in the base workspace, runs the script there, then echoes its run command (section 3, rule 1). Under `matlab -batch` the menu is built but not shown. Two changes asked of DebugTools first: the `s` key, and scripted answers for tests (Templates W011).
+
+## 6. Plan
+
+1. W010: decide the details of the menu and write section 5, after DebugTools' answer to W011.
 2. Then a kit skill (or a section of skill `matlab-ivsg-style`) made from this file.
+3. If many repos copy the three local functions of section 4, move them into DebugTools as functions with tests.
 
 ## Tests for the user
 
-(none yet; the menu task will add steps for trying the menu)
+T001. Try both demos from the menu, and judge the pacing and the narration. In MATLAB, from the repo root:
+```matlab
+close all; clear functions; clc
+script_demo_Templates
+```
+Choose 1, read the figure to the end, press a key in the figure; read the Command Window, press a key; then choose 2 and do the same; then q.
+- (A) Each demo opens one figure, named "Demo 1: ..." or "Demo 2: ...", whose title states the goal and then narrates each step as the plot changes.
+- (B) Each step stays long enough to read (at least 2 s).
+- (C) After each demo, the Command Window shows only the run command, until a key is pressed.
+- (D) Known, not a bug here: choosing s before both demos are shown asks "Do you really want to submit this?" (DebugTools, W011).
+
+(results)
 
 ## Open questions
 
@@ -62,6 +104,7 @@ So demo scripts go in their own folder, `DemoScripts/`, beside `Functions/` (Sea
 ## Change log
 
 - 2026-12-06 11:43, Sean Brennan: asked for a `DemoScripts` folder beside `Functions` (W009), with two example scripts, a menu like VDClass's, and a clear note of its purpose. Sean added `'DemoScripts'` to `ProjectFolders` himself. Claude chose this file as the notes' home: one file that a skill can later be made from. README "Directories" has one line pointing here.
+- 2026-12-06 12:41, Sean Brennan: the demo examples are to be exemplars that other repos follow; his rules for echoing the run command, the Command Window, the one narrating figure, its order, pace and end are section 3 (W012). Claude rewrote both examples to follow them, added section 3, and renumbered: the examples are now section 4, the menu section 5, the plan section 6.
 
 ## Sources
 

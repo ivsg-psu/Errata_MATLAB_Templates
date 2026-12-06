@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q015 · S001 · W012 · D011 · T001 · B001 · L004 · R001
+Next IDs: Q015 · S001 · W013 · D011 · T002 · B001 · L004 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -19,7 +19,7 @@ Next IDs: Q015 · S001 · W012 · D011 · T001 · B001 · L004 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- 
+- T001 (W012): try both demos from the menu; judge narration and pacing. In `Documents/Documentation_Templates_DemoScripts.md`, "Tests for the user".
 
 ## Blocked
 - W011 [P2] **Waiting on DebugTools:** `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_c.md` (Sean, 12:09): in `fcn_DebugTools_menuManageSelections`, (1) `s` is always "submit", so a demo menu's "Start over" asks "really submit?"; (2) scripted answers so a test can drive the menu under `-batch` (no `input`, `pause`, `clc`, nor saved answers in `Data/`). Where it goes: Q014. Done when: a DebugTools release has both, and Templates' demo menu and test use them (then W010's menu section). — links: W009, W010
@@ -43,6 +43,7 @@ Next IDs: Q015 · S001 · W012 · D011 · T001 · B001 · L004 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-06 W012 (Sean, 12:41): the two demo scripts are exemplars of Sean's demo rules, now section 3 of `Documents/Documentation_Templates_DemoScripts.md`: one figure per demo, named with the menu option (`demoMenuChoice`, set by the menu), whose title narrates goal, setup, steps (2 s each) and summary, then waits for a key or close (5 s under `-batch`); nothing printed; after each demo the menu echoes "The previous demonstration can be run outside the menu via the following command:" and the script name until a key is pressed. Tests 12:45: `claudeRun_testDemoScriptsTemplates` all cases passed (each script prints nothing, opens one figure, reuses it on a rerun, ends on the summary; each menu entry names the figure "Demo <n>: ...", echoes its command in 4 lines, leaves no `demoMenuChoice`); Code Analyzer 0 messages on the 3 `.m` files. T001 for Sean (the look and pace).
 - 2026-12-06 W009 (Sean, 11:43): `DemoScripts/` beside `Functions/` (Sean added it to ProjectFolders), two example demo scripts (`script_demo_Templates_measurePath`, `script_demo_Templates_fastMode`; the demo's three demo sections moved into them), a demo menu like VDClass's (one EDIT HERE `demoList`, `fcn_DebugTools_menuManageSelections`, skipped under `-batch`), `.gitignore` for `Data/answersSoFar_*.mat`, notes in `Documents/Documentation_Templates_DemoScripts.md` (menu section waits for W010) and one README "Directories" line. Tests: `Project_Templates\scratch\claudeRun_testDemoScriptsTemplates.m`, separate hidden MATLAB: demo ran, DemoScripts on the path, every menu entry's exact text ran (demos marked shown, results in the base workspace, s cleared, q quit), figures 1 and 2; Code Analyzer 0 messages on the 3 `.m` files. Not tested: the menu typed at by a person (`input()` cannot run under `-batch`).
 - 2026-12-06 W007: merged into W006 (Sean, 10:57: "Suggest just for clarity that we just merge these two W items"); its kit request is W006's request B. Not fixed yet: tracked under W006.
 - 2026-12-06 W008 (Q010: A, D007): `function v1.0` line in the example function, `IVSG template release: v1.3` line in the demo header, two-level versions and the v1.3 file-version table in README. Tests 03:30: `script_test_fcn_Templates_calculatePathLength` ran to the end (DEMO, TEST, FAST cases); Code Analyzer 0 messages on both changed `.m` files.

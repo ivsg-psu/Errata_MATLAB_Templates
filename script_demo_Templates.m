@@ -91,6 +91,12 @@
 %   %   % script_demo_VD), built from one EDIT HERE list and run by
 %   %   % fcn_DebugTools_menuManageSelections; skipped under matlab -batch
 %   % * .gitignore: the menu's memory, Data/answersSoFar_*.mat
+%   % * The two demo scripts are exemplars of the demo-script rules (W012):
+%   %   % one figure each, titled with the menu option, whose title narrates
+%   %   % goal, setup, steps (at least 2 s each) and summary; nothing printed
+%   %   % to the Command Window; the menu tells each demo its option number
+%   %   % and, after it, prints the one command that runs it outside the
+%   %   % menu, until a key is pressed
 
 % TO-DO:
 %
@@ -204,10 +210,12 @@ disp('Welcome to the demo code for the Templates library!')
 %% The demo menu
 % A menu, in the Command Window, of the demos in the DemoScripts folder:
 % type an option's number and press Enter. Each option says about how long
-% it takes. Each demo is one script: the menu prints the line that runs
-% it, so it can be copied and pasted, then runs it in the base workspace,
-% so its results are there afterward. q leaves the menu; s clears the
-% "shown" marks. The menu remembers which demos were shown in
+% it takes. Each demo is one script that shows its work in one figure,
+% titled with the option's number (rules: Documents/
+% Documentation_Templates_DemoScripts.md). The menu runs it in the base
+% workspace, so its results are there afterward, then prints the one line
+% that runs it outside the menu, so it can be copied. q leaves the menu;
+% s clears the "shown" marks. The menu remembers which demos were shown in
 % Data/answersSoFar_Templates_demo.mat (git-ignored). It needs a person at
 % the keyboard, so it is skipped when MATLAB was started with -batch.
 
@@ -217,8 +225,8 @@ flagShowDemoMenu = true;
 % EDIT HERE: the demos, one row each: the script's name (in DemoScripts),
 % its title, and about how long it takes. This is the only list of demos.
 demoList = {
-	'script_demo_Templates_measurePath', 'Measure a path, then close it into a loop', 'a few seconds';
-	'script_demo_Templates_fastMode',    'Fast mode, and how much time it saves',      'a few seconds';
+	'script_demo_Templates_measurePath', 'Measure a path, then close it into a loop', 'about 15 s';
+	'script_demo_Templates_fastMode',    'Fast mode gives the same answer, in less time', 'about 10 s';
 	};
 
 if flagShowDemoMenu
@@ -227,15 +235,16 @@ if flagShowDemoMenu
 	for ith_demo = 1:size(demoList,1)
 		demoMenu(ith_demo).MenuChar = sprintf('%.0f', ith_demo);
 		demoMenu(ith_demo).Text = sprintf('%s (%s)', demoList{ith_demo,2}, demoList{ith_demo,3});
-		% Prints the line that runs the demo, runs it, prints the line again
-		% (the demo's own output scrolls it away), marks it shown, and waits
-		% before the menu returns. The menu passes this text through
-		% sprintf, so it holds no % or \
-		demoMenu(ith_demo).FunctionSubmission = sprintf(['disp(''To run this demo yourself, type: %s''); ' ...
+		% Tells the demo its option number (for its figure's title), runs
+		% it in the base workspace, marks it shown, then prints the one
+		% line that runs it outside the menu and keeps it on screen until a
+		% key is pressed. The menu passes this text through sprintf, so it
+		% holds no % or \
+		demoMenu(ith_demo).FunctionSubmission = sprintf(['assignin(''base'',''demoMenuChoice'',''%s''); ' ...
 			'evalin(''base'',''%s''); answers{%.0f} = ''shown''; ' ...
-			'disp(''Demo done. To run it again yourself, type: %s''); ' ...
-			'disp(''Press any key to return to the menu.''); pause;'], ...
-			demoList{ith_demo,1}, demoList{ith_demo,1}, ith_demo, demoList{ith_demo,1});
+			'disp('' ''); disp(''The previous demonstration can be run outside the menu via the following command:''); ' ...
+			'disp(''    %s''); disp('' ''); disp(''Press any key to return to the menu.''); pause;'], ...
+			demoMenu(ith_demo).MenuChar, demoList{ith_demo,1}, ith_demo, demoList{ith_demo,1});
 	end
 	demoMenu(end+1).MenuChar = 's';
 	demoMenu(end).Text = 'Start over: clear the "shown" marks';
