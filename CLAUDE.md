@@ -27,11 +27,12 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 
 ## Commands
 - Demo: `script_demo_Templates` from the repo root (first run downloads DebugTools into `Utilities/`). Claude runs it hidden: `matlab -batch "claudeRun_demoTemplates" -sd "<Project_Templates>\scratch"`; a first run from an empty `Utilities`: `claudeRun_firstRunTemplates` (same folder).
-- Tests: `script_test_fcn_Templates_calculatePathLength` (the only function). Bootstrap's own functions (no network): `claudeRun_testBootstrapV13` in `<Project_Templates>\scratch`.
+- Tests: `script_test_fcn_Templates_calculatePathLength` (the only function). Demo, demo scripts and every menu entry, hidden: `claudeRun_testDemoScriptsTemplates` in `<Project_Templates>\scratch` (the menu itself is skipped under `-batch`). Bootstrap's own functions (no network): `claudeRun_testBootstrapV13` in `<Project_Templates>\scratch`.
 - Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
 - `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_05). Never edited here; the installer also copies itself in at each install.
+- `DemoScripts/`: demo scripts (`script_demo_Templates_<topic>.m`), run by the demo's menu; no test pairs. Purpose and rules: `Documents/Documentation_Templates_DemoScripts.md`.
 - `dependencies.json` (root): the repo's direct dependencies; `[]` here (bootstrap v1.3).
 - `Documents/ExampleTemplatePowerpoint.pptx`, `Documents/Documentation_Templates_template.md`: templates for slides and design docs.
 - `Images/`: README images (`README_IMAGES.md` only for now).

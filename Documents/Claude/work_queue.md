@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q013 · S001 · W009 · D010 · T001 · B001 · L004 · R001
+Next IDs: Q014 · S001 · W011 · D010 · T001 · B001 · L004 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -8,13 +8,14 @@ Next IDs: Q013 · S001 · W009 · D010 · T001 · B001 · L004 · R001
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- (none; W006 is in Blocked, waiting on the kit)
+- W010 [P1] The demo menu in detail (Sean's second task, 2026-12-06 11:43): settle how the menu works, then write section 4 of `Documents/Documentation_Templates_DemoScripts.md` — done when: Sean has tried the menu and section 4 describes it. Noted for it: in `fcn_DebugTools_menuManageSelections`, `s` is also "submit", so "Start over" with demos not yet shown first asks "Do you really want to submit this?" (same in VDClass).
+- (W006 is in Blocked, waiting on the kit)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none)
+- Q013 (2026-12-06, W009): the DemoScripts folder and menu are marked as template **v1.4** (main demo v1.4, new "demo script v1.0"; README release notes "2026_12_06b (in progress)"). A (applied): keep v1.4, since v1.3 was already announced to other repos. B: fold it into v1.3, which is still "in progress" in README, so repos moving now get both at once.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -41,6 +42,7 @@ Next IDs: Q013 · S001 · W009 · D010 · T001 · B001 · L004 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-06 W009 (Sean, 11:43): `DemoScripts/` beside `Functions/` (Sean added it to ProjectFolders), two example demo scripts (`script_demo_Templates_measurePath`, `script_demo_Templates_fastMode`; the demo's three demo sections moved into them), a demo menu like VDClass's (one EDIT HERE `demoList`, `fcn_DebugTools_menuManageSelections`, skipped under `-batch`), `.gitignore` for `Data/answersSoFar_*.mat`, notes in `Documents/Documentation_Templates_DemoScripts.md` (menu section waits for W010) and one README "Directories" line. Tests: `Project_Templates\scratch\claudeRun_testDemoScriptsTemplates.m`, separate hidden MATLAB: demo ran, DemoScripts on the path, every menu entry's exact text ran (demos marked shown, results in the base workspace, s cleared, q quit), figures 1 and 2; Code Analyzer 0 messages on the 3 `.m` files. Not tested: the menu typed at by a person (`input()` cannot run under `-batch`).
 - 2026-12-06 W007: merged into W006 (Sean, 10:57: "Suggest just for clarity that we just merge these two W items"); its kit request is W006's request B. Not fixed yet: tracked under W006.
 - 2026-12-06 W008 (Q010: A, D007): `function v1.0` line in the example function, `IVSG template release: v1.3` line in the demo header, two-level versions and the v1.3 file-version table in README. Tests 03:30: `script_test_fcn_Templates_calculatePathLength` ran to the end (DEMO, TEST, FAST cases); Code Analyzer 0 messages on both changed `.m` files.
 - 2026-12-06 W004: CLAUDE.md filled in, merged ad03723 (PR #8); Never open: none (D005).

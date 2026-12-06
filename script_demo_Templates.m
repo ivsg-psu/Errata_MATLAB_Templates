@@ -8,13 +8,14 @@
 % If you have questions or comments, please contact Sean Brennan at
 % sbrennan@psu.edu
 %
-% IVSG template: main demo v1.3 (2026-12-06)
-% IVSG template release: v1.3 (2026-12-06)
+% IVSG template: main demo v1.4 (2026-12-06)
+% IVSG template release: v1.4 (2026-12-06)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
-% first), function/test-script pairs in the Functions folder, and the
-% standard install of dependencies into the Utilities folder.
+% first), function/test-script pairs in the Functions folder, demo scripts
+% in the DemoScripts folder, run from this script's menu, and the standard
+% install of dependencies into the Utilities folder.
 %
 % To start a new repo from this template, see README.md, "Starting a new
 % repo". In short: copy the repo, replace "Templates" with the new repo's
@@ -74,6 +75,22 @@
 %   %   % "IVSG template: <kind> vX.Y" line changes only when that kind of
 %   %   % file changes; README.md, "Release notes", lists each release's
 %   %   % file versions (Q010, D007)
+%
+% 2026_12_06b by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.4 (main demo v1.4, new kind: demo script v1.0)
+%   % * New folder DemoScripts, beside Functions, for demo scripts: scripts
+%   %   % that show the repo's functions at work and that the demo menu runs.
+%   %   % They are not functions and have no test-script pair, so they do
+%   %   % not belong in Functions. DemoScripts is in ProjectFolders, so it is
+%   %   % on the path (Sean's edit). Purpose and rules:
+%   %   % Documents/Documentation_Templates_DemoScripts.md
+%   % * Two example demo scripts, script_demo_Templates_measurePath and
+%   %   % script_demo_Templates_fastMode; this script's three demo sections
+%   %   % moved into them
+%   % * The demo opens with a menu of the demo scripts (as in VDClass's
+%   %   % script_demo_VD), built from one EDIT HERE list and run by
+%   %   % fcn_DebugTools_menuManageSelections; skipped under matlab -batch
+%   % * .gitignore: the menu's memory, Data/answersSoFar_*.mat
 
 % TO-DO:
 %
@@ -101,7 +118,7 @@ repoSettings.RepoShortName = 'Templates';
 repoSettings.ExpectedRelease = '2025b';
 
 % Folders of this repo to add to the MATLAB path
-repoSettings.ProjectFolders = {'Functions','Data'};
+repoSettings.ProjectFolders = {'Functions','Data','DemoScripts'};
 
 % Class repos only: set to true to create the Submissions and StudentWork
 % folders. Folders go on the path only if listed in ProjectFolders above
@@ -184,26 +201,59 @@ end
 
 disp('Welcome to the demo code for the Templates library!')
 
-%% Demo: measure the length of a path
-% fcn_Templates_calculatePathLength returns the total length of a path and
-% the distance along the path at each point. Giving FigNum plots the
-% result.
-pathXY = [0 0; 3 4; 3 8; 0 8];
-figNum = 1;
-[totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY, FigNum=figNum);
-fprintf(1,'The path is %.1f units long.\n', totalLength);
-fprintf(1,'Distance along the path at each point: %s\n', mat2str(cumulativeDistance'));
+%% The demo menu
+% A menu, in the Command Window, of the demos in the DemoScripts folder:
+% type an option's number and press Enter. Each option says about how long
+% it takes. Each demo is one script: the menu prints the line that runs
+% it, so it can be copied and pasted, then runs it in the base workspace,
+% so its results are there afterward. q leaves the menu; s clears the
+% "shown" marks. The menu remembers which demos were shown in
+% Data/answersSoFar_Templates_demo.mat (git-ignored). It needs a person at
+% the keyboard, so it is skipped when MATLAB was started with -batch.
 
-%% Demo: the same path, closed into a loop
-% IsClosed=true adds the segment from the last point back to the first.
-figNum = 2;
-totalLengthClosed = fcn_Templates_calculatePathLength(pathXY, IsClosed=true, FigNum=figNum);
-fprintf(1,'Closed into a loop, the path is %.1f units long.\n', totalLengthClosed);
+% EDIT HERE: false skips the menu (for example, to only install)
+flagShowDemoMenu = true;
 
-%% Demo: fast mode
-% FigNum=-1 skips input checks and plotting, for speed inside loops.
-totalLengthFast = fcn_Templates_calculatePathLength(pathXY, FigNum=-1);
-fprintf(1,'Fast mode gives the same answer: %.1f\n', totalLengthFast);
+% EDIT HERE: the demos, one row each: the script's name (in DemoScripts),
+% its title, and about how long it takes. This is the only list of demos.
+demoList = {
+	'script_demo_Templates_measurePath', 'Measure a path, then close it into a loop', 'a few seconds';
+	'script_demo_Templates_fastMode',    'Fast mode, and how much time it saves',      'a few seconds';
+	};
+
+if flagShowDemoMenu
+	% One menu entry per demo, then "s" and "q"
+	demoMenu = struct('MenuChar', cell(1,size(demoList,1)));
+	for ith_demo = 1:size(demoList,1)
+		demoMenu(ith_demo).MenuChar = sprintf('%.0f', ith_demo);
+		demoMenu(ith_demo).Text = sprintf('%s (%s)', demoList{ith_demo,2}, demoList{ith_demo,3});
+		% Prints the line that runs the demo, runs it, prints the line again
+		% (the demo's own output scrolls it away), marks it shown, and waits
+		% before the menu returns. The menu passes this text through
+		% sprintf, so it holds no % or \
+		demoMenu(ith_demo).FunctionSubmission = sprintf(['disp(''To run this demo yourself, type: %s''); ' ...
+			'evalin(''base'',''%s''); answers{%.0f} = ''shown''; ' ...
+			'disp(''Demo done. To run it again yourself, type: %s''); ' ...
+			'disp(''Press any key to return to the menu.''); pause;'], ...
+			demoList{ith_demo,1}, demoList{ith_demo,1}, ith_demo, demoList{ith_demo,1});
+	end
+	demoMenu(end+1).MenuChar = 's';
+	demoMenu(end).Text = 'Start over: clear the "shown" marks';
+	demoMenu(end).FunctionSubmission = 'answers = cell(size(answers));';
+	demoMenu(end+1).MenuChar = 'q';
+	demoMenu(end).Text = 'Quit the menu';
+	demoMenu(end).FunctionSubmission = 'flag_exitMain = 1;';
+	[demoMenu.AnswerDefault] = deal(' ');
+	[demoMenu.FunctionMore] = deal('');
+	[demoMenu.isAllowableMenuOption] = deal(true);
+	[demoMenu.AssignmentString] = deal('Templates_demo');
+
+	if batchStartupOptionUsed
+		fprintf(1,'The demo menu is skipped: MATLAB was started with -batch, so no one can answer it.\n');
+	else
+		fcn_DebugTools_menuManageSelections(demoMenu);
+	end
+end
 
 
 %% Functions follow
