@@ -68,7 +68,7 @@ Every IVSG MATLAB repo has the same layout, so that anyone in the lab can open a
 * function and test-script pairs in the Functions folder, here one example pair;
 * the standard installer, which downloads the dependencies into the Utilities folder.
 
-The demo script has two kinds of sections. Sections marked **EDIT HERE** hold everything a repo changes: its short name, its expected MATLAB release, its folders and its dependencies. The **IVSG BOOTSTRAP** block at the end of the script is the same in every repo and is never edited; a newer version is copied over it whole.
+The demo script has two kinds of sections. Sections marked **EDIT HERE** hold everything a repo changes in the script: its short name, its expected MATLAB release and its folders. The repo's dependencies are listed in one file, dependencies.json, at the repo root (see <a href="#dependencies">Dependencies</a>). The **IVSG BOOTSTRAP** block at the end of the script is the same in every repo and is never edited; a newer version is copied over it whole.
 
 For a full worked example of a library built on this template, see the Laps repo: [FeatureExtraction_DataClean_BreakDataIntoLaps](https://github.com/ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps).
 
@@ -91,7 +91,7 @@ To get a local copy up and running follow these simple steps.
    git clone https://github.com/ivsg-psu/Errata_MATLAB_Templates
    ```
 
-3. Run the main script in the root of the folder, script_demo_Templates.m. The first time it runs, it downloads the latest release of each required library from GitHub, unzips each into its own folder under ./Utilities, and adds those folders to the MATLAB path. An internet connection is needed for this first run. On later runs, or if the computer is offline, the libraries already in ./Utilities are used. To force a fresh install, delete the Utilities folder and run script_demo_Templates again.
+3. Run the main script in the root of the folder, script_demo_Templates.m. The first time it runs, it downloads the latest release of each required library from GitHub, unzips each into its own folder under ./Utilities, and adds those folders to the MATLAB path. Each demo start also takes off the MATLAB path, for that session only, any folders that could hide this repo's functions, such as other repos' copies of a library or older releases. An internet connection is needed for this first run. On later runs, or if the computer is offline, the newest release of each library already in ./Utilities is used; if one is missing, the installer stops and lists every missing library. To force a fresh install, delete the Utilities folder and run script_demo_Templates again.
 
 4. Confirm it works! If the code works, script_demo_Templates runs without errors and plots the example path.
 
@@ -123,7 +123,17 @@ The following libraries are downloaded and installed automatically by script_dem
 
 * [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - The DebugTools repo is used for the initial automated folder setup, and for input checking and general debugging calls within functions. It is always installed, first, even when the dependency list is empty.
 
-Other dependencies are listed in the demo script, in "Settings for this repo (EDIT HERE)". The script shows one commented-out example.
+Other dependencies are listed in dependencies.json at the repo root. List only the repos this repo uses directly: each library lists its own dependencies in its own dependencies.json, and the installer installs those too. Never list DebugTools. A repo with no other dependencies, like this one, ships `[]`. An example with one dependency:
+
+```json
+[
+  {"Name": "PathClass",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary",
+   "Subfolders": ["Functions", "Data"]}
+]
+```
+
+Subfolders are the folders of that library to put on the path.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
@@ -139,7 +149,7 @@ Other dependencies are listed in the demo script, in "Settings for this repo (ED
    * fcn_Templates_... and script_test_fcn_Templates_... in Functions
    * the two flag names `flag_Templates_Folders_Initialized` in the demo script
    * the environment flags `MATLABFLAG_TEMPLATES_...` (upper case) in the functions and tests
-4. In the demo script, edit only the sections marked EDIT HERE: the short name, the expected release, the folders, the dependencies, and any settings for installed libraries.
+4. In the demo script, edit only the sections marked EDIT HERE: the short name, the expected release, the folders, and any settings for installed libraries. List the repo's dependencies in dependencies.json (see <a href="#dependencies">Dependencies</a>).
 5. Replace the example function and its test with the repo's own, keeping their layout.
 6. Rewrite this README for the new repo. Keep the section headings.
 7. Run the demo script, then the test scripts, before the first commit.
@@ -153,7 +163,8 @@ Other dependencies are listed in the demo script, in "Settings for this repo (ED
 
 Each template file carries a version line, such as `IVSG template: main demo v1.0 (2026-11-29)`. To bring an older repo up to date, compare its version lines with this repo's:
 
-* **IVSG BOOTSTRAP block** of the demo script: copy the newer block over the old one, from its BEGIN line to its END line.
+* **IVSG BOOTSTRAP block** of the demo script: copy the newer block over the old one, from its BEGIN line to its END line. Copy Installer/fcn_DebugTools_autoInstallRepos.m with it.
+* **From bootstrap v1.2 or older to v1.3:** move the repo's direct dependencies from the demo's `repoSettings.Dependency...` lines into a new dependencies.json at the repo root (`[]` if none besides DebugTools), then delete those lines.
 * **The rest of the demo script, the functions and the tests:** move the repo's own settings and code into the newer layout by hand. The revision history in each file says what changed in each template version.
 
 <a href="#errata_matlab_templates">Back to top</a>
@@ -233,6 +244,10 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+### 2026_12_06 (in progress): Template v1.3
+
+* Bootstrap v1.3: dependencies are listed in dependencies.json; each demo start cleans the path; the newest installed DebugTools is found by date; Mac/Linux path fix; offline use left to the installer. Full notes in the demo script's revision history until release.
 
 ### 2026_11_29 (in progress): Template v1.0 and v1.1
 

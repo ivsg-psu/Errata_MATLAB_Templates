@@ -16,3 +16,13 @@ Affects: <W-IDs, files, skills>
 Set up this repo from Claude_BrennanStarterKit with profiles core, matlab.
 Why: uniform behavior across projects.
 Affects: CLAUDE.md, .claude/, Documents/Claude/.
+
+## D002 · 2026-12-06 02:18 ET · Sean Brennan
+"Q001 (A)": build bootstrap v1.3 from both DebugTools change requests (`from_DebugTools_2026-12-04.md`, `from_DebugTools_2026-12-05.md`) plus the refresh of the `Installer` copy, all together, on branch `claude/2026-12-06-template-v1.3` (created by Sean). ← Q001
+Why: every repo then moves to the bootstrap once, not twice.
+Affects: W001, W002, W003; `script_demo_Templates.m`, `dependencies.json`, `Installer/fcn_DebugTools_autoInstallRepos.m`, `README.md`.
+
+## D003 · 2026-12-06 02:42 ET · Sean Brennan
+"I'll need to debug this further. I changed the session setting back to Manual. Let's see how the new rulesets work and keep this in branch mode. That does solve some problems. So Q007 (A)": this repo stays in branch mode (Claude commits and pushes only `claude/` branches; Sean merges). Supersedes L001 ("Claude doesn't push", 02:32) and the 02:34 "Claude does not commit". ← Q007 (Q005, Q006 withdrawn)
+Why: the rules were changed to branch mode on purpose, because git permission prompts came almost constantly when Sean made every commit. The surprise at 02:33 came from the session's permission mode, which had moved from default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), not from a lost rule.
+Affects: CLAUDE.md Git line (unchanged), L001, W001-W003 commit.

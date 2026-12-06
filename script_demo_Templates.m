@@ -8,7 +8,7 @@
 % If you have questions or comments, please contact Sean Brennan at
 % sbrennan@psu.edu
 %
-% IVSG template: main demo v1.2 (2026-11-29)
+% IVSG template: main demo v1.3 (2026-12-06)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -47,6 +47,27 @@
 %   % * Bootstrap v1.2: in a class repo, Submissions and StudentWork are
 %   %   % created before the path is set, and ProjectFolders is the only
 %   %   % list of folders put on the path (found in VDClass)
+%
+% 2026_12_06 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.3 (bootstrap v1.3, main demo v1.3), from two DebugTools
+%   % change requests (Documents/Claude/requests/from_DebugTools_2026-12-04.md
+%   % and from_DebugTools_2026-12-05.md)
+%   % * The repo's dependencies are listed in dependencies.json at the repo
+%   %   % root, not in EDIT HERE. Only direct dependencies are listed: the
+%   %   % installer reads each library's own dependencies.json and installs
+%   %   % those too. The four repoSettings.Dependency... settings are gone
+%   % * Every demo start takes off the path, for this MATLAB session only,
+%   %   % folders that could hide this repo's functions (other repos'
+%   %   % library copies, older releases), with fcn_DebugTools_cleanPath
+%   % * The newest installed DebugTools is found by the date in its folder
+%   %   % name; before, an old DebugTools_v2023_... could win over a newer
+%   %   % one by alphabetical order, and on Mac/Linux none was found
+%   % * The path is split with pathsep, so clearing Utilities from the
+%   %   % path also works on Mac/Linux (before, only ';' was used)
+%   % * Offline use is left to the installer, which uses the newest
+%   %   % installed release of each library and lists any missing ones
+%   % * Installer/fcn_DebugTools_autoInstallRepos.m is the copy from the
+%   %   % DebugTools release that reads dependencies.json
 
 % TO-DO:
 %
@@ -81,20 +102,9 @@ repoSettings.ProjectFolders = {'Functions','Data'};
 % (for example 'Assignments' or 'Submissions')
 repoSettings.FlagClassRepo = false;
 
-% Dependencies: the GitHub repos this repo needs. DebugTools is always
-% installed first, even if not listed. Copy the five lines of the example
-% below once per dependency, and uncomment them.
-repoSettings.DependencyURLs = {};
-repoSettings.DependencySubfolders = {};
-repoSettings.DependencyInstallRootNames = {};
-repoSettings.DependencySubdependencyRootNames = {};
-
-% % Example dependency:
-% ithRepo = length(repoSettings.DependencyURLs) + 1;
-% repoSettings.DependencyURLs{ithRepo} = 'https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary';
-% repoSettings.DependencySubfolders{ithRepo} = {'Functions','Data'};
-% repoSettings.DependencyInstallRootNames{ithRepo} = 'PathClass';
-% repoSettings.DependencySubdependencyRootNames{ithRepo} = {'DebugTools','GPSClass'};
+% Dependencies: the GitHub repos this repo needs are listed in the file
+% dependencies.json at the repo root, not here (see README.md,
+% "Dependencies", for its format).
 
 
 %% Settings for installed libraries (EDIT HERE)
@@ -202,7 +212,7 @@ fprintf(1,'Fast mode gives the same answer: %.1f\n', totalLengthFast);
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-%% IVSG BOOTSTRAP v1.2 (2026-11-29) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.3 (2026-12-06) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copy this block verbatim from Errata_MATLAB_Templates. Do not edit it:
 % everything a repo changes is in "Settings for this repo (EDIT HERE)" at
 % the top of this file. A newer version of this block is copied over the
@@ -216,8 +226,9 @@ clear global flag* FLAG*
 clear flag*
 clear path
 
-% Clear out any path directories under Utilities
-path_dirs = regexp(path,'[;]','split');
+% Clear out any path directories under Utilities. pathsep is ';' on
+% Windows and ':' on Mac and Linux
+path_dirs = regexp(path,pathsep,'split');
 utilities_dir = fullfile(pwd,filesep,'Utilities');
 for ith_dir = 1:length(path_dirs)
     utility_flag = strfind(path_dirs{ith_dir},utilities_dir);
@@ -237,33 +248,46 @@ end
 end % Ends fcn_INTERNAL_clearUtilitiesFromPathAndFolders
 
 %% function fcn_INTERNAL_checkForPriorDebugInstall
-function [flag_previousInstallFound, func_handle_addSubdirectoriesToPath, func_handle_autoInstallRepos, func_handle_isThisComputerOnline] = fcn_INTERNAL_checkForPriorDebugInstall
+function [flag_previousInstallFound, func_handle_autoInstallRepos] = fcn_INTERNAL_checkForPriorDebugInstall
 
 % Initialize default outputs
 flag_previousInstallFound = false;
-func_handle_addSubdirectoriesToPath = [];
 func_handle_autoInstallRepos  = [];
-func_handle_isThisComputerOnline  = [];
 
-% Navigate to the Utilities directory
+% Look in the Utilities folder for installed DebugTools releases: folders
+% only, named DebugTools_<date>, such as DebugTools_2026_12_05
 utilitiesFolderSearch = fullfile(pwd,'Utilities');
 if exist(utilitiesFolderSearch,'dir')
-	dirCommand = fullfile(utilitiesFolderSearch,'DebugTools*.');
-	debugsInstalled = dir(dirCommand);
+	listing = dir(fullfile(utilitiesFolderSearch,'DebugTools_*'));
+	listing = listing([listing.isdir]);
 
 	% Were any DebugTools installs found?
-	if ~isempty(debugsInstalled)
+	if ~isempty(listing)
+		% Pick the newest by the date in the folder name, not by
+		% alphabetical order: an old DebugTools_v2023_01_18 sorts after
+		% DebugTools_2026_12_05. A letter after the date (2026_12_04b)
+		% counts as newer than the date alone.
+		folderNames = {listing.name};
+		sortKeys = cell(size(folderNames));
+		for ith_name = 1:length(folderNames)
+			dateParts = regexp(folderNames{ith_name}, '(\d{4})[_.](\d{2})[_.](\d{2})([a-z]?)', 'tokens', 'once');
+			if isempty(dateParts)
+				sortKeys{ith_name} = '';
+			else
+				sortKeys{ith_name} = cat(2, dateParts{:});
+			end
+		end
+		[~, sortOrder] = sort(sortKeys);
+
 		flag_previousInstallFound = true; % Mark flag that it was found
-		mostRecentDebugInstall = fullfile(debugsInstalled(end).folder,debugsInstalled(end).name,'Functions');
+		mostRecentDebugInstall = fullfile(utilitiesFolderSearch, folderNames{sortOrder(end)}, 'Functions');
 
 		currentFolder = pwd; % Save the current folder
 
 		cd(mostRecentDebugInstall); % Move into the utilities folder
 
-		% Create a function handles
-		func_handle_addSubdirectoriesToPath = @fcn_DebugTools_addSubdirectoriesToPath;
+		% Create the function handle
 		func_handle_autoInstallRepos = @fcn_DebugTools_autoInstallRepos;
-		func_handle_isThisComputerOnline = @fcn_DebugTools_isThisComputerOnline;
 
 		% Return to the root directory
 		cd(currentFolder);
@@ -292,38 +316,16 @@ end % fcn_INTERNAL_checkForAutoinstall
 function fcn_INTERNAL_setupWorkspace(repoSettings)
 
 %% Install dependencies
-% The repos to install are listed in repoSettings (see "Settings for this
-% repo (EDIT HERE)" at the top of the demo script). Note that DebugTools
-% is always installed automatically, first, even if not listed.
-dependencyURLs = repoSettings.DependencyURLs;
-dependencySubfolders = repoSettings.DependencySubfolders;
-dependencyInstallRootName = repoSettings.DependencyInstallRootNames;
-dependencySubdependencyRootNames = repoSettings.DependencySubdependencyRootNames;
-
-% Collect all the dependencies together in one list, and print them
-directDependencies = {};
-indirectDependencies = {};
-for jth_repo = 1:length(dependencyURLs)
-	directDependencies = unique([directDependencies; dependencyInstallRootName{jth_repo}], 'stable');
-	indirectDependencies = unique([indirectDependencies; dependencySubdependencyRootNames{jth_repo}(:)], 'stable');
-end
-indirectDependencies = unique([indirectDependencies; directDependencies]);
-
-fprintf(1,'This %s repo has the following direct dependencies:\n',repoSettings.RepoShortName);
-if isempty(directDependencies)
-	fprintf(1,'\t(none besides DebugTools)\n');
-else
-	fprintf(1,'\t%s\n', directDependencies{:});
-end
-fprintf(1,'This %s repo has the following indirect dependencies:\n',repoSettings.RepoShortName);
-if isempty(indirectDependencies)
-	fprintf(1,'\t(none besides DebugTools)\n');
-else
-	fprintf(1,'\t%s\n', indirectDependencies{:});
-end
+% The repos this repo needs are listed in dependencies.json at its root.
+% Only direct dependencies are listed there: each library lists its own,
+% and the installer installs those too. DebugTools is always installed
+% first and is never listed.
+[dependencyURLs, dependencySubfolders, dependencyNames] = fcn_INTERNAL_readDependencyList(fullfile(pwd,'dependencies.json'));
+fprintf(1,'This %s repo needs (dependencies.json): %s\n', repoSettings.RepoShortName, ...
+	strjoin([{'DebugTools'}, dependencyNames], ', '));
 
 % Check if prior installs exist
-[flag_previousDebugFound, func_handle_addSubdirectoriesToPath, func_handle_autoInstallReposDebug, func_handle_isThisComputerOnline] = fcn_INTERNAL_checkForPriorDebugInstall;
+[flag_previousDebugFound, func_handle_autoInstallReposDebug] = fcn_INTERNAL_checkForPriorDebugInstall;
 [flag_previousAutoinstallFound, func_handle_autoInstallReposAutoinstall] = fcn_INTERNAL_checkForAutoinstall;
 
 if ~flag_previousDebugFound && ~flag_previousAutoinstallFound
@@ -338,52 +340,13 @@ else
 	end
 end
 
-% Check if online?
-if flag_previousDebugFound
-	flag_isOnline = func_handle_isThisComputerOnline();
-else
-	flag_isOnline = true; % Default to assuming online
-end
+% Clear prior global variable flags
+clear global FLAG_*
 
-% If computer is offline, install folders manually
-if ~flag_isOnline
-	fprintf(1,'This computer appears to be offline. The code will be run with libraries that are already installed. However, any updates to these libraries including bug fixes may be missed. Use code with caution.\n');
-	fprintf(1,'Press any key to continue.\n');
-	% pause;
-
-	if ~flag_previousDebugFound
-		error('Computer appears offline and no prior installs found of debug folders. A prior install of this folder is needed to proceed. Quitting.');
-	end
-	pathToSearch = fullfile(pwd,'Utilities');
-	subfolders = dir(pathToSearch);
-	subfolders = subfolders([subfolders.isdir]);
-	namedSubfolders = subfolders(~ismember({subfolders.name},{'.','..'}));
-	existingFolderNameList = {namedSubfolders.name}';
-
-	dependencyInstallRootName = [{'DebugTools'},dependencyInstallRootName(:)']';
-	dependencySubfolders      = [{{'Functions','Data'}},dependencySubfolders(:)']';
-	% Add each locally available dependency to the MATLAB path
-	for ith_repo = 1:length(dependencyInstallRootName)
-		thisRootName = dependencyInstallRootName{ith_repo};
-
-		if ~any(contains(existingFolderNameList,thisRootName))
-			error('A required dependency, named %s, was not found among the packages already installed in the Utilities folder. A prior install of this folder is needed to proceed. Quitting.',thisRootName);
-		else
-			folderIndexToAdd = find(contains(existingFolderNameList,thisRootName),1);
-		end
-
-		fprintf(1,'\tAdding already installed library to the path: %s\n',namedSubfolders(folderIndexToAdd).name);
-		thisFolderRoot = fullfile(namedSubfolders(folderIndexToAdd).folder,namedSubfolders(folderIndexToAdd).name);
-		func_handle_addSubdirectoriesToPath(thisFolderRoot,dependencySubfolders{ith_repo});
-	end
-
-else
-	% Clear prior global variable flags
-	clear global FLAG_*
-
-	% Call the function to do the install
-	func_handle_autoInstallRepos(dependencyURLs, dependencySubfolders, (0), (-1));
-end
+% Call the function to do the install. Offline (or near GitHub's hourly
+% limit), the installer itself uses the newest installed release of each
+% library, and stops with one error listing any that are missing.
+func_handle_autoInstallRepos(dependencyURLs, dependencySubfolders, (0), (-1));
 
 %% Class repos only: create the Submissions and StudentWork folders
 % Done before the path is set, so that Submissions exists when it is added
@@ -405,6 +368,14 @@ for ith_folder = 1:length(this_project_folders)
 	fprintf(1,'\t\tAdding subfolder: %s\n',thisFolder);
 end
 fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
+
+% Take off the path any folders that could hide this repo's functions
+% (other repos' library copies, older releases, same-named functions).
+% This session only: restarting MATLAB gives back the usual path. The
+% check keeps this working with a DebugTools older than the function.
+if exist('fcn_DebugTools_cleanPath','file')
+	fcn_DebugTools_cleanPath(RepoRoot=pwd);
+end
 
 
 %% Set environment flags for input checking in this library
@@ -459,4 +430,43 @@ end
 
 end % Ends fcn_INTERNAL_setupWorkspace
 
-%% IVSG BOOTSTRAP v1.2 (2026-11-29) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% fcn_INTERNAL_readDependencyList
+function [dependencyURLs, dependencySubfolders, dependencyNames] = fcn_INTERNAL_readDependencyList(listFile)
+% Reads dependencies.json, the list of the repos this repo needs. Uses
+% only MATLAB's own jsondecode, because DebugTools may not be installed
+% yet. The file holds a list, [] when there are none, such as:
+%   [ {"Name": "PathClass",
+%      "URL": "https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary",
+%      "Subfolders": ["Functions", "Data"]} ]
+% A missing file counts as an empty list.
+dependencyURLs = {};
+dependencySubfolders = {};
+dependencyNames = {};
+if ~exist(listFile,'file')
+	return;
+end
+
+dependencyList = jsondecode(fileread(listFile));
+
+% jsondecode gives a struct array when every entry has the same fields,
+% and a cell array of structs when they differ: make both a cell array
+if isstruct(dependencyList)
+	dependencyList = num2cell(dependencyList);
+elseif ~iscell(dependencyList) && ~isempty(dependencyList)
+	error('%s must hold a list of entries, [] when there are none.', listFile);
+end
+
+for ith_repo = 1:length(dependencyList)
+	thisEntry = dependencyList{ith_repo};
+	if ~isstruct(thisEntry) || ~all(isfield(thisEntry,{'Name','URL','Subfolders'}))
+		error('Entry %d of %s needs the fields Name, URL and Subfolders.', ith_repo, listFile);
+	end
+	dependencyNames{ith_repo} = thisEntry.Name; %#ok<AGROW>
+	dependencyURLs{ith_repo} = thisEntry.URL; %#ok<AGROW>
+	% One subfolder decodes as text, several as a cell array: make both a
+	% row cell array
+	dependencySubfolders{ith_repo} = reshape(cellstr(thisEntry.Subfolders),1,[]); %#ok<AGROW>
+end
+end % Ends fcn_INTERNAL_readDependencyList
+
+%% IVSG BOOTSTRAP v1.3 (2026-12-06) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

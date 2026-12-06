@@ -1,3 +1,4 @@
+Taken: W001 (2026-12-06 02:16)
 # Change request from DebugTools, 2026-12-04
 
 **Who asked and when:** Sean Brennan. First asked in the VDCore session, 2026-12-03 23:00 ("seems like we should be 'cleaning' the path at the start of each script_demo_XXXX launch. This is a huge latent bug… so dangerous that we need to wall off the possibility."; VDCore Q119 A, W088). Taken up in DebugTools as W011, 2026-12-03 23:25 (VDCore's request `DebugTools/Documents/Claude/requests/from_VDCore_2026-12-03.md`). Written by Claude in the DebugTools session; writing it here approved by Sean, 2026-12-04 08:58 (DebugTools Q038: A).
