@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q014 · S001 · W011 · D010 · T001 · B001 · L004 · R001
+Next IDs: Q015 · S001 · W012 · D010 · T001 · B001 · L004 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -8,7 +8,7 @@ Next IDs: Q014 · S001 · W011 · D010 · T001 · B001 · L004 · R001
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- W010 [P1] The demo menu in detail (Sean's second task, 2026-12-06 11:43): settle how the menu works, then write section 4 of `Documents/Documentation_Templates_DemoScripts.md` — done when: Sean has tried the menu and section 4 describes it. Noted for it: in `fcn_DebugTools_menuManageSelections`, `s` is also "submit", so "Start over" with demos not yet shown first asks "Do you really want to submit this?" (same in VDClass).
+- W010 [P1] The demo menu in detail (Sean's second task, 2026-12-06 11:43): settle how the menu works, then write section 4 of `Documents/Documentation_Templates_DemoScripts.md` — done when: Sean has tried the menu and section 4 describes it. Noted for it: in `fcn_DebugTools_menuManageSelections`, `s` is also "submit", so "Start over" with demos not yet shown first asks "Do you really want to submit this?" (same in VDClass); sent to DebugTools as W011.
 - (W006 is in Blocked, waiting on the kit)
 
 ## Waiting on the user
@@ -16,12 +16,14 @@ Next IDs: Q014 · S001 · W011 · D010 · T001 · B001 · L004 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - Q013 (2026-12-06, W009): the DemoScripts folder and menu are marked as template **v1.4** (main demo v1.4, new "demo script v1.0"; README release notes "2026_12_06b (in progress)"). A (applied): keep v1.4, since v1.3 was already announced to other repos. B: fold it into v1.3, which is still "in progress" in README, so repos moving now get both at once.
+- Q014 (2026-12-06 12:10, W011): where does the DebugTools request go? A (recommended): Sean gives the DebugTools repo's path (not yet in `CLAUDE.local.md`) and approves it for read plus requests; Claude copies the file into `<DebugTools>\Documents\Claude\requests\`, which its session checks at start (DebugTools has the kit). B: Sean hands it over from `requests_out`. Default until answered: B.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
 - 
 
 ## Blocked
+- W011 [P2] **Waiting on DebugTools:** `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_c.md` (Sean, 12:09): in `fcn_DebugTools_menuManageSelections`, (1) `s` is always "submit", so a demo menu's "Start over" asks "really submit?"; (2) scripted answers so a test can drive the menu under `-batch` (no `input`, `pause`, `clc`, nor saved answers in `Data/`). Where it goes: Q014. Done when: a DebugTools release has both, and Templates' demo menu and test use them (then W010's menu section). — links: W009, W010
 - W006 [P3] **Waiting on the kit** (Claude_BrennanStarterKit): two change requests, written 2026-12-06 10:57 — **still open: closed only when Sean confirms both were passed to the kit agent and fixed** (Sean, 10:55: "Do not close out this question yet… We'll close it out once I can confirm that the issue has been passed along and fixed.")
   - Request A, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06.md`: the kit's skills disagree on who creates `claude/` branches. `git-workflow` §3 says Claude (as D004 here); `matlab-ivsg-style` Roles and §7 and the `CLAUDE.md` template's Owner comment say the owner. The general rule is Sean's call ("Claude creates branches for now, but this is a test situation", 03:37). Done when: the kit says one thing in all places. — links: D004, Q008
   - Request B, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_b.md`: skills `matlab-ivsg-style` and `repo-migration` still describe template v1.2: no `dependencies.json`, no `IVSG template release` line. Done when: both name v1.3, `dependencies.json` and the release line. — links: D002, D007 (this was W007, merged in at Sean's suggestion, 10:57)
