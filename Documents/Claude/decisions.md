@@ -42,3 +42,8 @@ Affects: `CLAUDE.md` (Never open), W004.
 "Q002 (A) - Offline first runs have no alternative than to fail.": an offline first run with no DebugTools installed ends in the installer's own error ("connect and run again, or copy a whole Utilities folder…"); the bootstrap adds no message of its own. As built in bootstrap v1.3. ← Q002
 Why: with nothing installed and no network, the run cannot succeed either way; the installer's message is the clearer one.
 Affects: bootstrap v1.3 (no change), `Documents/Claude/requests/from_DebugTools_2026-12-05.md` (its open point, item 3).
+
+## D007 · 2026-12-06 03:29 ET · Sean Brennan
+"I agree, good suggestions. Q010 (A)": template versions at two levels. Each template file keeps only its own `IVSG template: <kind> vX.Y (date)` line, changed only when that kind of file changes. Each repo carries one `IVSG template release: vX.Y (date)` line in its demo header, naming the ruleset the repo follows. README "Release notes" lists each release's file versions. ← Q010 (Sean's first idea: both versions on every file's line)
+Why: the release stamp on every file would need editing in every file of every repo at each release, or drift; one stamp per repo plus the table gives the same traceability.
+Affects: `script_demo_Templates.m` header, `Functions/fcn_Templates_calculatePathLength.m` (function v1.0 line), `README.md`; W007 (skill `matlab-ivsg-style` should name the release line).

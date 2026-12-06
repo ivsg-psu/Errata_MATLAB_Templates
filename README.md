@@ -161,7 +161,12 @@ Subfolders are the folders of that library to put on the path.
 <!-- UPDATING AN EXISTING REPO -->
 ## Updating an existing repo
 
-Each template file carries a version line, such as `IVSG template: main demo v1.0 (2026-11-29)`. To bring an older repo up to date, compare its version lines with this repo's:
+Template versions are kept at two levels:
+
+* **Each template file** carries its own version line, such as `IVSG template: function v1.0 (2026-11-29)`. It changes only when that kind of file changes.
+* **Each repo** carries one release line, in its demo script's header: `IVSG template release: v1.3 (2026-12-06)`. It names the set of template rules the whole repo follows. The table under each release in <a href="#release-notes">Release notes</a> lists the file versions of that release.
+
+A file is current when its version matches the one listed for the repo's release; for example, under release v1.3 a function marked `function v1.0` is current. To bring an older repo up to date, compare its version lines with this repo's, then set its release line:
 
 * **IVSG BOOTSTRAP block** of the demo script: copy the newer block over the old one, from its BEGIN line to its END line. Copy Installer/fcn_DebugTools_autoInstallRepos.m with it.
 * **From bootstrap v1.2 or older to v1.3:** move the repo's direct dependencies from the demo's `repoSettings.Dependency...` lines into a new dependencies.json at the repo root (`[]` if none besides DebugTools), then delete those lines.
@@ -248,6 +253,19 @@ Releases are listed newest first. Each release's full notes are cut from the dem
 ### 2026_12_06 (in progress): Template v1.3
 
 * Bootstrap v1.3: dependencies are listed in dependencies.json; each demo start cleans the path; the newest installed DebugTools is found by date; Mac/Linux path fix; offline use left to the installer. Full notes in the demo script's revision history until release.
+* Versions at two levels: each file's own `IVSG template: <kind>` line, and one `IVSG template release` line per repo, in the demo header (see <a href="#updating-an-existing-repo">Updating an existing repo</a>). The example function now has its version line.
+
+File versions in release v1.3:
+
+| File | Version line |
+|---|---|
+| Demo script (script_demo_&lt;Repo&gt;.m), with IVSG BOOTSTRAP v1.3 | main demo v1.3 (2026-12-06) |
+| Function (fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.m) | function v1.0 (2026-11-29) |
+| Test script (script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.m) | test script v1.0 (2026-11-29) |
+| README.md | README v1.0 (2026-11-29) |
+| Data/README_DATA.md | README_DATA v1.0 (2026-11-29) |
+| Images/README_IMAGES.md | README_IMAGES v1.0 (2026-11-29) |
+| Installer/fcn_DebugTools_autoInstallRepos.m | copy from DebugTools_2026_12_05 |
 
 ### 2026_11_29 (in progress): Template v1.0 and v1.1
 
