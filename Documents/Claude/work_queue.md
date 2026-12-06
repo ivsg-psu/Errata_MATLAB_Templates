@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q017 · S001 · W017 · D013 · T002 · B001 · L004 · R001
+Next IDs: Q017 · S001 · W017 · D013 · T002 · B001 · L005 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -27,7 +27,8 @@ Next IDs: Q017 · S001 · W017 · D013 · T002 · B001 · L004 · R001
 - W006 [P3] **Waiting on the kit** (Claude_BrennanStarterKit): two change requests, written 2026-12-06 10:57 — **still open: closed only when Sean confirms both were passed to the kit agent and fixed** (Sean, 10:55: "Do not close out this question yet… We'll close it out once I can confirm that the issue has been passed along and fixed.")
   - Request A, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06.md`: the kit's skills disagree on who creates `claude/` branches. `git-workflow` §3 says Claude (as D004 here); `matlab-ivsg-style` Roles and §7 and the `CLAUDE.md` template's Owner comment say the owner. The general rule is Sean's call ("Claude creates branches for now, but this is a test situation", 03:37). Done when: the kit says one thing in all places. — links: D004, Q008
   - Request B, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_b.md`: skills `matlab-ivsg-style` and `repo-migration` still describe template v1.2: no `dependencies.json`, no `IVSG template release` line. Done when: both name v1.3, `dependencies.json` and the release line. — links: D002, D007 (this was W007, merged in at Sean's suggestion, 10:57)
-  - Where the requests go: both stay in `requests_out`; **Sean hands them to the kit session himself** (D009, Q012: B, 11:09). Nothing written in the kit repo.
+  - Request C (added 14:55), `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_d.md`: `git-workflow` §3's `git switch -c claude/<…> origin/main` makes the branch push to `main` (L004). Done when: §3 says `git switch --no-track -c …`. — links: L004
+  - Where the requests go: all stay in `requests_out`; **Sean hands them to the kit session himself** (D009, Q012: B, 11:09). Nothing written in the kit repo.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -41,6 +42,7 @@ Next IDs: Q017 · S001 · W017 · D013 · T002 · B001 · L004 · R001
 - L001 (Sean Brennan, 2026-12-06 02:32) "Claude doesn't push. Please read CLADE.md rulesets" — **closed, superseded by D003** (02:42, Q007: A: branch mode kept; Claude commits and pushes `claude/` branches). Not for the kit.
 - L002 (Sean Brennan, 2026-12-06 11:28) "In the future, please do not request merges unless there's significant code work. For changes that are mostly book keeping, a commit is sufficient." → proposed layer: skill (`git-workflow` §3, branch mode) or global. Applied here now: `CLAUDE.md`, Git section.
 - L003 (Sean Brennan, 2026-12-06 11:31) "Please add another rule that for clock slips, as long as the time is within 5 minutes, that is sufficient. The context behind this is that the timestamps are there so that when Jean [typo for Sean, confirmed 11:33] returns to session, it's easy to see the ordering of messages relative to workflows that are in other sessions, as well. It gives a way to quickly reference message content that has moved out of the immediate visible area." → proposed layer: global (`CLAUDE.md` "Time" and "Honesty about state": a time within 5 minutes is good enough; no slip report). Applied here now: `CLAUDE.md`, Gotchas.
+- L004 (Claude, 2026-12-06 14:55, from Sean's 14:52 "Did a push to clean up leftovers, but still in after-14"): a branch made with `git switch -c claude/<…> origin/main` has `origin/main` as its upstream, so GitHub Desktop's Push on it pushes straight to `main` (14:52: records commit 05402bd went to `main` that way; bookkeeping only, no harm). Create `claude/` branches with `git switch --no-track -c claude/<…> origin/main`; the first `git push -u origin claude/<…>` then sets the right upstream. → proposed layer: skill (`git-workflow` §3; kit request C under W006). Applied here now: `CLAUDE.md`, Gotchas.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)

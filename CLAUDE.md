@@ -13,7 +13,7 @@
 ## Git
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json; .claude/settings.owner-commits.json is the kit's copy of the "owner commits" version. add_kit_to_repo.ps1 -GitMode owner already used it; to switch to owner commits later, the repo owner copies it over settings.json. Details: skill git-workflow. -->
 - File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) This repo has no `LargeData/` (the template only shows the folder in `.gitignore`), so there is nothing to back up.
-- Claude creates its own `claude/<date>-<topic>` branches from `origin/main` (D004), commits and pushes them; Sean merges (D003).
+- Claude creates its own `claude/<date>-<topic>` branches from `origin/main`, with `--no-track` (D004, L004), commits and pushes them; Sean merges (D003).
 - Bookkeeping only (records in `Documents/Claude/`, no significant code): commit on the current `claude/` branch and do not ask Sean to merge; it goes in with the next code work (L002).
 
 ## Purpose
@@ -61,5 +61,6 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 ## Gotchas
 - The bootstrap's functions are local functions of the demo script, so a test pulls their code out of the demo; match `^function` at line start, or the `%% function <name>` comment above it is taken instead (2026-12-06, W001 test).
 - `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
+- New `claude/` branches: `git switch --no-track -c claude/<date>-<topic> origin/main`. Without `--no-track` the branch's upstream is `origin/main`, and a Push from GitHub Desktop on it goes straight to `main` (2026-12-06 14:52, L004).
 - The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).
 - Times in messages, the git log and commit-file names: read the clock before writing them. Within 5 minutes of the true time is good enough and needs no slip report: the times are for ordering messages against other sessions' work and for pointing back to a message (L003). Off by more: correct it and say so.
