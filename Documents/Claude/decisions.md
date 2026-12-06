@@ -47,3 +47,13 @@ Affects: bootstrap v1.3 (no change), `Documents/Claude/requests/from_DebugTools_
 "I agree, good suggestions. Q010 (A)": template versions at two levels. Each template file keeps only its own `IVSG template: <kind> vX.Y (date)` line, changed only when that kind of file changes. Each repo carries one `IVSG template release: vX.Y (date)` line in its demo header, naming the ruleset the repo follows. README "Release notes" lists each release's file versions. ← Q010 (Sean's first idea: both versions on every file's line)
 Why: the release stamp on every file would need editing in every file of every repo at each release, or drift; one stamp per repo plus the table gives the same traceability.
 Affects: `script_demo_Templates.m` header, `Functions/fcn_Templates_calculatePathLength.m` (function v1.0 line), `README.md`; W007 (skill `matlab-ivsg-style` should name the release line).
+
+## D008 · 2026-12-06 11:05 ET · Sean Brennan
+"Q011: (A) C:\Users\snb10\Desktop\Claude\_Kit": the kit's two change requests (W006) go into the kit repo, and the kit repo is an approved folder on this computer: read, plus writing change requests only (KIT-D049). Recorded in `CLAUDE.local.md`. ← Q011
+Why: the kit session takes requests from its own repo, so nothing depends on Sean carrying files by hand.
+Affects: W006; `CLAUDE.local.md` approved folders. Found at 11:06: the kit repo has no `Documents\Claude\` folder (its records are in `docs\`), so where the files go inside it is Q012.
+
+## D009 · 2026-12-06 11:09 ET · Sean Brennan
+"Q012 (B)": the two kit requests stay in `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\`; Sean hands them to the kit session himself. Nothing is written in the kit repo. ← Q012
+Why: the kit repo has no `Documents\Claude\requests\` folder for its session to read; the global rule says such a request waits.
+Affects: W006 (stays open until Sean confirms the fixes).
