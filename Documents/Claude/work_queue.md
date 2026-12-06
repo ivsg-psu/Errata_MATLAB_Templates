@@ -29,7 +29,7 @@ Next IDs: Q011 · S001 · W009 · D008 · T001 · B001 · L002 · R001
 - 
 
 ## Parked / Someday
-- 
+- W006 and W007 parked by Sean, 2026-12-06 03:37: W006 "Claude creates branches for now, but this is a test situation. So far, it's working ok." W007 "We can update that later." (Both items stay in Next with their full text.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
