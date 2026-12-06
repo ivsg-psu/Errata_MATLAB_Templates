@@ -32,3 +32,13 @@ Affects: CLAUDE.md Git line (unchanged), L001, W001-W003 commit.
 Why: fits branch mode (D003), and the command is pre-approved, so it needs no prompt.
 Affects: the comment on `CLAUDE.md`'s Owner line ("creates branches") and skill `matlab-ivsg-style` §7 ("a `claude/` branch the owner made") disagree with this; a kit fix is proposed (work queue).
 Confirmed by Sean, 2026-12-06 02:46: "Q008(A)" (he added: "I'm used to doing that part").
+
+## D005 · 2026-12-06 02:59 ET · Sean Brennan
+"Q009 (A)": this repo has no files Claude must never open; it is a public template. `CLAUDE.md`'s "Never open" section says none, and `.claude/settings.json` needs no deny lines for it. ← Q009
+Why: nothing private is kept in the template repo.
+Affects: `CLAUDE.md` (Never open), W004.
+
+## D006 · 2026-12-06 03:00 ET · Sean Brennan
+"Q002 (A) - Offline first runs have no alternative than to fail.": an offline first run with no DebugTools installed ends in the installer's own error ("connect and run again, or copy a whole Utilities folder…"); the bootstrap adds no message of its own. As built in bootstrap v1.3. ← Q002
+Why: with nothing installed and no network, the run cannot succeed either way; the installer's message is the clearer one.
+Affects: bootstrap v1.3 (no change), `Documents/Claude/requests/from_DebugTools_2026-12-05.md` (its open point, item 3).

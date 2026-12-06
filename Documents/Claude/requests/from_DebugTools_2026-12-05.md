@@ -1,5 +1,5 @@
 Taken: W002 (2026-12-06 02:16)
-Done: bootstrap v1.3 in Templates, commit fcc289f, merged to main 9d2e4dc (PR #5), 2026-12-06 02:45. Open point (item 3, offline first run ends in the installer's error): Templates Q002, default A (accept) in place.
+Done: bootstrap v1.3 in Templates, commit fcc289f, merged to main 9d2e4dc (PR #5), 2026-12-06 02:45. Open point (item 3, offline first run ends in the installer's error): accepted by Sean, 2026-12-06 03:00 (Templates D006, Q002: A).
 # Change request from DebugTools, 2026-12-05
 
 **Who asked and when:** Sean Brennan. Dependencies of dependencies: Sean, 2026-12-04 00:51 (DebugTools D026), design agreed 2026-12-04 (D027, Q035: A; the file D031, Q042: A; the file is the one list D032, Q043: A; offline D030, Q044: A). The two v1.2 bugs: found by Claude in DebugTools on 2026-12-03 while fixing the same code in DebugTools' installer (DebugTools W009). Written by Claude in the DebugTools session; writing it here approved by Sean, 2026-12-05 13:57 (DebugTools Q051: A).
