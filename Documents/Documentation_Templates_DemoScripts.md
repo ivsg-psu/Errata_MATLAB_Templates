@@ -98,6 +98,7 @@ Choose 1, read the figure to the end, press a key in the figure; read the Comman
 - (D) Known, not a bug here: choosing s before both demos are shown asks "Do you really want to submit this?" (DebugTools, W011).
 
 (Sean, 2026-12-06 12:50, demo 3: "demo works. Very simple and clear also." Demos 1, 2 and 4 to 6 not yet reported.)
+(Sean, 2026-12-06 13:53, after demos 4 to 6: "This example looks great!")
 
 ## Open questions
 

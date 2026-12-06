@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q015 · S001 · W015 · D011 · T002 · B001 · L004 · R001
+Next IDs: Q017 · S001 · W017 · D013 · T002 · B001 · L004 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -9,6 +9,7 @@ Next IDs: Q015 · S001 · W015 · D011 · T002 · B001 · L004 · R001
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
 - W010 [P1] The demo menu in detail (Sean's second task, 2026-12-06 11:43): settle how the menu works, then write section 4 of `Documents/Documentation_Templates_DemoScripts.md` — done when: Sean has tried the menu and section 4 describes it. Noted for it: in `fcn_DebugTools_menuManageSelections`, `s` is also "submit", so "Start over" with demos not yet shown first asks "Do you really want to submit this?" (same in VDClass); sent to DebugTools as W011.
+- W016 [P2] When DebugTools' next release is out (it carries the fix for the release check's crash on `dependencies.json` = `[]`, D012): install it, rerun `Project_Templates\scratch\claudeRun_releaseCheckTemplates.m`, and confirm the release check accepts `DemoScripts/` and its scripts — done when: the release check runs to the end on this repo — links: D012, W009
 - (W006 is in Blocked, waiting on the kit)
 
 ## Waiting on the user
@@ -43,6 +44,7 @@ Next IDs: Q015 · S001 · W015 · D011 · T002 · B001 · L004 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-06 W015 (Q015: A, D011): the demo's RepoShortName comment spells out `MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS` and `..._FLAG_DO_DEBUG`, as VDClass did. Release check, 14:41: both text checks PASSED (FAILED before); it then stops on DebugTools' `[]` crash (D012). Demo tests rerun: all cases passed; Code Analyzer 0 messages.
 - 2026-12-06 W014 (Sean, 12:50: "demo works. Very simple and clear also. Please create another few demos of same styling, but on different topics"): menu options 4-6, `script_demo_Templates_resamplePath` (even spacing along a path; the corner gap is shorter), `_smoothSignal` (moving average; RMS error 0.30 to 0.11), `_closestPoint` (closest point on each segment, the nearest, its s). Tests: `claudeRun_testDemoScriptsTemplates` all cases passed for the 6 demos and 8 menu entries; Code Analyzer 0 messages on 7 `.m` files; final pictures checked: the hidden "1.80" label in closestPoint fixed (`uistack`). Left for the session with Sean: "P4" labels on the line (findHalfway, closestPoint).
 - 2026-12-06 W013 (Sean, 12:45: "a very simple example that has multiple steps and that lends itself to graphical illustration"): `DemoScripts/script_demo_Templates_findHalfway.m`, menu option 3: s at each point, half the total, the segment it falls in, the point, a check of both halves (7.0 and 7.0). Tests: `claudeRun_testDemoScriptsTemplates` all cases passed (prints nothing, one figure, reused, ends on the summary; menu entry 3 names the figure and echoes its command); Code Analyzer 0 messages. Final figures saved as `Project_Templates\scratch\<script>_final.png`. Seen in the picture, left for the debugging session with Sean: labels "P4" and "s = 9" overlap the path line.
 - 2026-12-06 W012 (Sean, 12:41): the two demo scripts are exemplars of Sean's demo rules, now section 3 of `Documents/Documentation_Templates_DemoScripts.md`: one figure per demo, named with the menu option (`demoMenuChoice`, set by the menu), whose title narrates goal, setup, steps (2 s each) and summary, then waits for a key or close (5 s under `-batch`); nothing printed; after each demo the menu echoes "The previous demonstration can be run outside the menu via the following command:" and the script name until a key is pressed. Tests 12:45: `claudeRun_testDemoScriptsTemplates` all cases passed (each script prints nothing, opens one figure, reuses it on a rerun, ends on the summary; each menu entry names the figure "Demo <n>: ...", echoes its command in 4 lines, leaves no `demoMenuChoice`); Code Analyzer 0 messages on the 3 `.m` files. T001 for Sean (the look and pace).

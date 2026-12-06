@@ -103,6 +103,10 @@
 %   %   % check of both halves)
 %   % * Three more demos in the same style, on other topics (W014):
 %   %   % script_demo_Templates_resamplePath, _smoothSignal and _closestPoint
+%   % * The RepoShortName comment spells out the two debug flags,
+%   %   % MATLABFLAG_<REPO>_FLAG_CHECK_INPUTS and _FLAG_DO_DEBUG, which the
+%   %   % release check looks for as text (as VDClass did, 2026_12_02;
+%   %   % Q015). Before, every repo made from the template failed that check
 
 % TO-DO:
 %
@@ -122,7 +126,12 @@ cd(filepath);
 % end of this file reads these settings; it must not be edited.
 
 % Short name of this repo, as used in function names (fcn_Templates_...)
-% and in its environment flags (MATLABFLAG_TEMPLATES_...)
+% and in its environment flags (MATLABFLAG_TEMPLATES_...). The bootstrap
+% sets the two flags every function reads,
+% MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS and
+% MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG, from this name. (They are spelled
+% out here because fcn_DebugTools_testRepoForRelease looks for them as
+% text; replace TEMPLATES in both with the new repo's name, upper case.)
 repoSettings.RepoShortName = 'Templates';
 
 % The MATLAB release this code is tested on. Users on another release are
