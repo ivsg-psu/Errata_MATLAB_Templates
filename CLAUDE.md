@@ -8,7 +8,7 @@
 **This file and `Documents/Claude/` are this project's rules and record.** Nothing else holds project rules (no copies in a Claude app project, no stray how-we-work files). If another document disagrees with this one, say so to the user.
 
 ## Never open   <!-- KIT-D042. Files and folders Claude must never read, search, copy or check, even when asked indirectly. Each line here ALSO gets deny rules in .claude/settings.json, so Claude Code enforces it: "Read(/<path>)" and "Edit(/<path>)" (a single leading / means "from the repo root"; use /<folder>/** for a whole folder). The deny rules stop Claude's file tools and common shell reads (cat, type); the rule in the global CLAUDE.md covers everything else (scripts, MATLAB). Delete this section only if the repo has no such files. -->
-- (none: a public template repo; DRAFT, Sean to confirm, Q009)
+- (none: a public template repo; D005)
 
 ## Git
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json; .claude/settings.owner-commits.json is the kit's copy of the "owner commits" version. add_kit_to_repo.ps1 -GitMode owner already used it; to switch to owner commits later, the repo owner copies it over settings.json. Details: skill git-workflow. -->

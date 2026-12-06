@@ -1,10 +1,10 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q010 · S001 · W009 · D005 · T001 · B001 · L002 · R001
+Next IDs: Q010 · S001 · W009 · D006 · T001 · B001 · L002 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- W004 [P2] CLAUDE.md filled in (draft, 2026-12-06 02:56, branch `claude/2026-12-06-w004-claude-md`): Purpose, Git, Commands, Layout, Single sources, Conventions, Related repos, Glossary, Gotchas — done when: Sean has read and corrected it, Q009 answered, merged.
+- W004 [P2] CLAUDE.md filled in (draft, 2026-12-06 02:56, branch `claude/2026-12-06-w004-claude-md`): Purpose, Git, Commands, Layout, Single sources, Conventions, Related repos, Glossary, Gotchas — done when: Sean has read and corrected it and merged it. Never open: none (D005, Q009: A).
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
@@ -16,7 +16,6 @@ Next IDs: Q010 · S001 · W009 · D005 · T001 · B001 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q009 (2026-12-06 02:56) `CLAUDE.md` "Never open" list: does this repo have any file Claude must never read (access codes, private data)? A: none, it is a public template (recommended; the draft says so); B: yes, Sean names them, and Claude writes the deny lines for `.claude/settings.json` into `Project_Templates\scratch\` for Sean to paste.
 - Q002 (2026-12-06 02:16) Offline first run with no DebugTools installed: accept that it now ends in the installer's own error ("connect and run again, or copy a whole Utilities folder…") in place of the bootstrap's? A: accept (recommended; same outcome, clearer message; what v1.3 does now); B: keep a bootstrap-side message before calling the installer.
 
 ### Tests to run

@@ -32,3 +32,8 @@ Affects: CLAUDE.md Git line (unchanged), L001, W001-W003 commit.
 Why: fits branch mode (D003), and the command is pre-approved, so it needs no prompt.
 Affects: the comment on `CLAUDE.md`'s Owner line ("creates branches") and skill `matlab-ivsg-style` §7 ("a `claude/` branch the owner made") disagree with this; a kit fix is proposed (work queue).
 Confirmed by Sean, 2026-12-06 02:46: "Q008(A)" (he added: "I'm used to doing that part").
+
+## D005 · 2026-12-06 02:59 ET · Sean Brennan
+"Q009 (A)": this repo has no files Claude must never open; it is a public template. `CLAUDE.md`'s "Never open" section says none, and `.claude/settings.json` needs no deny lines for it. ← Q009
+Why: nothing private is kept in the template repo.
+Affects: `CLAUDE.md` (Never open), W004.
