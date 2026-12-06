@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q013 · S001 · W009 · D010 · T001 · B001 · L003 · R001
+Next IDs: Q013 · S001 · W009 · D010 · T001 · B001 · L004 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -37,6 +37,7 @@ Next IDs: Q013 · S001 · W009 · D010 · T001 · B001 · L003 · R001
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
 - L001 (Sean Brennan, 2026-12-06 02:32) "Claude doesn't push. Please read CLADE.md rulesets" — **closed, superseded by D003** (02:42, Q007: A: branch mode kept; Claude commits and pushes `claude/` branches). Not for the kit.
 - L002 (Sean Brennan, 2026-12-06 11:28) "In the future, please do not request merges unless there's significant code work. For changes that are mostly book keeping, a commit is sufficient." → proposed layer: skill (`git-workflow` §3, branch mode) or global. Applied here now: `CLAUDE.md`, Git section.
+- L003 (Sean Brennan, 2026-12-06 11:31) "Please add another rule that for clock slips, as long as the time is within 5 minutes, that is sufficient. The context behind this is that the timestamps are there so that when Jean [as written; Sean?] returns to session, it's easy to see the ordering of messages relative to workflows that are in other sessions, as well. It gives a way to quickly reference message content that has moved out of the immediate visible area." → proposed layer: global (`CLAUDE.md` "Time" and "Honesty about state": a time within 5 minutes is good enough; no slip report). Applied here now: `CLAUDE.md`, Gotchas.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
