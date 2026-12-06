@@ -9,6 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.3 (2026-12-06)
+% IVSG template release: v1.3 (2026-12-06)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -68,6 +69,11 @@
 %   %   % installed release of each library and lists any missing ones
 %   % * Installer/fcn_DebugTools_autoInstallRepos.m is the copy from the
 %   %   % DebugTools release that reads dependencies.json
+%   % * The header has a second version line, "IVSG template release":
+%   %   % the set of template rules the whole repo follows. Each file's own
+%   %   % "IVSG template: <kind> vX.Y" line changes only when that kind of
+%   %   % file changes; README.md, "Release notes", lists each release's
+%   %   % file versions (Q010, D007)
 
 % TO-DO:
 %

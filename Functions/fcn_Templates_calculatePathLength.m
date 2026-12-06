@@ -46,11 +46,17 @@ function [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(p
 %
 % This function was written on 2026_11_29 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
+%
+% IVSG template: function v1.0 (2026-11-29)
 
 % REVISION HISTORY:
 %
 % 2026_11_29 by Sean Brennan, sbrennan@psu.edu
 % - wrote the code, as the example function of template v1.0
+%
+% 2026_12_06 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added the "IVSG template: function v1.0" line, as every template file
+%   % has one (template release v1.3). No change to the code.
 
 % TO-DO:
 %
