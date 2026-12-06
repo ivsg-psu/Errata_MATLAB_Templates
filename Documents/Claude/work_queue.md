@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q008 · S001 · W006 · D004 · T001 · B001 · L002 · R001
+Next IDs: Q009 · S001 · W007 · D005 · T001 · B001 · L002 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -9,6 +9,7 @@ Next IDs: Q008 · S001 · W006 · D004 · T001 · B001 · L002 · R001
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
 - W005 [P1] Bootstrap v1.3 first-run test: the demo from a temp copy of the repo with no `Utilities` folder (downloads DebugTools from GitHub), so the `Installer/` copy is what runs — done when: the demo ends with no error and `Utilities` holds the newest DebugTools — links: Q004, W003
+- W006 [P3] Kit fix to propose at the weekly review: who creates `claude/` branches. D004 says Claude (as skill `git-workflow` §3); the comment on `CLAUDE.md`'s Owner line ("creates branches") and skill `matlab-ivsg-style` §7 ("a `claude/` branch the owner made") say the owner — done when: the kit says one thing in all three — links: D004
 - W004 [P2] Fill in CLAUDE.md (Purpose, Commands, Layout, Related repos: DebugTools) with the repo owner — done when: no `<...>` placeholders left
 
 ## Waiting on the user
@@ -38,5 +39,5 @@ Next IDs: Q008 · S001 · W006 · D004 · T001 · B001 · L002 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
-- 2026-12-06 W001, W002, W003: bootstrap v1.3 (D002) committed and pushed on `claude/2026-12-06-template-v1.3` (D003); Sean merges. Tests: `Project_Templates\scratch\claudeRun_testBootstrapV13.m` ALL TESTS PASSED (10 cases, 02:28); Code Analyzer 0 messages; `claudeRun_demoTemplates.m` demo ran to the end (02:32) with DebugTools_2026_12_05 already installed, `fcn_DebugTools_cleanPath` found and called. `Installer/` copy refreshed by Sean (DebugTools_2026_12_05). Request files: `Done:` waits for Sean's merge.
+- 2026-12-06 W001, W002, W003: bootstrap v1.3 (D002) committed and pushed on `claude/2026-12-06-template-v1.3` (D003), commit fcc289f; Sean merged it to main 9d2e4dc (PR #5) at 02:45. `Done:` lines added to both DebugTools request files. Tests: `Project_Templates\scratch\claudeRun_testBootstrapV13.m` ALL TESTS PASSED (10 cases, 02:28); Code Analyzer 0 messages; `claudeRun_demoTemplates.m` demo ran to the end (02:32) with DebugTools_2026_12_05 already installed, `fcn_DebugTools_cleanPath` found and called. `Installer/` copy refreshed by Sean (DebugTools_2026_12_05). Request files: `Done:` waits for Sean's merge.
 - 2026-12-06 Project set up from Claude_BrennanStarterKit (core, matlab).

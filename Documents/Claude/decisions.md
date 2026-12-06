@@ -26,3 +26,8 @@ Affects: W001, W002, W003; `script_demo_Templates.m`, `dependencies.json`, `Inst
 "I'll need to debug this further. I changed the session setting back to Manual. Let's see how the new rulesets work and keep this in branch mode. That does solve some problems. So Q007 (A)": this repo stays in branch mode (Claude commits and pushes only `claude/` branches; Sean merges). Supersedes L001 ("Claude doesn't push", 02:32) and the 02:34 "Claude does not commit". ← Q007 (Q005, Q006 withdrawn)
 Why: the rules were changed to branch mode on purpose, because git permission prompts came almost constantly when Sean made every commit. The surprise at 02:33 came from the session's permission mode, which had moved from default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), not from a lost rule.
 Affects: CLAUDE.md Git line (unchanged), L001, W001-W003 commit.
+
+## D004 · 2026-12-06 02:45 ET · Sean Brennan
+"You just answered the question - I can see, laugh." Taken by Claude as Q008: A (Claude's best guess, said so in the chat): Claude creates its own `claude/` branches from `origin/main` (`git switch -c claude/<date>-<topic> origin/main`, as skill `git-workflow` §3 says); Sean merges. ← Q008
+Why: fits branch mode (D003), and the command is pre-approved, so it needs no prompt.
+Affects: the comment on `CLAUDE.md`'s Owner line ("creates branches") and skill `matlab-ivsg-style` §7 ("a `claude/` branch the owner made") disagree with this; a kit fix is proposed (work queue).
