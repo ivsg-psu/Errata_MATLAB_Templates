@@ -97,6 +97,10 @@
 %   %   % to the Command Window; the menu tells each demo its option number
 %   %   % and, after it, prints the one command that runs it outside the
 %   %   % menu, until a key is pressed
+%   % * Third demo, script_demo_Templates_findHalfway (W013): a simple
+%   %   % demo of several steps, each drawn in the figure (distance at each
+%   %   % point, half the total, the segment it falls in, the point, a
+%   %   % check of both halves)
 
 % TO-DO:
 %
@@ -227,6 +231,7 @@ flagShowDemoMenu = true;
 demoList = {
 	'script_demo_Templates_measurePath', 'Measure a path, then close it into a loop', 'about 15 s';
 	'script_demo_Templates_fastMode',    'Fast mode gives the same answer, in less time', 'about 10 s';
+	'script_demo_Templates_findHalfway', 'Find the point halfway along a path',       'about 15 s';
 	};
 
 if flagShowDemoMenu

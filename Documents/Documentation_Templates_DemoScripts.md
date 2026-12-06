@@ -64,6 +64,7 @@ Standard practice for every demo (Sean Brennan, 2026-12-06 12:41). The two examp
 |---|---|---|
 | `DemoScripts/script_demo_Templates_measurePath.m` | the length of a path, then the same path closed into a loop | goal; setup (4 points); each segment's length in turn; the distance along the path, `s`, at each point; the closing segment (`IsClosed=true`); summary |
 | `DemoScripts/script_demo_Templates_fastMode.m` | fast mode (`FigNum=-1`) gives the same answer, in less time | goal; setup (one path, 1000 calls each way); the same answer both ways; time per call with checks on (a bar); time per call in fast mode (a second bar); summary |
+| `DemoScripts/script_demo_Templates_findHalfway.m` | the point halfway along a path, by distance | goal; setup (4 points, segments of different lengths); `s` at each point; half the total, and the segment it falls in (highlighted); the point, by going the rest of the way along that segment (a star); a check, measuring both halves (two colors); summary |
 
 Both call the function without `FigNum`, so the function draws no figure of its own: the demo's one figure does the showing. Their three local functions, copied as they are into a new demo:
 - `fcn_INTERNAL_openDemoFigure(figureTag, figureName)`: opens the demo's figure, or clears and reuses it if open.
@@ -82,7 +83,7 @@ Both call the function without `FigNum`, so the function draws no figure of its 
 
 ## Tests for the user
 
-T001. Try both demos from the menu, and judge the pacing and the narration. In MATLAB, from the repo root:
+T001. Try the demos from the menu, and judge the pacing and the narration (demo 3, findHalfway, was added after this step was written: try it the same way). In MATLAB, from the repo root:
 ```matlab
 close all; clear functions; clc
 script_demo_Templates
