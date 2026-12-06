@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-06)
-Next IDs: Q015 · S001 · W012 · D010 · T001 · B001 · L004 · R001
+Next IDs: Q015 · S001 · W012 · D011 · T001 · B001 · L004 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -15,7 +15,6 @@ Next IDs: Q015 · S001 · W012 · D010 · T001 · B001 · L004 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q013 (2026-12-06, W009): the DemoScripts folder and menu are marked as template **v1.4** (main demo v1.4, new "demo script v1.0"; README release notes "2026_12_06b (in progress)"). A (applied): keep v1.4, since v1.3 was already announced to other repos. B: fold it into v1.3, which is still "in progress" in README, so repos moving now get both at once.
 - Q014 (2026-12-06 12:10, W011): where does the DebugTools request go? A (recommended): Sean gives the DebugTools repo's path (not yet in `CLAUDE.local.md`) and approves it for read plus requests; Claude copies the file into `<DebugTools>\Documents\Claude\requests\`, which its session checks at start (DebugTools has the kit). B: Sean hands it over from `requests_out`. Default until answered: B.
 
 ### Tests to run

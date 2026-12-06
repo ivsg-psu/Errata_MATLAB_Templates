@@ -57,3 +57,8 @@ Affects: W006; `CLAUDE.local.md` approved folders. Found at 11:06: the kit repo 
 "Q012 (B)": the two kit requests stay in `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\`; Sean hands them to the kit session himself. Nothing is written in the kit repo. ← Q012
 Why: the kit repo has no `Documents\Claude\requests\` folder for its session to read; the global rule says such a request waits.
 Affects: W006 (stays open until Sean confirms the fixes).
+
+## D010 · 2026-12-06 12:22 ET · Sean Brennan
+"Question 013, A": the DemoScripts folder, its demo scripts and the demo menu (W009) are template release v1.4, not part of v1.3: main demo v1.4, a new kind "demo script v1.0", README release notes "2026_12_06b (in progress)". ← Q013
+Why: v1.3 was already announced to other repos; a separate release keeps what each repo moved to clear.
+Affects: `script_demo_Templates.m` header (as built), `README.md` release notes (as built).
