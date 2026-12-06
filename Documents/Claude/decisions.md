@@ -31,3 +31,4 @@ Affects: CLAUDE.md Git line (unchanged), L001, W001-W003 commit.
 "You just answered the question - I can see, laugh." Taken by Claude as Q008: A (Claude's best guess, said so in the chat): Claude creates its own `claude/` branches from `origin/main` (`git switch -c claude/<date>-<topic> origin/main`, as skill `git-workflow` §3 says); Sean merges. ← Q008
 Why: fits branch mode (D003), and the command is pre-approved, so it needs no prompt.
 Affects: the comment on `CLAUDE.md`'s Owner line ("creates branches") and skill `matlab-ivsg-style` §7 ("a `claude/` branch the owner made") disagree with this; a kit fix is proposed (work queue).
+Confirmed by Sean, 2026-12-06 02:46: "Q008(A)" (he added: "I'm used to doing that part").
