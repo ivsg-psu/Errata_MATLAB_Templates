@@ -45,10 +45,10 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 ## Conventions for this repo
 - Units: none fixed (the example function's paths are unitless).
 - A change to the template is a change to hundreds of repos: every bootstrap change gets a new version number, a test that needs no network, an end-to-end demo run and a first run from an empty `Utilities` before it is merged.
-- Other repos ask for template changes by change request in `Documents/Claude/requests/`; at session start each one without a `Taken:` line becomes a W-item.
+- Requests between repos (KIT-D052, skill `change-requests`): other repos ask for template changes with `REQ_<Repo>_<W>.md` files in this repo's mailbox, `%USERPROFILE%\Desktop\Claude\Requests\Templates\`, listed by the start-up hook; each becomes a W-item and gets a receipt. Templates' own requests go to the receiver's mailbox there (the kit's: `_Kit`). Never into another repo's folders.
 
 ## Related repos
-- DebugTools (`ivsg-psu/Errata_Tutorials_DebugTools`): the installer copy in `Installer/` and the `fcn_DebugTools_*` functions the bootstrap calls; it sends bootstrap change requests here. Change requests go to `<that repo>\Documents\Claude\requests\` (KIT-D049). Its path on this computer is not yet in `CLAUDE.local.md`.
+- DebugTools (`ivsg-psu/Errata_Tutorials_DebugTools`): the installer copy in `Installer/` and the `fcn_DebugTools_*` functions the bootstrap calls; it sends bootstrap change requests here. Requests to it go to its mailbox in `%USERPROFILE%\Desktop\Claude\Requests\` (named as its folder on disk; KIT-D052). Its path on this computer is not yet in `CLAUDE.local.md`.
 - Every IVSG MATLAB repo: copies the bootstrap block and layout from here; each moves to a new version in its own session.
 - Laps (`ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps`): the full worked example of the template.
 - The kit (Claude_BrennanStarterKit): skills `matlab-ivsg-style` and `repo-migration` describe this template and must match it (W007).

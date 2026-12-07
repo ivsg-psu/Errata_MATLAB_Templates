@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-07)
-Next IDs: Q017 · S001 · W017 · D014 · T002 · B001 · L006 · R001
+Next IDs: Q019 · S001 · W020 · D014 · T002 · B001 · L006 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -16,7 +16,8 @@ Next IDs: Q017 · S001 · W017 · D014 · T002 · B001 · L006 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none)
+- Q017 (2026-12-07 18:51): kit request D (Templates L005: one low-friction, walled-off process for requests between repos) looks answered by KIT-D052 (shared folder `%USERPROFILE%\Desktop\Claude\Requests\`, skill `change-requests`, hook lists requests and receipts). A (recommended): count D as answered; don't re-send it; it comes off W006. B: re-send D as `REQ_Templates_W020`, saying what KIT-D052 still lacks (Sean to name it).
+- Q018 (2026-12-07 18:51): W011's DebugTools request (`from_Templates_2026-12-06_c.md`) is already in process in DebugTools, delivered by hand (D014). A (recommended): leave it; W011 closes on DebugTools' release, checked by hand. B: re-send it as `REQ_Templates_W011` into DebugTools' mailbox, so a receipt comes back here; the DebugTools session would see it as a new request and must match it to the one it already has.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -29,8 +30,11 @@ Next IDs: Q017 · S001 · W017 · D014 · T002 · B001 · L006 · R001
   - Request B, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_b.md`: skills `matlab-ivsg-style` and `repo-migration` still describe template v1.2: no `dependencies.json`, no `IVSG template release` line. Done when: both name v1.3, `dependencies.json` and the release line. — links: D002, D007 (this was W007, merged in at Sean's suggestion, 10:57)
   - Request C (added 14:55), `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_d.md`: `git-workflow` §3's `git switch -c claude/<…> origin/main` makes the branch push to `main` (L004). Done when: §3 says `git switch --no-track -c …`. — links: L004
   - Request D (added 15:20), `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_e.md`: one universal, low-friction, walled-off process for requests between repos: a skill and request template; the request lands in the receiving repo; no-prompt write allowed only by a create-only hook limited to `<related repo>\Documents\Claude\requests\from_<ThisRepo>_*.md` (L005). Done when: a kit release has the skill, template, hook and its test; then Templates moves A-D into the receiving repos that way. — links: L005, D014
-  - **New process since 2026-12-07 (KIT-D052, skill `change-requests`):** requests go as `REQ_Templates_<W>.md` into the receiver's mailbox in `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\` (the kit's: `_Kit`), and receipts come back to `Requests\Templates\`. This looks like the kit's answer to request D (to confirm with Sean). Not yet done here: re-send A, B, C (and D if still wanted) that way, each under its own W-item (the W-ID names the file), and fix `CLAUDE.md` ("Conventions", "Related repos": they still say `Documents/Claude/requests/`, which now disagrees with the global rules).
-  - Where the requests go (until re-sent): all stay in `requests_out`; **Sean hands them to the kit session himself** (D009, Q012: B, 11:09). Nothing written in the kit repo.
+  - **Re-sent 2026-12-07 18:51 by the new process (KIT-D052, skill `change-requests`)** into `%USERPROFILE%\Desktop\Claude\Requests\_Kit\`; receipts come back to `Requests\Templates\`. W006 stays the umbrella (Sean's 10:55 condition); it closes when W017-W019 have `Done:` receipts and Sean confirms.
+  - W017 [P3] Waiting on _Kit: REQ_Templates_W017 (request A, who creates `claude/` branches).
+  - W018 [P3] Waiting on _Kit: REQ_Templates_W018 (request B, skills describe template v1.2; updated to name v1.4 and `DemoScripts/`).
+  - W019 [P3] Waiting on _Kit: REQ_Templates_W019 (request C, `--no-track`).
+  - Request D: not re-sent; Q017. The old files in `Project_Templates\requests_out\` stay as the record.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
