@@ -1,4 +1,4 @@
-# Work queue: Templates   (updated 2026-12-06)
+# Work queue: Templates   (updated 2026-12-07)
 Next IDs: Q017 · S001 · W017 · D014 · T002 · B001 · L006 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
@@ -24,7 +24,7 @@ Next IDs: Q017 · S001 · W017 · D014 · T002 · B001 · L006 · R001
 
 ## Blocked
 - W011 [P2] **Waiting on DebugTools:** `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_c.md` (Sean, 12:09): in `fcn_DebugTools_menuManageSelections`, (1) `s` is always "submit", so a demo menu's "Start over" asks "really submit?"; (2) scripted answers so a test can drive the menu under `-batch` (no `input`, `pause`, `clc`, nor saved answers in `Data/`). **Delivered by Sean (by path), in process in DebugTools** (D014, 15:14; Q014 closed). Done when: a DebugTools release has both, and Templates' demo menu and test use them (then W010's menu section). — links: W009, W010
-- W006 [P3] **Waiting on the kit** (Claude_BrennanStarterKit): two change requests, written 2026-12-06 10:57 — **still open: closed only when Sean confirms both were passed to the kit agent and fixed** (Sean, 10:55: "Do not close out this question yet… We'll close it out once I can confirm that the issue has been passed along and fixed.")
+- W006 [P3] **Waiting on the kit** (Claude_BrennanStarterKit): four change requests (A, B written 2026-12-06 10:57; C, D added later) — **still open: closed only when Sean confirms they were passed to the kit agent and fixed** (Sean, 10:55: "Do not close out this question yet… We'll close it out once I can confirm that the issue has been passed along and fixed.")
   - Request A, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06.md`: the kit's skills disagree on who creates `claude/` branches. `git-workflow` §3 says Claude (as D004 here); `matlab-ivsg-style` Roles and §7 and the `CLAUDE.md` template's Owner comment say the owner. The general rule is Sean's call ("Claude creates branches for now, but this is a test situation", 03:37). Done when: the kit says one thing in all places. — links: D004, Q008
   - Request B, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_b.md`: skills `matlab-ivsg-style` and `repo-migration` still describe template v1.2: no `dependencies.json`, no `IVSG template release` line. Done when: both name v1.3, `dependencies.json` and the release line. — links: D002, D007 (this was W007, merged in at Sean's suggestion, 10:57)
   - Request C (added 14:55), `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_d.md`: `git-workflow` §3's `git switch -c claude/<…> origin/main` makes the branch push to `main` (L004). Done when: §3 says `git switch --no-track -c …`. — links: L004
