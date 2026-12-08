@@ -61,6 +61,6 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 ## Gotchas
 - The bootstrap's functions are local functions of the demo script, so a test pulls their code out of the demo; match `^function` at line start, or the `%% function <name>` comment above it is taken instead (2026-12-06, W001 test).
 - `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
-- New `claude/` branches: `git switch --no-track -c claude/<date>-<topic> origin/main`. Without `--no-track` the branch's upstream is `origin/main`, and a Push from GitHub Desktop on it goes straight to `main` (2026-12-06 14:52, L004).
+- New `claude/` branches: as in skill `git-workflow` §3 step 1 (`git switch --no-track -c …`, KIT-D053). Found here first: without `--no-track` a Push from GitHub Desktop goes straight to `main` (2026-12-06 14:52, L004).
 - The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).
 - Times in messages, the git log and commit-file names: read the clock before writing them. Within 5 minutes of the true time is good enough and needs no slip report: the times are for ordering messages against other sessions' work and for pointing back to a message (L003). Off by more: correct it and say so.
