@@ -48,6 +48,7 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - Requests between repos (KIT-D052, skill `change-requests`): other repos ask for template changes with `REQ_<Repo>_<W>.md` files in this repo's mailbox, `%USERPROFILE%\Desktop\Claude\Requests\Templates\`, listed by the start-up hook; each becomes a W-item and gets a receipt. Templates' own requests go to the receiver's mailbox there (the kit's: `_Kit`). Never into another repo's folders.
 
 ## Related repos
+- Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
 - DebugTools (`ivsg-psu/Errata_Tutorials_DebugTools`): the installer copy in `Installer/` and the `fcn_DebugTools_*` functions the bootstrap calls; it sends bootstrap change requests here. Requests to it go to its mailbox in `%USERPROFILE%\Desktop\Claude\Requests\` (named as its folder on disk; KIT-D052). Its path on this computer is not yet in `CLAUDE.local.md`.
 - Every IVSG MATLAB repo: copies the bootstrap block and layout from here; each moves to a new version in its own session.
 - Laps (`ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps`): the full worked example of the template.
