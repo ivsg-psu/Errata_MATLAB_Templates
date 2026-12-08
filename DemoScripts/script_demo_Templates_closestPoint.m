@@ -21,6 +21,10 @@
 % 2026_12_06 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script (W014), in the style of
 %   % script_demo_Templates_findHalfway
+%
+% 2026_12_08 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Point labels moved outside each corner of the path, so "P4" no longer
+%   % sits on the path line (fcn_INTERNAL_labelPoints)
 
 % TO-DO:
 %
@@ -66,9 +70,7 @@ queryXY = [3 3];
 numSegments = size(pathXY,1) - 1;
 plot(demoAxes, pathXY(:,1), pathXY(:,2), 'b-o', 'LineWidth', 1.5, 'MarkerFaceColor', 'b', ...
 	'DisplayName', 'The path, from P1 to P4');
-for ith_point = 1:size(pathXY,1)
-	text(demoAxes, pathXY(ith_point,1)+0.3, pathXY(ith_point,2)-0.4, sprintf('P%.0f', ith_point));
-end
+fcn_INTERNAL_labelPoints(demoAxes, pathXY);
 plot(demoAxes, queryXY(1), queryXY(2), 'ks', 'MarkerSize', 10, 'MarkerFaceColor', 'y', ...
 	'DisplayName', 'The point Q');
 text(demoAxes, queryXY(1)-0.3, queryXY(2), 'Q', 'HorizontalAlignment', 'right');
@@ -165,6 +167,53 @@ else
 end
 set(demoFigure, 'Name', figureName, 'NumberTitle', 'off');
 end % Ends fcn_INTERNAL_openDemoFigure
+
+%% fcn_INTERNAL_labelPoints
+function pointLabels = fcn_INTERNAL_labelPoints(demoAxes, pathXY)
+% Names each point P1, P2, ... and places the name outside the corner the
+% path makes there, so the name never sits on the path line. At an end
+% point, "outside" is straight away from the one segment; at a corner, it
+% is away from both segments (the outside of the bend).
+numPoints = size(pathXY,1);
+pointLabels = gobjects(numPoints,1);
+labelGap = 0.25; % distance from the point to the label's nearest corner
+for ith_point = 1:numPoints
+	awayDirection = [0 0];
+	if ith_point > 1
+		towardPrevious = pathXY(ith_point-1,:) - pathXY(ith_point,:);
+		awayDirection = awayDirection - towardPrevious/norm(towardPrevious);
+	end
+	if ith_point < numPoints
+		towardNext = pathXY(ith_point+1,:) - pathXY(ith_point,:);
+		awayDirection = awayDirection - towardNext/norm(towardNext);
+	end
+	if norm(awayDirection) < 1e-6
+		% A straight-through point: go to the side of the path instead
+		awayDirection = [-towardNext(2) towardNext(1)];
+	end
+	awayDirection = awayDirection/norm(awayDirection);
+
+	% Anchor the label by its corner nearest the point, so the text grows
+	% away from the path
+	if awayDirection(1) > 0.3
+		horizontalAlignment = 'left';
+	elseif awayDirection(1) < -0.3
+		horizontalAlignment = 'right';
+	else
+		horizontalAlignment = 'center';
+	end
+	if awayDirection(2) > 0.3
+		verticalAlignment = 'bottom';
+	elseif awayDirection(2) < -0.3
+		verticalAlignment = 'top';
+	else
+		verticalAlignment = 'middle';
+	end
+	labelXY = pathXY(ith_point,:) + labelGap*awayDirection;
+	pointLabels(ith_point) = text(demoAxes, labelXY(1), labelXY(2), sprintf('P%.0f', ith_point), ...
+		'HorizontalAlignment', horizontalAlignment, 'VerticalAlignment', verticalAlignment);
+end
+end % Ends fcn_INTERNAL_labelPoints
 
 %% fcn_INTERNAL_narrate
 function fcn_INTERNAL_narrate(demoAxes, goalText, stepLines, secondsToShow)

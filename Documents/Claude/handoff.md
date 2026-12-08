@@ -1,5 +1,6 @@
 # Handoff — 2026-12-08 01:38
 Was doing: nothing in progress. HANDOFF at Sean's request (01:38: "Need to shut down to ingest rule changes"). This session closed W017 and W019 (kit receipts Done; evidence checked in the installed skills, 00:32) and recorded D015 (Q017 A: kit request D answered by KIT-D052). Records are committed on local branch `claude/2026-12-06-records-b` (made with `--no-track`; its upstream is `origin/claude/2026-12-06-records-b`, not `main`. At 01:38 git said "ahead by 2 commits", so 270e9d6 was pushed, likely by Sean from GitHub Desktop; 02e5bce and the handoff commit are not. Records only: no merge request, L002).
+Update 2026-12-08 03:21: Sean merged `claude/2026-12-06-records-b` to main (PR #12, 4712a8c). Current branch: `claude/2026-12-08-demo-labels` (from origin/main, `--no-track`), for the P4 label fix in the demos.
 Files touched (uncommitted): none after this handoff's commit
 Running now: nothing
 Next step: after the restart, check the start-up hook for kit version and new receipts (W018). Then W016 when DebugTools' next release is out (install it, rerun `Project_Templates\scratch\claudeRun_releaseCheckTemplates.m`); W010 after W011; debugging the demos with Sean ("P4" labels overlap the path line in findHalfway and closestPoint). W006 closes only when W018 is Done and Sean confirms (his 2026-12-06 10:55 condition).
