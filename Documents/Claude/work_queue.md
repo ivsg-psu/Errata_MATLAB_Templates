@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-08)
-Next IDs: Q019 · S001 · W020 · D016 · T002 · B001 · L007 · R001
+Next IDs: Q019 · S001 · W020 · D016 · T003 · B001 · L007 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -8,22 +8,21 @@ Next IDs: Q019 · S001 · W020 · D016 · T002 · B001 · L007 · R001
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- W010 [P1] The demo menu in detail (Sean's second task, 2026-12-06 11:43): settle how the menu works, then write section 4 of `Documents/Documentation_Templates_DemoScripts.md` — done when: Sean has tried the menu and section 4 describes it. Noted for it: in `fcn_DebugTools_menuManageSelections`, `s` is also "submit", so "Start over" with demos not yet shown first asks "Do you really want to submit this?" (same in VDClass); sent to DebugTools as W011.
-- W016 [P2] When DebugTools' next release is out (it carries the fix for the release check's crash on `dependencies.json` = `[]`, D012): install it, rerun `Project_Templates\scratch\claudeRun_releaseCheckTemplates.m`, and confirm the release check accepts `DemoScripts/` and its scripts — done when: the release check runs to the end on this repo — links: D012, W009. **2026-12-08 04:17: DebugTools_2026_12_07b is out** (the demo installed it and refreshed `Installer/`); whether it carries the `[]` fix is not yet checked.
+- W010 [P1] The demo menu in detail (Sean's second task, 2026-12-06 11:43) — done when: Sean has tried the menu (T002) and section 5 of `Documents/Documentation_Templates_DemoScripts.md` describes it. **Section 5 written 2026-12-08 (offline, L006); waits only on T002.**
 - (W006 is in Blocked, waiting on the kit)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q018 (2026-12-07 18:51; asked again 2026-12-08 00:33, Sean 01:37: "Wait. Mailbox is not yet installed on DebugTools. Revisit this question later." Ask again once DebugTools has its mailbox): W011's DebugTools request (`from_Templates_2026-12-06_c.md`) is already in process in DebugTools, delivered by hand (D014). A (recommended): leave it; W011 closes on DebugTools' release, checked by hand. B: re-send it as `REQ_Templates_W011` into DebugTools' mailbox, so a receipt comes back here; the DebugTools session would see it as a new request and must match it to the one it already has.
+- (none open. Q018, re-send W011 to DebugTools' mailbox?, became moot 2026-12-08 04:31: DebugTools_2026_12_07b already carries W011, checked by hand, which is what its option A said would happen. Closed by Claude under L006; Sean may reopen.)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
 - T001 (W012): try both demos from the menu; judge narration and pacing. In `Documents/Documentation_Templates_DemoScripts.md`, "Tests for the user".
+- T002 (W010, W011): the menu's `s` and Enter as a person meets them; one judgement asked (Enter runs the first demo not yet shown: does that suit?). Same file.
 
 ## Blocked
-- W011 [P2] **Waiting on DebugTools:** `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_c.md` (Sean, 12:09): in `fcn_DebugTools_menuManageSelections`, (1) `s` is always "submit", so a demo menu's "Start over" asks "really submit?"; (2) scripted answers so a test can drive the menu under `-batch` (no `input`, `pause`, `clc`, nor saved answers in `Data/`). **Delivered by Sean (by path), in process in DebugTools** (D014, 15:14; Q014 closed). Done when: a DebugTools release has both, and Templates' demo menu and test use them (then W010's menu section). — links: W009, W010
 - W006 [P3] **Waiting on the kit** (Claude_BrennanStarterKit): four change requests (A, B written 2026-12-06 10:57; C, D added later) — **still open: closed only when Sean confirms they were passed to the kit agent and fixed** (Sean, 10:55: "Do not close out this question yet… We'll close it out once I can confirm that the issue has been passed along and fixed.")
   - Request A, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06.md`: the kit's skills disagree on who creates `claude/` branches. `git-workflow` §3 says Claude (as D004 here); `matlab-ivsg-style` Roles and §7 and the `CLAUDE.md` template's Owner comment say the owner. The general rule is Sean's call ("Claude creates branches for now, but this is a test situation", 03:37). Done when: the kit says one thing in all places. — links: D004, Q008
   - Request B, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_b.md`: skills `matlab-ivsg-style` and `repo-migration` still describe template v1.2: no `dependencies.json`, no `IVSG template release` line. Done when: both name v1.3, `dependencies.json` and the release line. — links: D002, D007 (this was W007, merged in at Sean's suggestion, 10:57)
@@ -52,6 +51,8 @@ Next IDs: Q019 · S001 · W020 · D016 · T002 · B001 · L007 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-08 W011 (offline, L006): DebugTools_2026_12_07b has both asks: optional `IsSubmit`/`IsDefaultWhenDone` fields, and scripted answers from `MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES` (read in its header and code). The demo menu now sets `IsSubmit = false` on every line and `IsDefaultWhenDone` on `q`, and runs under `-batch` when answers are scripted. Tests: `claudeRun_testDemoScriptsTemplates` all cases passed, with new case 5 driving the real menu (`s|3|q`: no "really submit?"; all six demos then Enter: Enter quits; menu memory file untouched); Code Analyzer 0 messages on 7 `.m` files. Section 5 of the DemoScripts design file written (W010, waits on T002); README v1.4 notes name DebugTools 2026_12_07b.
+- 2026-12-08 W016 (offline): with DebugTools_2026_12_07b, `claudeRun_releaseCheckTemplates` ran to the end: root folder, main demo text checks and `dependencies.json` all PASSED (the `[]` crash of D012 is fixed); the one test script passed. `DemoScripts/` raised no complaint (its scripts have no test pairs, by design).
 - 2026-12-08 P4 labels (left from W013/W014, Sean 04:16 "Yes, start it"): in `findHalfway` and `closestPoint`, point labels now sit outside each corner of the path (`fcn_INTERNAL_labelPoints`); in findHalfway the s values go under each point's name. Tests: `claudeRun_testDemoScriptsTemplates` all cases passed, with a new check that no "P<n>" label's box touches the path line (4 labels each in the two demos); Code Analyzer 0 messages on 7 `.m` files; final pictures checked by Claude. On `claude/2026-12-08-demo-labels`.
 - 2026-12-08 W017, W019 (kit requests A and C; receipts Done, kit 0ffb89b, KIT-D053). Evidence checked 00:32 in the installed kit: skill `git-workflow` §3 step 1 is `git fetch origin`, then `git switch --no-track -c claude/<YYYY-MM-DD>-<topic> origin/main` ("Claude makes the branch; KIT-D053"); skill `matlab-ivsg-style` Roles ("In branch mode Claude makes its own `claude/` branch") and §7 ("on a `claude/` branch (made as in `git-workflow` §3)"); the kit's `profiles\core\repo\CLAUDE.md` Owner comment ("in branch mode Claude makes its own claude/ branches, KIT-D053"). Both receipts added to `Requests\Templates\seen.txt`; `CLAUDE.md` Gotchas' `--no-track` line now points to the skill.
 - 2026-12-06 W015 (Q015: A, D011): the demo's RepoShortName comment spells out `MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS` and `..._FLAG_DO_DEBUG`, as VDClass did. Release check, 14:41: both text checks PASSED (FAILED before); it then stops on DebugTools' `[]` crash (D012). Demo tests rerun: all cases passed; Code Analyzer 0 messages.

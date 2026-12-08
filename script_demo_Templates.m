@@ -107,6 +107,14 @@
 %   %   % MATLABFLAG_<REPO>_FLAG_CHECK_INPUTS and _FLAG_DO_DEBUG, which the
 %   %   % release check looks for as text (as VDClass did, 2026_12_02;
 %   %   % Q015). Before, every repo made from the template failed that check
+%   % * Demo menu (2026_12_08, W011): every line has IsSubmit = false, so
+%   %   % "s" (start over) no longer asks "Do you really want to submit
+%   %   % this?", and "q" has IsDefaultWhenDone = true; under matlab -batch
+%   %   % the menu runs when a test lists its answers in
+%   %   % MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES (both from DebugTools
+%   %   % 2026_12_07b)
+%   % * The findHalfway and closestPoint demos place their point labels
+%   %   % outside the path's corners, off the path line (2026_12_08)
 
 % TO-DO:
 %
@@ -232,7 +240,8 @@ disp('Welcome to the demo code for the Templates library!')
 % that runs it outside the menu, so it can be copied. q leaves the menu;
 % s clears the "shown" marks. The menu remembers which demos were shown in
 % Data/answersSoFar_Templates_demo.mat (git-ignored). It needs a person at
-% the keyboard, so it is skipped when MATLAB was started with -batch.
+% the keyboard, so it is skipped when MATLAB was started with -batch,
+% unless a test gives it scripted answers (see below).
 
 % EDIT HERE: false skips the menu (for example, to only install)
 flagShowDemoMenu = true;
@@ -275,8 +284,18 @@ if flagShowDemoMenu
 	[demoMenu.FunctionMore] = deal('');
 	[demoMenu.isAllowableMenuOption] = deal(true);
 	[demoMenu.AssignmentString] = deal('Templates_demo');
+	% No line submits anything, so "s" (start over) never asks "Do you
+	% really want to submit this?"; Enter, once every demo has been shown,
+	% picks "q" (these two fields need DebugTools 2026_12_07b or later;
+	% the bootstrap installs the newest release)
+	[demoMenu.IsSubmit] = deal(false);
+	[demoMenu.IsDefaultWhenDone] = deal(false);
+	demoMenu(end).IsDefaultWhenDone = true;
 
-	if batchStartupOptionUsed
+	% Under matlab -batch no one can type, so the menu is skipped, unless a
+	% test has listed the answers in MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES
+	% (for example '3|q': run demo 3, then quit)
+	if batchStartupOptionUsed && isempty(getenv('MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES'))
 		fprintf(1,'The demo menu is skipped: MATLAB was started with -batch, so no one can answer it.\n');
 	else
 		fcn_DebugTools_menuManageSelections(demoMenu);

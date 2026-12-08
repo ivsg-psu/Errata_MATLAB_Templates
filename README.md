@@ -254,6 +254,7 @@ Releases are listed newest first. Each release's full notes are cut from the dem
 ### 2026_12_06b (in progress): Template v1.4
 
 * New folder DemoScripts, beside Functions, for demo scripts (see <a href="#directories">Directories</a>), with two examples. The demo script opens with a menu that runs them. To move a repo to v1.4: add the folder and `'DemoScripts'` to ProjectFolders, move any demo scripts into it, and add `Data/answersSoFar_*.mat` to .gitignore.
+* The demo menu needs DebugTools 2026_12_07b or later (installed by the demo): choosing s (start over) no longer asks "Do you really want to submit this?", and tests can drive the menu under `matlab -batch` with scripted answers. Details: `Documents/Documentation_Templates_DemoScripts.md`, section 5.
 
 File versions in release v1.4 (only the changes from v1.3; the rest as listed under v1.3):
 

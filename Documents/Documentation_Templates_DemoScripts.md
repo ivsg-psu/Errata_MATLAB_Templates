@@ -2,12 +2,13 @@
 
 *Where a repo's demo scripts live, why, and how a demo shows its work. Written so other repos (and, later, a kit skill) can follow it. Layout from `Documentation_Templates_template.md`.*
 
-**Status:** BUILT in template v1.4 (in progress), 2026-12-06, Sean Brennan (drafted with Claude). The menu that runs the demos (section 5) is described in full in W010.
+**Status:** BUILT in template v1.4 (in progress), 2026-12-06, Sean Brennan (drafted with Claude). The menu that runs the demos is described in section 5 (W010, 2026-12-08).
 
 ## Review now
 
 - Section 3, how a demo shows its work (Sean's rules of 2026-12-06 12:41), and the two examples that follow it (section 4).
-- T001 below: try both demos from the menu.
+- T001 below: try the demos from the menu.
+- Section 5, the demo menu (new, 2026-12-08), and T002: try `s` and Enter in the menu.
 
 ## 1. What it is for
 
@@ -76,11 +77,27 @@ Both call the function without `FigNum`, so the function draws no figure of its 
 
 ## 5. The demo menu
 
-*(To be written in W010.)* In short, for now: `script_demo_Templates` opens with a menu of the demo scripts, built from one EDIT HERE list (`demoList`: script name, title, about how long it takes) and run by `fcn_DebugTools_menuManageSelections`, as in VDClass's `script_demo_VD`. For each demo it sets `demoMenuChoice` in the base workspace, runs the script there, then echoes its run command (section 3, rule 1). Under `matlab -batch` the menu is built but not shown. Two changes asked of DebugTools first: the `s` key, and scripted answers for tests (Templates W011).
+The main demo, `script_demo_<Repo>.m`, ends with a menu of the demo scripts, in the Command Window, as in VDClass's `script_demo_VD`. It is run by `fcn_DebugTools_menuManageSelections` (DebugTools 2026_12_07b or later for items 5 and 6).
+
+1. **One list, in one place:** the EDIT HERE cell array `demoList`, one row per demo: the script's name (in `DemoScripts/`), its title, and about how long it takes (`'about 15 s'`). A new demo is one new row; nothing else changes. A second EDIT HERE line, `flagShowDemoMenu = true;`, set to `false`, skips the menu (to only install).
+2. **What the user sees:** one numbered line per demo, `<title> (<about how long>)`, then `s` (start over) and `q` (quit). The user types a number and presses Enter. A demo already shown is marked "shown".
+3. **What choosing a demo does** (the line's `FunctionSubmission`, built from `demoList`):
+   1. sets `demoMenuChoice` in the base workspace to the option's character, so the demo names its figure `Demo <n>: ...` (section 3, rule 3);
+   2. runs the script in the base workspace, so its results stay there afterward;
+   3. marks the line "shown";
+   4. echoes the one command that runs the demo outside the menu, and waits for a key (section 3, rule 1).
+   The text passes through `sprintf` inside the menu, so it holds no `%` or `\`.
+4. **`s` and `q`:** `s` clears the "shown" marks; `q` leaves the menu.
+5. **Nothing is submitted:** every line has `IsSubmit = false`, so no choice asks "Do you really want to submit this?" (before DebugTools 2026_12_07b, `s` always did; Templates W011). Enter alone runs the first demo not yet shown; once every demo has been shown, Enter picks `q` (`IsDefaultWhenDone = true` on that line).
+6. **No one at the keyboard:** under `matlab -batch` the menu is skipped with one line saying so, unless a test lists the answers first: `setenv('MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES','3|q')` runs demo 3, then quits. With scripted answers the menu does not clear the screen or wait, and does not read or write its memory file. The test clears the list afterward: `setenv('MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES','')`.
+7. **Memory:** the menu keeps the "shown" marks between runs in `Data/answersSoFar_<Repo>_demo.mat`, which `.gitignore` keeps out of git (`Data/answersSoFar_*.mat`).
+8. **Tested by** (Claude's hidden test, `Project_Templates\scratch\claudeRun_testDemoScriptsTemplates.m`): each menu line's exact text run as the menu runs it (case 3); the real menu driven by scripted answers, `s|3|q` (no "really submit?", demo 3 runs and echoes its command) and every demo then Enter (Enter quits), leaving the memory file as it was (case 5).
+
+To copy the menu into another repo: copy the section "The demo menu" of `script_demo_Templates.m` as it is, then change only `demoList` and the `AssignmentString` (`'<Repo>_demo'`).
 
 ## 6. Plan
 
-1. W010: decide the details of the menu and write section 5, after DebugTools' answer to W011.
+1. ~~W010: decide the details of the menu and write section 5, after DebugTools' answer to W011.~~ Done 2026-12-08 (section 5); closes when Sean has tried it (T002).
 2. Then a kit skill (or a section of skill `matlab-ivsg-style`) made from this file.
 3. If many repos copy the three local functions of section 4, move them into DebugTools as functions with tests.
 
@@ -95,10 +112,20 @@ Choose 1, read the figure to the end, press a key in the figure; read the Comman
 - (A) Each demo opens one figure, named "Demo 1: ..." or "Demo 2: ...", whose title states the goal and then narrates each step as the plot changes.
 - (B) Each step stays long enough to read (at least 2 s).
 - (C) After each demo, the Command Window shows only the run command, until a key is pressed.
-- (D) Known, not a bug here: choosing s before both demos are shown asks "Do you really want to submit this?" (DebugTools, W011).
+- (D) ~~Known, not a bug here: choosing s before both demos are shown asks "Do you really want to submit this?" (DebugTools, W011).~~ Fixed 2026-12-08: see T002.
 
 (Sean, 2026-12-06 12:50, demo 3: "demo works. Very simple and clear also." Demos 1, 2 and 4 to 6 not yet reported.)
 (Sean, 2026-12-06 13:53, after demos 4 to 6: "This example looks great!")
+
+T002. The menu's keys, as a person meets them (section 5). Claude's hidden test already checks that `s` asks nothing and that Enter quits once all are shown; this step is for how it feels. In MATLAB, from the repo root:
+```matlab
+close all; clear functions; clc
+script_demo_Templates
+```
+Type s and Enter before any demo is shown; then choose 3 and finish it; then press Enter alone; then q if the menu is still open.
+- (A) `s` starts over at once, with no "Do you really want to submit this?".
+- (B) Enter alone, with some demos not yet shown, runs the first demo not yet shown (DebugTools' default; Claude did not change it). Does that suit a demo menu?
+- (C) The menu's lines and marks read clearly.
 
 ## Open questions
 
@@ -110,8 +137,9 @@ Choose 1, read the figure to the end, press a key in the figure; read the Comman
 
 - 2026-12-06 11:43, Sean Brennan: asked for a `DemoScripts` folder beside `Functions` (W009), with two example scripts, a menu like VDClass's, and a clear note of its purpose. Sean added `'DemoScripts'` to `ProjectFolders` himself. Claude chose this file as the notes' home: one file that a skill can later be made from. README "Directories" has one line pointing here.
 - 2026-12-06 12:41, Sean Brennan: the demo examples are to be exemplars that other repos follow; his rules for echoing the run command, the Command Window, the one narrating figure, its order, pace and end are section 3 (W012). Claude rewrote both examples to follow them, added section 3, and renumbered: the examples are now section 4, the menu section 5, the plan section 6.
+- 2026-12-08, Claude (Sean offline, L006): DebugTools 2026_12_07b carries both W011 changes (`IsSubmit`/`IsDefaultWhenDone`, scripted answers). The demo menu now uses them, and section 5 is written (W010). Choices Claude made without asking: no line submits; Enter picks `q` once all demos are shown; under `-batch` the menu runs only when answers are scripted. T002 added.
 
 ## Sources
 
 - VDClass, `script_demo_VD.m`, section "The demo menu" (read 2026-12-06).
-- DebugTools, `fcn_DebugTools_menuManageSelections.m` (DebugTools_2026_12_05).
+- DebugTools, `fcn_DebugTools_menuManageSelections.m` (DebugTools_2026_12_05; its header re-read in DebugTools_2026_12_07b on 2026-12-08 for `IsSubmit`, `IsDefaultWhenDone` and `MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES`).
