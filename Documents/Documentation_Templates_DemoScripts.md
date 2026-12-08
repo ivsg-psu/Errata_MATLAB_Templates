@@ -7,8 +7,7 @@
 ## Review now
 
 - Section 3, how a demo shows its work (Sean's rules of 2026-12-06 12:41), and the two examples that follow it (section 4).
-- T001 below: try the demos from the menu.
-- Section 5, the demo menu (new, 2026-12-08), and T002: try `s` and Enter in the menu.
+- Nothing waiting: T001 and T002 passed (2026-12-08 04:40).
 
 ## 1. What it is for
 
@@ -88,7 +87,7 @@ The main demo, `script_demo_<Repo>.m`, ends with a menu of the demo scripts, in 
    4. echoes the one command that runs the demo outside the menu, and waits for a key (section 3, rule 1).
    The text passes through `sprintf` inside the menu, so it holds no `%` or `\`.
 4. **`s` and `q`:** `s` clears the "shown" marks; `q` leaves the menu.
-5. **Nothing is submitted:** every line has `IsSubmit = false`, so no choice asks "Do you really want to submit this?" (before DebugTools 2026_12_07b, `s` always did; Templates W011). Enter alone runs the first demo not yet shown; once every demo has been shown, Enter picks `q` (`IsDefaultWhenDone = true` on that line).
+5. **Nothing is submitted:** every line has `IsSubmit = false`, so no choice asks "Do you really want to submit this?" (before DebugTools 2026_12_07b, `s` always did; Templates W011). Enter alone runs the first demo not yet shown, which leads the user through every demo (Sean, T002); once every demo has been shown, Enter picks `q` (`IsDefaultWhenDone = true` on that line).
 6. **No one at the keyboard:** under `matlab -batch` the menu is skipped with one line saying so, unless a test lists the answers first: `setenv('MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES','3|q')` runs demo 3, then quits. With scripted answers the menu does not clear the screen or wait, and does not read or write its memory file. The test clears the list afterward: `setenv('MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES','')`.
 7. **Memory:** the menu keeps the "shown" marks between runs in `Data/answersSoFar_<Repo>_demo.mat`, which `.gitignore` keeps out of git (`Data/answersSoFar_*.mat`).
 8. **Tested by** (Claude's hidden test, `Project_Templates\scratch\claudeRun_testDemoScriptsTemplates.m`): each menu line's exact text run as the menu runs it (case 3); the real menu driven by scripted answers, `s|3|q` (no "really submit?", demo 3 runs and echoes its command) and every demo then Enter (Enter quits), leaving the memory file as it was (case 5).
@@ -97,35 +96,13 @@ To copy the menu into another repo: copy the section "The demo menu" of `script_
 
 ## 6. Plan
 
-1. ~~W010: decide the details of the menu and write section 5, after DebugTools' answer to W011.~~ Done 2026-12-08 (section 5); closes when Sean has tried it (T002).
+1. ~~W010: decide the details of the menu and write section 5, after DebugTools' answer to W011.~~ Done 2026-12-08 (section 5); Sean tried it (T002 passed, 04:40).
 2. Then a kit skill (or a section of skill `matlab-ivsg-style`) made from this file.
 3. If many repos copy the three local functions of section 4, move them into DebugTools as functions with tests.
 
 ## Tests for the user
 
-T001. Try the demos from the menu, and judge the pacing and the narration (demo 3, findHalfway, was added after this step was written: try it the same way). In MATLAB, from the repo root:
-```matlab
-close all; clear functions; clc
-script_demo_Templates
-```
-Choose 1, read the figure to the end, press a key in the figure; read the Command Window, press a key; then choose 2 and do the same; then q.
-- (A) Each demo opens one figure, named "Demo 1: ..." or "Demo 2: ...", whose title states the goal and then narrates each step as the plot changes.
-- (B) Each step stays long enough to read (at least 2 s).
-- (C) After each demo, the Command Window shows only the run command, until a key is pressed.
-- (D) ~~Known, not a bug here: choosing s before both demos are shown asks "Do you really want to submit this?" (DebugTools, W011).~~ Fixed 2026-12-08: see T002.
-
-(Sean, 2026-12-06 12:50, demo 3: "demo works. Very simple and clear also." Demos 1, 2 and 4 to 6 not yet reported.)
-(Sean, 2026-12-06 13:53, after demos 4 to 6: "This example looks great!")
-
-T002. The menu's keys, as a person meets them (section 5). Claude's hidden test already checks that `s` asks nothing and that Enter quits once all are shown; this step is for how it feels. In MATLAB, from the repo root:
-```matlab
-close all; clear functions; clc
-script_demo_Templates
-```
-Type s and Enter before any demo is shown; then choose 3 and finish it; then press Enter alone; then q if the menu is still open.
-- (A) `s` starts over at once, with no "Do you really want to submit this?".
-- (B) Enter alone, with some demos not yet shown, runs the first demo not yet shown (DebugTools' default; Claude did not change it). Does that suit a demo menu?
-- (C) The menu's lines and marks read clearly.
+(none open: T001 and T002 passed 2026-12-08 04:40; see the Change log)
 
 ## Open questions
 
@@ -138,6 +115,9 @@ Type s and Enter before any demo is shown; then choose 3 and finish it; then pre
 - 2026-12-06 11:43, Sean Brennan: asked for a `DemoScripts` folder beside `Functions` (W009), with two example scripts, a menu like VDClass's, and a clear note of its purpose. Sean added `'DemoScripts'` to `ProjectFolders` himself. Claude chose this file as the notes' home: one file that a skill can later be made from. README "Directories" has one line pointing here.
 - 2026-12-06 12:41, Sean Brennan: the demo examples are to be exemplars that other repos follow; his rules for echoing the run command, the Command Window, the one narrating figure, its order, pace and end are section 3 (W012). Claude rewrote both examples to follow them, added section 3, and renumbered: the examples are now section 4, the menu section 5, the plan section 6.
 - 2026-12-08, Claude (Sean offline, L006): DebugTools 2026_12_07b carries both W011 changes (`IsSubmit`/`IsDefaultWhenDone`, scripted answers). The demo menu now uses them, and section 5 is written (W010). Choices Claude made without asking: no line submits; Enter picks `q` once all demos are shown; under `-batch` the menu runs only when answers are scripted. T002 added.
+- 2026-12-08 04:40, Sean Brennan, tests for the user:
+  - T001 (try the demos from the menu; judge pacing and narration; checks: one figure per demo named "Demo <n>: ...", narrating title, at least 2 s per step, only the run command echoed). Earlier notes: demo 3, 2026-12-06 12:50, "demo works. Very simple and clear also."; demos 4 to 6, 13:53, "This example looks great!". Result: "T001: pass - looks fine, good examples". (Its item D, "s asks really submit?", was fixed by W011 and retested as T002.)
+  - T002 (the menu's `s` and Enter: `s` with no demo shown; then demo 3; then Enter alone). Result: "T002: s -work well. Good for a demo (encourages user to go through everything)": `s` asks nothing, and Enter running the first demo not yet shown suits a demo menu, so it stays as DebugTools' default.
 
 ## Sources
 

@@ -4,9 +4,10 @@ Done tonight on this branch: W016 closed (release check runs to the end with Deb
 Files touched (uncommitted): see the branch's last commit; nothing after it once committed.
 Running now: nothing
 Update 04:34: Sean merged `claude/2026-12-08-night` (PR #14, main 78cac98). Current branch: `claude/2026-12-08-records` (records only, `--no-track`; not pushed, L002).
-Next step: T001, T002 with Sean. W006 waits on W018 (kit; the installed `matlab-ivsg-style` header still says "template v1.2" at 04:30) and Sean's confirmation.
+Update 04:41: T001, T002 passed (W010, W012 closed). W018 Done and checked (W006 waits only on Q019). Kit request REQ__Kit_W018 taken as W020 (receipt Taken in `Requests\_Kit\`).
+Next step: Q019 (close W006?); then W020 (long-step pattern), after Sean's menu testing. W006 waits on W018 (kit; the installed `matlab-ivsg-style` header still says "template v1.2" at 04:30) and Sean's confirmation.
 Open questions: none (Q018 closed as moot; T002 (B) asks Sean whether Enter running the first unshown demo suits).
-Waiting on the user: T001; T002; W006 confirmation. Waiting on _Kit: W018. Requests taken from other repos: none.
+Waiting on the user: Q019 (W006). Waiting on _Kit: nothing. Requests taken from other repos: none.
 Gotchas found this session: running the demo installs the newest DebugTools and the installer then rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly: skill `git-workflow` §2 step 1). The scratch test `claudeRun_testDemoScriptsTemplates` prints "ans = 0x0 empty char array" after each case-2 rerun (its own `evalin`, not a demo): harmless.
 Commit message ready: none pending. Files not to commit: `CLAUDE.local.md` (git-ignored).
 Context not carried over: none
