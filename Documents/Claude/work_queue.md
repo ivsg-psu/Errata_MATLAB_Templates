@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-08)
-Next IDs: Q019 · S001 · W020 · D014 · T002 · B001 · L006 · R001
+Next IDs: Q019 · S001 · W020 · D016 · T002 · B001 · L006 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Now
@@ -16,8 +16,7 @@ Next IDs: Q019 · S001 · W020 · D014 · T002 · B001 · L006 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q017 (2026-12-07 18:51): kit request D (Templates L005: one low-friction, walled-off process for requests between repos) looks answered by KIT-D052 (shared folder `%USERPROFILE%\Desktop\Claude\Requests\`, skill `change-requests`, hook lists requests and receipts). A (recommended): count D as answered; don't re-send it; it comes off W006. B: re-send D as `REQ_Templates_W020`, saying what KIT-D052 still lacks (Sean to name it).
-- Q018 (2026-12-07 18:51): W011's DebugTools request (`from_Templates_2026-12-06_c.md`) is already in process in DebugTools, delivered by hand (D014). A (recommended): leave it; W011 closes on DebugTools' release, checked by hand. B: re-send it as `REQ_Templates_W011` into DebugTools' mailbox, so a receipt comes back here; the DebugTools session would see it as a new request and must match it to the one it already has.
+- Q018 (2026-12-07 18:51; asked again 2026-12-08 00:33, Sean 01:37: "Wait. Mailbox is not yet installed on DebugTools. Revisit this question later." Ask again once DebugTools has its mailbox): W011's DebugTools request (`from_Templates_2026-12-06_c.md`) is already in process in DebugTools, delivered by hand (D014). A (recommended): leave it; W011 closes on DebugTools' release, checked by hand. B: re-send it as `REQ_Templates_W011` into DebugTools' mailbox, so a receipt comes back here; the DebugTools session would see it as a new request and must match it to the one it already has.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -33,7 +32,7 @@ Next IDs: Q019 · S001 · W020 · D014 · T002 · B001 · L006 · R001
   - **Re-sent 2026-12-07 18:51 by the new process (KIT-D052, skill `change-requests`)** into `%USERPROFILE%\Desktop\Claude\Requests\_Kit\`; receipts come back to `Requests\Templates\`. W006 stays the umbrella (Sean's 10:55 condition); it closes when W017-W019 have `Done:` receipts and Sean confirms. **W017 and W019 closed 2026-12-08 00:32** (see Done); only W018 left.
   - W018 [P3] Waiting on _Kit: REQ_Templates_W018 (request B, skills describe template v1.2; updated to name v1.4 and `DemoScripts/`). Taken as kit W003 (2026-12-07 19:01); kit confirmed the stale text; not started there yet. Still stale as of 2026-12-08 00:32: installed `matlab-ivsg-style` header says "Source of truth: … (template v1.2)".
   - This repo's own `.claude/settings.json` gets the kit's `--no-track`-only allow rule only when the kit is re-applied to it (Sean's step; W019's receipt).
-  - Request D: not re-sent; Q017. The old files in `Project_Templates\requests_out\` stay as the record.
+  - Request D: answered by KIT-D052; not re-sent (D015 ← Q017, 2026-12-08 01:37). The old files in `Project_Templates\requests_out\` stay as the record.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -48,7 +47,7 @@ Next IDs: Q019 · S001 · W020 · D014 · T002 · B001 · L006 · R001
 - L002 (Sean Brennan, 2026-12-06 11:28) "In the future, please do not request merges unless there's significant code work. For changes that are mostly book keeping, a commit is sufficient." → proposed layer: skill (`git-workflow` §3, branch mode) or global. Applied here now: `CLAUDE.md`, Git section.
 - L003 (Sean Brennan, 2026-12-06 11:31) "Please add another rule that for clock slips, as long as the time is within 5 minutes, that is sufficient. The context behind this is that the timestamps are there so that when Jean [typo for Sean, confirmed 11:33] returns to session, it's easy to see the ordering of messages relative to workflows that are in other sessions, as well. It gives a way to quickly reference message content that has moved out of the immediate visible area." → proposed layer: global (`CLAUDE.md` "Time" and "Honesty about state": a time within 5 minutes is good enough; no slip report). Applied here now: `CLAUDE.md`, Gotchas.
 - L004 (Claude, 2026-12-06 14:55, from Sean's 14:52 "Did a push to clean up leftovers, but still in after-14"): a branch made with `git switch -c claude/<…> origin/main` has `origin/main` as its upstream, so GitHub Desktop's Push on it pushes straight to `main` (14:52: records commit 05402bd went to `main` that way; bookkeeping only, no harm). Create `claude/` branches with `git switch --no-track -c claude/<…> origin/main`; the first `git push -u origin claude/<…>` then sets the right upstream. → proposed layer: skill (`git-workflow` §3; kit request C under W006). Applied here now: `CLAUDE.md`, Gotchas.
-- L005 (Sean Brennan, 2026-12-06 15:14) "A clear issue with this approach, however, is that if I forget to do the pass off, then there's no record in the other repo that a request exists. What's needed is a universal template that's very clear, even in a skill definition perhaps, that explains the exact process to follow, as well the permissions for this process should be inherited from the skill, but highly walled off to avoid abuse. The idea is that there should be minimal friction in doing these pass-offs between repos." → proposed layer: skill (new) plus a kit hook; global "Several repos" points to it. Sent as kit request D (W006).
+- L005 (Sean Brennan, 2026-12-06 15:14) "A clear issue with this approach, however, is that if I forget to do the pass off, then there's no record in the other repo that a request exists. What's needed is a universal template that's very clear, even in a skill definition perhaps, that explains the exact process to follow, as well the permissions for this process should be inherited from the skill, but highly walled off to avoid abuse. The idea is that there should be minimal friction in doing these pass-offs between repos." → proposed layer: skill (new) plus a kit hook; global "Several repos" points to it. Sent as kit request D (W006). **Placed: KIT-D052** (D015, 2026-12-08).
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)

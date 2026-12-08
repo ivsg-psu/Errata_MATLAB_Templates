@@ -3,8 +3,8 @@ Was doing: nothing in progress. HANDOFF at the Kit session's request (Sean appro
 Files touched (uncommitted): none after this handoff's commit
 Running now: nothing
 Next step: (done 2026-12-08 00:32 in the restarted session: W017 and W019 closed on checked evidence, `seen.txt` lines added, `CLAUDE.md` Gotchas points to the skill.) W006 closes only when W018 is also Done and Sean confirms (his 2026-12-06 10:55 condition). Then: W016 when DebugTools' next release is out; W010 after W011; debugging the demos with Sean ("P4" labels overlap the path line in findHalfway and closestPoint).
-Open questions: Q017 (kit request D answered by KIT-D052? A: yes, don't re-send), Q018 (re-send W011's DebugTools request through the shared folder? A: leave it).
-Waiting on the user: Q017, Q018, T001 (demos 1, 2 not yet reported). Waiting on _Kit: W018 (taken as kit W003, not started). Waiting on DebugTools: W011 (delivered by hand, in process; no receipt expected unless Q018: B). Requests taken from other repos: none.
+Open questions: Q018 (re-send W011's DebugTools request through the shared folder? A: leave it); Sean 2026-12-08 01:37: wait until DebugTools has its mailbox, then ask again. Q017 answered A (D015, 01:37).
+Waiting on the user: Q018 (later), T001 (demos 1, 2 not yet reported). Waiting on _Kit: W018 (taken as kit W003, not started). Waiting on DebugTools: W011 (delivered by hand, in process; no receipt expected unless Q018: B). Requests taken from other repos: none.
 Gotchas found this session: none new. The start-up hook prints `CLAUDE.md` and the queue; the shared requests folder is `%USERPROFILE%\Desktop\Claude\Requests\` (Templates' mailbox: `Templates\`). The kit grep at 18:50 was cancelled at a permission prompt, so reads of the kit folder still prompt in this setup; check whether the new settings change that.
 Commit message ready: none pending (records commits use `git commit -m`). Files not to commit: `CLAUDE.local.md` (git-ignored).
 Context not carried over: none

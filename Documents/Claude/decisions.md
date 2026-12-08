@@ -82,3 +82,9 @@ Affects: W011; `CLAUDE.local.md` approved folders and `CLAUDE.md` Related repos 
 Supersedes D013. "I think there was some confusion. On my part. When the option was given to pass requests by path, I assumed that I would take the path given here and share it with the other agent, where they could perform a read. I've already done that with debug tools, and the issue is already in process.": the DebugTools request (`from_Templates_2026-12-06_c.md`) was delivered by Sean, by path, and DebugTools is working on it. Claude copies nothing; the DebugTools path is not added. ← Q014 (closed)
 Why: already done. Sean added: "A clear issue with this approach, however, is that if I forget to do the pass off, then there's no record in the other repo that a request exists." The general fix is kit request D (W006, L005).
 Affects: W011 (waiting on DebugTools, delivered); W006 request D.
+
+## D015 · 2026-12-08 01:37 ET · Sean Brennan
+"Q017: A: Count D as answered": kit request D (L005, one low-friction, walled-off process for requests between repos) is answered by KIT-D052 (shared `Requests\` folder, skill `change-requests`, start-up hook). It is not re-sent and comes off W006. ← Q017
+Why: KIT-D052 gives the shared mailbox, the skill and the hook that lists requests and receipts.
+Affects: W006 (only W018 left, then Sean's confirmation); L005 placed in the kit.
+Also at 01:37, Q018 (re-send W011's DebugTools request through the shared folder): not decided. Sean: "Wait. Mailbox is not yet installed on DebugTools. Revisit this question later." Q018 stays open, same options.
