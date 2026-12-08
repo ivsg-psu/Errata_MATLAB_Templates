@@ -13,7 +13,7 @@
 ## Git
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json; .claude/settings.owner-commits.json is the kit's copy of the "owner commits" version. add_kit_to_repo.ps1 -GitMode owner already used it; to switch to owner commits later, the repo owner copies it over settings.json. Details: skill git-workflow. -->
 - File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) This repo has no `LargeData/` (the template only shows the folder in `.gitignore`), so there is nothing to back up.
-- Claude creates its own `claude/<date>-<topic>` branches from `origin/main` (D004), commits and pushes them; Sean merges (D003).
+- Claude creates its own `claude/<date>-<topic>` branches from `origin/main`, with `--no-track` (D004, L004), commits and pushes them; Sean merges (D003).
 - Bookkeeping only (records in `Documents/Claude/`, no significant code): commit on the current `claude/` branch and do not ask Sean to merge; it goes in with the next code work (L002).
 
 ## Purpose
@@ -45,10 +45,11 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 ## Conventions for this repo
 - Units: none fixed (the example function's paths are unitless).
 - A change to the template is a change to hundreds of repos: every bootstrap change gets a new version number, a test that needs no network, an end-to-end demo run and a first run from an empty `Utilities` before it is merged.
-- Other repos ask for template changes by change request in `Documents/Claude/requests/`; at session start each one without a `Taken:` line becomes a W-item.
+- Requests between repos (KIT-D052, skill `change-requests`): other repos ask for template changes with `REQ_<Repo>_<W>.md` files in this repo's mailbox, `%USERPROFILE%\Desktop\Claude\Requests\Templates\`, listed by the start-up hook; each becomes a W-item and gets a receipt. Templates' own requests go to the receiver's mailbox there (the kit's: `_Kit`). Never into another repo's folders.
 
 ## Related repos
-- DebugTools (`ivsg-psu/Errata_Tutorials_DebugTools`): the installer copy in `Installer/` and the `fcn_DebugTools_*` functions the bootstrap calls; it sends bootstrap change requests here. Change requests go to `<that repo>\Documents\Claude\requests\` (KIT-D049). Its path on this computer is not yet in `CLAUDE.local.md`.
+- Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
+- DebugTools (`ivsg-psu/Errata_Tutorials_DebugTools`): the installer copy in `Installer/` and the `fcn_DebugTools_*` functions the bootstrap calls; it sends bootstrap change requests here. Requests to it go to its mailbox in `%USERPROFILE%\Desktop\Claude\Requests\` (named as its folder on disk; KIT-D052). Its path on this computer is not yet in `CLAUDE.local.md`.
 - Every IVSG MATLAB repo: copies the bootstrap block and layout from here; each moves to a new version in its own session.
 - Laps (`ivsg-psu/FeatureExtraction_DataClean_BreakDataIntoLaps`): the full worked example of the template.
 - The kit (Claude_BrennanStarterKit): skills `matlab-ivsg-style` and `repo-migration` describe this template and must match it (W007).
@@ -61,5 +62,6 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 ## Gotchas
 - The bootstrap's functions are local functions of the demo script, so a test pulls their code out of the demo; match `^function` at line start, or the `%% function <name>` comment above it is taken instead (2026-12-06, W001 test).
 - `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
+- New `claude/` branches: as in skill `git-workflow` §3 step 1 (`git switch --no-track -c …`, KIT-D053). Found here first: without `--no-track` a Push from GitHub Desktop goes straight to `main` (2026-12-06 14:52, L004).
 - The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).
 - Times in messages, the git log and commit-file names: read the clock before writing them. Within 5 minutes of the true time is good enough and needs no slip report: the times are for ordering messages against other sessions' work and for pointing back to a message (L003). Off by more: correct it and say so.
