@@ -1,4 +1,4 @@
-# Templates   (project code KT)
+# Templates   (project code TMPLT)
 <!-- Kit v0.9 (DRAFT), roles per KIT-D029. Made from Claude_BrennanStarterKit profiles: core, matlab on 2026-12-06. Fill in every <...>; delete sections that don't apply. Keep under ~100 lines: this file loads in every session in this repo. -->
 
 **Owner: Sean Brennan (sbrennan@psu.edu)**   <!-- The repo owner (KIT-D029): merges into main, approves exceptions, deletions and copies between repos. In this repo Claude creates its own claude/ branches (D004). Skills say "the repo owner" and mean this person. -->
@@ -31,7 +31,7 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
-- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_07b, copied in by the installer on 2026-12-08). Never edited here; the installer also copies itself in at each install.
+- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_09, copied in by the installer on 2026-12-10). Never edited here; the installer also copies itself in at each install.
 - `DemoScripts/`: demo scripts (`script_demo_Templates_<topic>.m`), run by the demo's menu; no test pairs. Purpose and rules: `Documents/Documentation_Templates_DemoScripts.md`.
 - `dependencies.json` (root): the repo's direct dependencies; `[]` here (bootstrap v1.3).
 - `Documents/ExampleTemplatePowerpoint.pptx`, `Documents/Documentation_Templates_template.md`: templates for slides and design docs.

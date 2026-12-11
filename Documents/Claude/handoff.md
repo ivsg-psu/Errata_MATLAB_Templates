@@ -1,11 +1,10 @@
-# Handoff — 2026-12-08 04:31
-Was doing: offline night work for Sean (L006, 04:26: one merge for all offline work, as many commits as needed, no questions). Branch `claude/2026-12-08-night` (from origin/main 7750adb, `--no-track`). Earlier tonight: P4 label fix merged (PR #13); records branch merged (PR #12).
-Done tonight on this branch: W016 closed (release check runs to the end with DebugTools_2026_12_07b; D012's `[]` crash fixed). W011 closed (DebugTools_2026_12_07b has `IsSubmit`/`IsDefaultWhenDone` and scripted menu answers; the demo menu uses them; new test case 5 drives the real menu). W010: section 5 of `Documents/Documentation_Templates_DemoScripts.md` written; waits only on Sean's T002. Q018 closed as moot.
-Files touched (uncommitted): see the branch's last commit; nothing after it once committed.
+# Handoff — 2026-12-10 22:55
+Was doing: unattended queue work (L007, Sean 22:48). Took the four mailbox requests (kit W051, W052, W067; PlotRoad W019) as W021-W024 and finished them with W020, on branch `claude/2026-12-08-records` (from main 78cac98, `--no-track`), pushed for one merge. All five receipts in the senders' mailboxes say Done with a Check line. W006 closed earlier tonight (D016).
+Files touched (uncommitted): none after the last commit
 Running now: nothing
-Next step: Sean merges `claude/2026-12-08-night` (one merge). Then T001, T002 with Sean. W006 waits on W018 (kit; the installed `matlab-ivsg-style` header still says "template v1.2" at 04:30) and Sean's confirmation.
-Open questions: none (Q018 closed as moot; T002 (B) asks Sean whether Enter running the first unshown demo suits).
-Waiting on the user: merge of `claude/2026-12-08-night`; T001; T002; W006 confirmation. Waiting on _Kit: W018. Requests taken from other repos: none.
-Gotchas found this session: running the demo installs the newest DebugTools and the installer then rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly: skill `git-workflow` §2 step 1). The scratch test `claudeRun_testDemoScriptsTemplates` prints "ans = 0x0 empty char array" after each case-2 rerun (its own `evalin`, not a demo): harmless.
-Commit message ready: none pending. Files not to commit: `CLAUDE.local.md` (git-ignored).
+Next step: Sean merges `claude/2026-12-08-records`. Then template release v1.4 (notes in README "Release notes"); the kit and PlotRoad receipts point to v1.4.
+Open questions: none
+Waiting on the user: the merge. Waiting on other repos: nothing. Requests taken from other repos: all answered.
+Gotchas found this session: each demo run installs the newest DebugTools and the installer rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly). The key press closing a demo's figure cannot be tested hidden (waitforbuttonpress needs a person); PlotRoad's run checks it.
+Commit message ready: none pending (merge message given in the chat). Files not to commit: `CLAUDE.local.md` (git-ignored).
 Context not carried over: none

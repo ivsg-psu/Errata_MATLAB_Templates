@@ -1,44 +1,43 @@
-# Work queue: Templates   (updated 2026-12-08)
-Next IDs: Q019 · S001 · W020 · D016 · T003 · B001 · L007 · R001
+# Work queue: Templates   (updated 2026-12-10)
+Next IDs: Q020 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
+
+## Priorities
+*Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
+- **High:** (none)
+- **Medium:** (none)
+- **Low:** (none)
+- **Someday:** (none)
+- Waiting on Sean: the merge of `claude/2026-12-08-records` (W020-W024). Then template release v1.4 can be made (all its notes are in README "Release notes").
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- 
+- (nothing: the mailbox is answered and the queue is empty)
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- W010 [P1] The demo menu in detail (Sean's second task, 2026-12-06 11:43) — done when: Sean has tried the menu (T002) and section 5 of `Documents/Documentation_Templates_DemoScripts.md` describes it. **Section 5 written 2026-12-08 (offline, L006); waits only on T002.**
-- (W006 is in Blocked, waiting on the kit)
+- (none)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none open. Q018, re-send W011 to DebugTools' mailbox?, became moot 2026-12-08 04:31: DebugTools_2026_12_07b already carries W011, checked by hand, which is what its option A said would happen. Closed by Claude under L006; Sean may reopen.)
+- (none open. Q019 answered 2026-12-10 22:33, "Close W006": D016.)
+- (Q018, re-send W011 to DebugTools' mailbox?, became moot 2026-12-08 04:31: DebugTools_2026_12_07b already carries W011, checked by hand, which is what its option A said would happen. Closed by Claude under L006; Sean may reopen.)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- T001 (W012): try both demos from the menu; judge narration and pacing. In `Documents/Documentation_Templates_DemoScripts.md`, "Tests for the user".
-- T002 (W010, W011): the menu's `s` and Enter as a person meets them; one judgement asked (Enter runs the first demo not yet shown: does that suit?). Same file.
+- (none: T001, T002 passed 2026-12-08 04:40)
 
 ## Blocked
-- W006 [P3] **Waiting on the kit** (Claude_BrennanStarterKit): four change requests (A, B written 2026-12-06 10:57; C, D added later) — **still open: closed only when Sean confirms they were passed to the kit agent and fixed** (Sean, 10:55: "Do not close out this question yet… We'll close it out once I can confirm that the issue has been passed along and fixed.")
-  - Request A, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06.md`: the kit's skills disagree on who creates `claude/` branches. `git-workflow` §3 says Claude (as D004 here); `matlab-ivsg-style` Roles and §7 and the `CLAUDE.md` template's Owner comment say the owner. The general rule is Sean's call ("Claude creates branches for now, but this is a test situation", 03:37). Done when: the kit says one thing in all places. — links: D004, Q008
-  - Request B, `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_b.md`: skills `matlab-ivsg-style` and `repo-migration` still describe template v1.2: no `dependencies.json`, no `IVSG template release` line. Done when: both name v1.3, `dependencies.json` and the release line. — links: D002, D007 (this was W007, merged in at Sean's suggestion, 10:57)
-  - Request C (added 14:55), `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_d.md`: `git-workflow` §3's `git switch -c claude/<…> origin/main` makes the branch push to `main` (L004). Done when: §3 says `git switch --no-track -c …`. — links: L004
-  - Request D (added 15:20), `C:\Users\snb10\Desktop\Claude\Project_Templates\requests_out\from_Templates_2026-12-06_e.md`: one universal, low-friction, walled-off process for requests between repos: a skill and request template; the request lands in the receiving repo; no-prompt write allowed only by a create-only hook limited to `<related repo>\Documents\Claude\requests\from_<ThisRepo>_*.md` (L005). Done when: a kit release has the skill, template, hook and its test; then Templates moves A-D into the receiving repos that way. — links: L005, D014
-  - **Re-sent 2026-12-07 18:51 by the new process (KIT-D052, skill `change-requests`)** into `%USERPROFILE%\Desktop\Claude\Requests\_Kit\`; receipts come back to `Requests\Templates\`. W006 stays the umbrella (Sean's 10:55 condition); it closes when W017-W019 have `Done:` receipts and Sean confirms. **W017 and W019 closed 2026-12-08 00:32** (see Done); only W018 left.
-  - W018 [P3] Waiting on _Kit: REQ_Templates_W018 (request B, skills describe template v1.2; updated to name v1.4 and `DemoScripts/`). Taken as kit W003 (2026-12-07 19:01); kit confirmed the stale text; not started there yet. Still stale as of 2026-12-08 00:32: installed `matlab-ivsg-style` header says "Source of truth: … (template v1.2)".
-  - This repo's own `.claude/settings.json` gets the kit's `--no-track`-only allow rule only when the kit is re-applied to it (Sean's step; W019's receipt).
-  - Request D: answered by KIT-D052; not re-sent (D015 ← Q017, 2026-12-08 01:37). The old files in `Project_Templates\requests_out\` stay as the record.
+- (none)
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
 - 
 
 ## Parked / Someday
-- (none; W006 and W007, parked at 03:37, became kit change requests at 10:57: see W006 in Blocked)
+- (none; W006 and W007, parked at 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -48,9 +47,19 @@ Next IDs: Q019 · S001 · W020 · D016 · T003 · B001 · L007 · R001
 - L004 (Claude, 2026-12-06 14:55, from Sean's 14:52 "Did a push to clean up leftovers, but still in after-14"): a branch made with `git switch -c claude/<…> origin/main` has `origin/main` as its upstream, so GitHub Desktop's Push on it pushes straight to `main` (14:52: records commit 05402bd went to `main` that way; bookkeeping only, no harm). Create `claude/` branches with `git switch --no-track -c claude/<…> origin/main`; the first `git push -u origin claude/<…>` then sets the right upstream. → proposed layer: skill (`git-workflow` §3; kit request C under W006). Applied here now: `CLAUDE.md`, Gotchas.
 - L005 (Sean Brennan, 2026-12-06 15:14) "A clear issue with this approach, however, is that if I forget to do the pass off, then there's no record in the other repo that a request exists. What's needed is a universal template that's very clear, even in a skill definition perhaps, that explains the exact process to follow, as well the permissions for this process should be inherited from the skill, but highly walled off to avoid abuse. The idea is that there should be minimal friction in doing these pass-offs between repos." → proposed layer: skill (new) plus a kit hook; global "Several repos" points to it. Sent as kit request D (W006). **Placed: KIT-D052** (D015, 2026-12-08).
 - L006 (Sean Brennan, 2026-12-08 04:26) "Merge complete. For remainder of night, Sean is offline and when working offline, please put changes into one merge. Feel free to have as many commits as needed. Also, avoid permission issues if you can, and avoid questions - use your judgement." → proposed layer: global ("The user away": one branch, one merge request for all offline work; many commits fine; no questions, decide and record). Applied tonight: branch `claude/2026-12-08-night`.
+- L007 (Sean Brennan, 2026-12-10 22:48) "ASIDE: If running nothing, please finish out idle tasks such as these. If Sean approval is needed, please stage a question - this flags me to come back. If the agent status appears blank, Sean assumes all tasks are completed, there's no blocked tasks, no questions. In other words, please try to keep running unattended - Sean has tons of compute time allocated across agents, and task completion is more important than cautious confirmation for each small item. (Plus, the other agents get locked up also when you don't check/respond to mail)" → proposed layer: global ("When idle, keep working on the queue" and "The user away": take mailbox requests at once, work the queue unattended, stage a clickable question only where Sean must decide; never end a turn with "Running: nothing" while open items remain). Applied here from 22:48.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-10 W020, W021, W022, W023, W024 (unattended, L007; four mailbox requests taken 22:49, all Done by 22:54; branch `claude/2026-12-08-records`):
+  - W023 (kit W067): project code `KT` → `TMPLT` in `CLAUDE.md` and `claude_app_project_instructions.md` (no `KT-` IDs were in use). c73d0ca.
+  - W024 (PlotRoad W019): a key press or click at a demo's end closes its figure; the closing line says so; hidden runs unchanged. Six demos, DemoScripts rule 6. 47844f8.
+  - W022 (kit W052): `Images/README_IMAGES.md` v1.1: also figures for `Documents/*.md`, linked `../Images/<name>.png`. 6cd4e0f.
+  - W021 (kit W051): test script template v1.1: DEMO calls on their own line with each input explained, checks marked "For automatic testing only". 7d0a8e1.
+  - W020 (kit W018): long-step pattern in the test template's speed comparison (a printed line; a waitbar hidden without a desktop; no dialogs) and DemoScripts rule 7. 7d0a8e1.
+  - Tests: `claudeRun_testDemoScriptsTemplates` all cases passed (new checks: each demo's closing line; hidden runs leave the figure open); `claudeRun_releaseCheckTemplates` ran to the end with no waitbar or visible figure left; Code Analyzer 0 messages on 9 `.m` files. DebugTools_2026_12_09 installed by the demo; `Installer/` refreshed.
+- 2026-12-10 W006 (Sean 22:33: "Close W006"; D016 ← Q019 A): the four Templates→kit change requests of 2026-12-06 are all fixed or answered. A (who makes `claude/` branches) and C (`--no-track`): W017, W019 Done, checked 2026-12-08 00:32. B (skills described template v1.2): W018 Done, kit 20b2c0f, checked 2026-12-08 04:37 in the installed skills (`matlab-ivsg-style` SKILL.md line 7 "(v1.4 on 2026-12-08)"; `repo-migration` reference.md §2 "The dependency list: `dependencies.json` (bootstrap v1.3+)"). D (one process for requests between repos): answered by KIT-D052 (D015). The request files in `Project_Templates\requests_out\` stay as the record. Left for Sean, outside W006: this repo's `.claude/settings.json` gets the kit's `--no-track`-only allow rule when the kit is re-applied here (W019's receipt).
+- 2026-12-08 W010, W012 (T002, T001 passed; Sean 04:40: "T001: pass - looks fine, good examples"; "T002: s -work well. Good for a demo (encourages user to go through everything)"). Section 5 of `Documents/Documentation_Templates_DemoScripts.md` describes the menu; Enter running the first unshown demo stays (Sean, T002). Results in that file's Change log.
 - 2026-12-08 W011 (offline, L006): DebugTools_2026_12_07b has both asks: optional `IsSubmit`/`IsDefaultWhenDone` fields, and scripted answers from `MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES` (read in its header and code). The demo menu now sets `IsSubmit = false` on every line and `IsDefaultWhenDone` on `q`, and runs under `-batch` when answers are scripted. Tests: `claudeRun_testDemoScriptsTemplates` all cases passed, with new case 5 driving the real menu (`s|3|q`: no "really submit?"; all six demos then Enter: Enter quits; menu memory file untouched); Code Analyzer 0 messages on 7 `.m` files. Section 5 of the DemoScripts design file written (W010, waits on T002); README v1.4 notes name DebugTools 2026_12_07b.
 - 2026-12-08 W016 (offline): with DebugTools_2026_12_07b, `claudeRun_releaseCheckTemplates` ran to the end: root folder, main demo text checks and `dependencies.json` all PASSED (the `[]` crash of D012 is fixed); the one test script passed. `DemoScripts/` raised no complaint (its scripts have no test pairs, by design).
 - 2026-12-08 P4 labels (left from W013/W014, Sean 04:16 "Yes, start it"): in `findHalfway` and `closestPoint`, point labels now sit outside each corner of the path (`fcn_INTERNAL_labelPoints`); in findHalfway the s values go under each point's name. Tests: `claudeRun_testDemoScriptsTemplates` all cases passed, with a new check that no "P<n>" label's box touches the path line (4 labels each in the two demos); Code Analyzer 0 messages on 7 `.m` files; final pictures checked by Claude. On `claude/2026-12-08-demo-labels`.

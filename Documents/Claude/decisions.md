@@ -88,3 +88,8 @@ Affects: W011 (waiting on DebugTools, delivered); W006 request D.
 Why: KIT-D052 gives the shared mailbox, the skill and the hook that lists requests and receipts.
 Affects: W006 (only W018 left, then Sean's confirmation); L005 placed in the kit.
 Also at 01:37, Q018 (re-send W011's DebugTools request through the shared folder): not decided. Sean: "Wait. Mailbox is not yet installed on DebugTools. Revisit this question later." Q018 stays open, same options.
+
+## D016 · 2026-12-10 22:33 ET · Sean Brennan
+"Close W006": W006, the umbrella for the four Templates→kit change requests of 2026-12-06, is closed. Sean's own condition (2026-12-06 10:55: close "once I can confirm that the issue has been passed along and fixed") is met: requests A and C Done (kit receipts, checked 2026-12-08 00:32), B Done (kit 20b2c0f, checked in the installed skills 2026-12-08 04:37), D answered by KIT-D052 (D015). ← Q019 (A)
+Why: every request was passed to the kit and fixed or answered, with evidence checked in the installed files.
+Affects: W006, W017, W018, W019 all closed; nothing waits on the kit from Templates.
