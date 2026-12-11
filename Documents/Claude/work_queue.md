@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-10)
-Next IDs: Q021 · S001 · W025 · D017 · T003 · B001 · L008 · R001
+Next IDs: Q021 · S001 · W026 · D018 · T003 · B001 · L008 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Priorities
@@ -8,7 +8,7 @@ Next IDs: Q021 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 - **Medium:** (none)
 - **Low:** (none)
 - **Someday:** (none)
-- Waiting on Sean: Q020 (make template release v1.4? notes in README "Release notes"). W020-W024 merged (PR #15, 2026-12-11).
+- Waiting on Sean: W025, merge `claude/2026-12-11-records` (MRG002), then publish release Templates_2026_12_11 with the notes Claude posted (D017 ← Q020 A).
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
@@ -22,7 +22,7 @@ Next IDs: Q021 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q020 (2026-12-11 02:17): make template release v1.4 now? Notes in README "Release notes"; v1.0-v1.3 are also still marked "(in progress)" and no release exists yet on GitHub. A: Claude marks them released on a branch and writes the release notes; Sean merges, then drafts the release. B: wait for more changes.
+- (Q020 answered 2026-12-11 02:41, "A: Release v1.4 now": D017, W025.)
 - (Q019 answered 2026-12-10 22:33, "Close W006": D016.)
 - (Q018, re-send W011 to DebugTools' mailbox?, became moot 2026-12-08 04:31: DebugTools_2026_12_07b already carries W011, checked by hand, which is what its option A said would happen. Closed by Claude under L006; Sean may reopen.)
 
@@ -52,6 +52,7 @@ Next IDs: Q021 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-11 W025 (Claude's part; D017): release Templates_2026_12_11 prepared on `claude/2026-12-11-records`: README "Release notes" final (full notes of v1.0-v1.4 cut there from the demo's revision history, one line each left in the demo), DemoScripts design file status, CLAUDE.md installer line; Installer updated itself to DebugTools_2026_12_11. Tests: `claudeRun_testDemoScriptsTemplates` all cases ran and passed, Code Analyzer 0 messages on 9 files. Sean's part: merge, then publish the release.
 - 2026-12-11 Two kit requests answered, no W-items (as the requests allow): REQ__Kit_W064 (first-hour survey; answers in the receipt) and REQ__Kit_W078 (commit-message files renamed COMMITTED_ by the kit's hook: this repo had no rule of its own that moved them, so nothing to retire). PR #15 merged by Sean.
 - 2026-12-10 W020, W021, W022, W023, W024 (unattended, L007; four mailbox requests taken 22:49, all Done by 22:54; branch `claude/2026-12-08-records`):
   - W023 (kit W067): project code `KT` → `TMPLT` in `CLAUDE.md` and `claude_app_project_instructions.md` (no `KT-` IDs were in use). c73d0ca.

@@ -251,9 +251,13 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
 
-### 2026_12_06b (in progress): Template v1.4
+### Templates_2026_12_11: Template v1.4
 
-* New folder DemoScripts, beside Functions, for demo scripts (see <a href="#directories">Directories</a>), with two examples. The demo script opens with a menu that runs them. To move a repo to v1.4: add the folder and `'DemoScripts'` to ProjectFolders, move any demo scripts into it, and add `Data/answersSoFar_*.mat` to .gitignore.
+The first GitHub release of this repo. It holds template v1.4 and everything before it (v1.0 to v1.3, below, were never released on their own).
+
+* New folder DemoScripts, beside Functions, for demo scripts (see <a href="#directories">Directories</a>), with six examples. They are not functions and have no test-script pair. The demo script opens with a menu that runs them, built from one EDIT HERE list. To move a repo to v1.4: add the folder and `'DemoScripts'` to ProjectFolders, move any demo scripts into it, and add `Data/answersSoFar_*.mat` to .gitignore.
+* Each demo script shows one figure, titled with its menu option, whose title tells the goal, the setup, each step (at least 2 s each) and a summary; nothing is printed to the Command Window. Rules: `Documents/Documentation_Templates_DemoScripts.md`.
+* The demo's RepoShortName comment spells out the two debug flags, `MATLABFLAG_<REPO>_FLAG_CHECK_INPUTS` and `MATLABFLAG_<REPO>_FLAG_DO_DEBUG`, which the release check looks for as text. Before, every repo made from the template failed that check.
 * The demo menu needs DebugTools 2026_12_07b or later (installed by the demo): choosing s (start over) no longer asks "Do you really want to submit this?", and tests can drive the menu under `matlab -batch` with scripted answers. Details: `Documents/Documentation_Templates_DemoScripts.md`, section 5.
 * At the end of a demo, a key press or click in its figure ends the demo and closes the figure (the last line of the figure's title says so).
 * Test scripts: each DEMO case shows the call exactly as a person would type it, with each input explained; lines only the test needs are marked "For automatic testing only"; checks that capture output go in TEST cases. A step that may take more than about 2 seconds first prints what it does and about how long, and a long loop shows its progress, with a waitbar hidden when MATLAB has no desktop (see the speed comparison in the example test script).
@@ -267,10 +271,17 @@ File versions in release v1.4 (only the changes from v1.3; the rest as listed un
 | Demo scripts (DemoScripts/script_demo_&lt;Repo&gt;_&lt;topic&gt;.m), new | demo script v1.0 (2026-12-06) |
 | Images/README_IMAGES.md | README_IMAGES v1.1 (2026-12-10) |
 | Test script (Functions/script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.m) | test script v1.1 (2026-12-10) |
+| Installer/fcn_DebugTools_autoInstallRepos.m | copy from DebugTools_2026_12_11 |
 
-### 2026_12_06 (in progress): Template v1.3
+### 2026_12_06: Template v1.3 (published in release Templates_2026_12_11)
 
-* Bootstrap v1.3: dependencies are listed in dependencies.json; each demo start cleans the path; the newest installed DebugTools is found by date; Mac/Linux path fix; offline use left to the installer. Full notes in the demo script's revision history until release.
+* Bootstrap v1.3, from two DebugTools change requests:
+  * The repo's dependencies are listed in dependencies.json at the repo root, not in EDIT HERE. Only direct dependencies are listed: the installer reads each library's own dependencies.json and installs those too. The four `repoSettings.Dependency...` settings are gone.
+  * Every demo start takes off the path, for that MATLAB session only, folders that could hide the repo's functions (other repos' library copies, older releases), with `fcn_DebugTools_cleanPath`.
+  * The newest installed DebugTools is found by the date in its folder name; before, an old `DebugTools_v2023_...` could win over a newer one by alphabetical order, and on Mac/Linux none was found.
+  * The path is split with `pathsep`, so clearing Utilities from the path also works on Mac/Linux.
+  * Offline use is left to the installer, which uses the newest installed release of each library and lists any missing ones.
+  * Installer/fcn_DebugTools_autoInstallRepos.m is the copy from the DebugTools release that reads dependencies.json.
 * Versions at two levels: each file's own `IVSG template: <kind>` line, and one `IVSG template release` line per repo, in the demo header (see <a href="#updating-an-existing-repo">Updating an existing repo</a>). The example function now has its version line.
 
 File versions in release v1.3:
@@ -285,13 +296,14 @@ File versions in release v1.3:
 | Images/README_IMAGES.md | README_IMAGES v1.0 (2026-11-29) |
 | Installer/fcn_DebugTools_autoInstallRepos.m | copy from DebugTools_2026_12_05 |
 
-### 2026_11_29 (in progress): Template v1.0 and v1.1
+### 2026_11_29: Template v1.0 to v1.2 (published in release Templates_2026_12_11)
 
 * The repo is now a runnable skeleton, named Templates, in place of the Laps example. The Laps functions and images were removed; the Laps repo is the full worked example.
 * Demo script: settings each repo changes are gathered in "EDIT HERE" sections; the install code is one verbatim "IVSG BOOTSTRAP" block; the expected MATLAB release is a setting; class-repo folders are switched on by FlagClassRepo; settings for installed libraries are shown commented out.
 * One example function and test pair: fcn_Templates_calculatePathLength.
 * Each template file carries a version line.
 * Bootstrap v1.1 (main demo v1.1): the demo script prints the repo's direct and indirect dependencies before installing, read from DependencySubdependencyRootNames. Taken from the Laps repo, the first repo moved to the template.
+* Bootstrap v1.2: in a class repo, Submissions and StudentWork are created before the path is set, and ProjectFolders is the only list of folders put on the path (found in VDClass).
 
 <a href="#errata_matlab_templates">Back to top</a>
 
