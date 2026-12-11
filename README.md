@@ -108,7 +108,7 @@ The following are the top level directories within the repository:
  <li>/Data folder: Small data files used by the library, with README_DATA.md describing them. Large data does not go here (see /LargeData).</li>
  <li>/Documents folder: Descriptions of the functionality and usage of the functions and scripts in the repository.</li>
  <li>/Functions folder: All functions of the library, each named fcn_&lt;Repo&gt;_&lt;verbNoun&gt; and each with a test script named script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.</li>
- <li>/Images folder: Images used in this README.</li>
+ <li>/Images folder: Images used in this README, and figures for the Markdown documents in /Documents (see Images/README_IMAGES.md).</li>
  <li>/Installer folder: The installer function that the demo script uses to download and install the dependencies. It is a verbatim copy of fcn_DebugTools_autoInstallRepos from DebugTools.</li>
  <li>/LargeData folder: Data files too large for GitHub. Not part of the repo (it is in .gitignore); it is backed up internally.</li>
  <li>/Utilities folder: Created by the installer on the first run of the demo script. Holds the dependencies, one folder per library, named by library and release date (for example, ./Utilities/DebugTools_2026_11_17). Not part of the repo (it is in .gitignore).</li>
@@ -255,6 +255,8 @@ Releases are listed newest first. Each release's full notes are cut from the dem
 
 * New folder DemoScripts, beside Functions, for demo scripts (see <a href="#directories">Directories</a>), with two examples. The demo script opens with a menu that runs them. To move a repo to v1.4: add the folder and `'DemoScripts'` to ProjectFolders, move any demo scripts into it, and add `Data/answersSoFar_*.mat` to .gitignore.
 * The demo menu needs DebugTools 2026_12_07b or later (installed by the demo): choosing s (start over) no longer asks "Do you really want to submit this?", and tests can drive the menu under `matlab -batch` with scripted answers. Details: `Documents/Documentation_Templates_DemoScripts.md`, section 5.
+* At the end of a demo, a key press or click in its figure ends the demo and closes the figure (the last line of the figure's title says so).
+* The Images folder also holds the figures for the Markdown documents in Documents, linked as `../Images/<name>.png` (see Images/README_IMAGES.md).
 
 File versions in release v1.4 (only the changes from v1.3; the rest as listed under v1.3):
 
@@ -262,6 +264,7 @@ File versions in release v1.4 (only the changes from v1.3; the rest as listed un
 |---|---|
 | Demo script (script_demo_&lt;Repo&gt;.m), with IVSG BOOTSTRAP v1.3 | main demo v1.4 (2026-12-06) |
 | Demo scripts (DemoScripts/script_demo_&lt;Repo&gt;_&lt;topic&gt;.m), new | demo script v1.0 (2026-12-06) |
+| Images/README_IMAGES.md | README_IMAGES v1.1 (2026-12-10) |
 
 ### 2026_12_06 (in progress): Template v1.3
 
