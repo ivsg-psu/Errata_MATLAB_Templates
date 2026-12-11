@@ -4,22 +4,19 @@ Next IDs: Q020 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 
 ## Priorities
 *Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
-- **High:** W023 (project code TMPLT), W024 (demo key press closes the figure: PlotRoad waits on it)
-- **Medium:** W021 (copyable DEMO cases in the test template), W022 (`Images/` also for doc figures), W020 (long-step pattern)
+- **High:** (none)
+- **Medium:** (none)
 - **Low:** (none)
 - **Someday:** (none)
+- Waiting on Sean: the merge of `claude/2026-12-08-records` (W020-W024). Then template release v1.4 can be made (all its notes are in README "Release notes").
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- W023, W024, then W021, W022, W020, unattended (L007), on `claude/2026-12-08-records`; one merge request at the end.
+- (nothing: the mailbox is answered and the queue is empty)
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- W023 [P1] From the kit (REQ__Kit_W067, taken 2026-12-10 22:49): this repo's project code becomes `TMPLT` (was `KT`, the kit README's example code, which six repos got by mistake): `CLAUDE.md` line 1, `Documents/Claude/claude_app_project_instructions.md`, and any `KT-` ID prefix of this repo's own; past decision records stay as written — done when: committed, and the kit's receipt has `Done:`.
-- W024 [P1] From PlotRoad (REQ_PlotRoad_W019, taken 2026-12-10 22:49; Sean chose in PlotRoad Q016): a key press or click at a demo's end ends the demo and closes its figure, and the closing text says so; under `-batch` or a hidden figure, unchanged (5 s, figure left open for tests). In the six demo scripts' `fcn_INTERNAL_waitForUser` and the DemoScripts design file, section 3 rule 6 — done when: tests pass, committed, PlotRoad's receipt has `Done:`.
-- W021 [P2] From the kit (REQ__Kit_W051, taken 2026-12-10 22:49; Sean's words via DebugTools: "each DEMO case shows the call exactly as a student would type it, with each input explained; no evalc, no doubled quotes, no helper hiding the call"): the test script's DEMO section shows the pattern; test-only lines marked "for automatic testing only"; captured-output checks in TEST cases only — done when: the template test script follows it and passes, and the kit's receipt has `Done:`.
-- W022 [P2] From the kit (REQ__Kit_W052, taken 2026-12-10 22:49; Sean's Kit Q218 A): `Images/README_IMAGES.md` says `Images/` also holds figures for the Markdown docs in `Documents/`, linked as `../Images/<name>.png`, kept small (20 MB rule) — done when: committed, and the kit's receipt has `Done:`.
-- W020 [P2] From the kit (REQ__Kit_W018, taken 2026-12-08 04:38): demos and tests show a pattern for steps longer than about 2 s (a printed line saying what and how long; progress in long loops; hidden-run safe waitbars, no dialogs under `-batch`), for repos to copy — done when: the pattern is in the template, and the kit's receipt has `Done:` naming the Templates release.
+- (none)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -54,6 +51,13 @@ Next IDs: Q020 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-10 W020, W021, W022, W023, W024 (unattended, L007; four mailbox requests taken 22:49, all Done by 22:54; branch `claude/2026-12-08-records`):
+  - W023 (kit W067): project code `KT` → `TMPLT` in `CLAUDE.md` and `claude_app_project_instructions.md` (no `KT-` IDs were in use). c73d0ca.
+  - W024 (PlotRoad W019): a key press or click at a demo's end closes its figure; the closing line says so; hidden runs unchanged. Six demos, DemoScripts rule 6. 47844f8.
+  - W022 (kit W052): `Images/README_IMAGES.md` v1.1: also figures for `Documents/*.md`, linked `../Images/<name>.png`. 6cd4e0f.
+  - W021 (kit W051): test script template v1.1: DEMO calls on their own line with each input explained, checks marked "For automatic testing only". 7d0a8e1.
+  - W020 (kit W018): long-step pattern in the test template's speed comparison (a printed line; a waitbar hidden without a desktop; no dialogs) and DemoScripts rule 7. 7d0a8e1.
+  - Tests: `claudeRun_testDemoScriptsTemplates` all cases passed (new checks: each demo's closing line; hidden runs leave the figure open); `claudeRun_releaseCheckTemplates` ran to the end with no waitbar or visible figure left; Code Analyzer 0 messages on 9 `.m` files. DebugTools_2026_12_09 installed by the demo; `Installer/` refreshed.
 - 2026-12-10 W006 (Sean 22:33: "Close W006"; D016 ← Q019 A): the four Templates→kit change requests of 2026-12-06 are all fixed or answered. A (who makes `claude/` branches) and C (`--no-track`): W017, W019 Done, checked 2026-12-08 00:32. B (skills described template v1.2): W018 Done, kit 20b2c0f, checked 2026-12-08 04:37 in the installed skills (`matlab-ivsg-style` SKILL.md line 7 "(v1.4 on 2026-12-08)"; `repo-migration` reference.md §2 "The dependency list: `dependencies.json` (bootstrap v1.3+)"). D (one process for requests between repos): answered by KIT-D052 (D015). The request files in `Project_Templates\requests_out\` stay as the record. Left for Sean, outside W006: this repo's `.claude/settings.json` gets the kit's `--no-track`-only allow rule when the kit is re-applied here (W019's receipt).
 - 2026-12-08 W010, W012 (T002, T001 passed; Sean 04:40: "T001: pass - looks fine, good examples"; "T002: s -work well. Good for a demo (encourages user to go through everything)"). Section 5 of `Documents/Documentation_Templates_DemoScripts.md` describes the menu; Enter running the first unshown demo stays (Sean, T002). Results in that file's Change log.
 - 2026-12-08 W011 (offline, L006): DebugTools_2026_12_07b has both asks: optional `IsSubmit`/`IsDefaultWhenDone` fields, and scripted answers from `MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES` (read in its header and code). The demo menu now sets `IsSubmit = false` on every line and `IsDefaultWhenDone` on `q`, and runs under `-batch` when answers are scripted. Tests: `claudeRun_testDemoScriptsTemplates` all cases passed, with new case 5 driving the real menu (`s|3|q`: no "really submit?"; all six demos then Enter: Enter quits; menu memory file untouched); Code Analyzer 0 messages on 7 `.m` files. Section 5 of the DemoScripts design file written (W010, waits on T002); README v1.4 notes name DebugTools 2026_12_07b.
