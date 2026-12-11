@@ -1,10 +1,10 @@
-# Handoff — 2026-12-10 22:55
-Was doing: unattended queue work (L007, Sean 22:48). Took the four mailbox requests (kit W051, W052, W067; PlotRoad W019) as W021-W024 and finished them with W020, on branch `claude/2026-12-08-records` (from main 78cac98, `--no-track`), pushed for one merge. All five receipts in the senders' mailboxes say Done with a Check line. W006 closed earlier tonight (D016).
-Files touched (uncommitted): none after the last commit
+# Handoff — 2026-12-11 02:48
+Was doing: after PR #15 was merged, answered kit W064 (survey) and W078 (COMMITTED_ renaming: no such rule here) with receipts, no W-items. Then Q020 A (D017): prepared the first GitHub release, Templates_2026_12_11 (template v1.4), as W025 on branch `claude/2026-12-11-records` (from main ed3b802, `--no-track`), pushed. Merge request MRG002 and the release notes are in the chat.
+Files touched (uncommitted): this handoff only (records; commit it on the next claude/ branch)
 Running now: nothing
-Next step: Sean merges `claude/2026-12-08-records`. Then template release v1.4 (notes in README "Release notes"); the kit and PlotRoad receipts point to v1.4.
+Next step: no merge request for this branch alone (L008, Sean 02:49: merges only for large changes). Keep committing records here; the branch goes in with the next significant code work, then repost the release notes (W025).
 Open questions: none
-Waiting on the user: the merge. Waiting on other repos: nothing. Requests taken from other repos: all answered.
-Gotchas found this session: each demo run installs the newest DebugTools and the installer rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly). The key press closing a demo's figure cannot be tested hidden (waitforbuttonpress needs a person); PlotRoad's run checks it.
-Commit message ready: none pending (merge message given in the chat). Files not to commit: `CLAUDE.local.md` (git-ignored).
+Waiting on the user: nothing now (W025 waits on the next code work). Waiting on other repos: nothing. Requests taken from other repos: all answered.
+Gotchas found this session: each demo run installs the newest DebugTools and the installer rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly). The key press closing a demo's figure cannot be tested hidden.
+Commit message ready: none pending. Files not to commit: `CLAUDE.local.md` (git-ignored).
 Context not carried over: none

@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-10)
-Next IDs: Q021 · S001 · W026 · D018 · T003 · B001 · L008 · R001
+Next IDs: Q021 · S001 · W026 · D018 · T003 · B001 · L009 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Priorities
@@ -8,7 +8,7 @@ Next IDs: Q021 · S001 · W026 · D018 · T003 · B001 · L008 · R001
 - **Medium:** (none)
 - **Low:** (none)
 - **Someday:** (none)
-- Waiting on Sean: W025, merge `claude/2026-12-11-records` (MRG002), then publish release Templates_2026_12_11 with the notes Claude posted (D017 ← Q020 A).
+- W025 (Blocked, on the next code work): the release prep sits on `claude/2026-12-11-records` (pushed); no merge request for it alone (L008). It goes in with the next significant code merge; then Sean publishes release Templates_2026_12_11 (notes posted in the chat 2026-12-11 2:44 AM; Claude reposts them then, with the date in the name updated if needed).
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
@@ -49,6 +49,7 @@ Next IDs: Q021 · S001 · W026 · D018 · T003 · B001 · L008 · R001
 - L005 (Sean Brennan, 2026-12-06 15:14) "A clear issue with this approach, however, is that if I forget to do the pass off, then there's no record in the other repo that a request exists. What's needed is a universal template that's very clear, even in a skill definition perhaps, that explains the exact process to follow, as well the permissions for this process should be inherited from the skill, but highly walled off to avoid abuse. The idea is that there should be minimal friction in doing these pass-offs between repos." → proposed layer: skill (new) plus a kit hook; global "Several repos" points to it. Sent as kit request D (W006). **Placed: KIT-D052** (D015, 2026-12-08).
 - L006 (Sean Brennan, 2026-12-08 04:26) "Merge complete. For remainder of night, Sean is offline and when working offline, please put changes into one merge. Feel free to have as many commits as needed. Also, avoid permission issues if you can, and avoid questions - use your judgement." → proposed layer: global ("The user away": one branch, one merge request for all offline work; many commits fine; no questions, decide and record). Applied tonight: branch `claude/2026-12-08-night`.
 - L007 (Sean Brennan, 2026-12-10 22:48) "ASIDE: If running nothing, please finish out idle tasks such as these. If Sean approval is needed, please stage a question - this flags me to come back. If the agent status appears blank, Sean assumes all tasks are completed, there's no blocked tasks, no questions. In other words, please try to keep running unattended - Sean has tons of compute time allocated across agents, and task completion is more important than cautious confirmation for each small item. (Plus, the other agents get locked up also when you don't check/respond to mail)" → proposed layer: global ("When idle, keep working on the queue" and "The user away": take mailbox requests at once, work the queue unattended, stage a clickable question only where Sean must decide; never end a turn with "Running: nothing" while open items remain). Applied here from 22:48.
+- L008 (Sean Brennan, 2026-12-11 02:49) "Please only select merges for large changes. These are all just documentation and no significant updates." Said about MRG002 (release notes, comment-only demo history, records) and MRG001 (template text and small demo changes). Claude broke L002 here: it treated "release preparation" as significant work because it led to a release. The test is the size of the code change, not what the change is for: documentation, comments, records, version lines and the installer's self-update are never a reason to ask for a merge; they wait on their branch for the next real code work. → proposed layer: skill (`git-workflow` §1 "Merge or just commit?": add "documentation and release notes count as records"; and the kit's PostToolUse merge-request checklist, which fires on every push: have it say "only if code work"). Applied here from 02:49: MRG002 withdrawn.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
