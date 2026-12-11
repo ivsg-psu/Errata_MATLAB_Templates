@@ -1,12 +1,22 @@
 % script_test_fcn_Templates_calculatePathLength.m
 % tests fcn_Templates_calculatePathLength.m
 %
-% IVSG template: test script v1.0 (2026-11-29)
+% IVSG template: test script v1.1 (2026-12-10)
 
 % REVISION HISTORY:
 %
 % 2026_11_29 by Sean Brennan, sbrennan@psu.edu
 % - first write of the code, as the example test script of template v1.0
+%
+% 2026_12_10 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Test script template v1.1: each DEMO case shows the call exactly as a
+%   % person would type it, on its own line, with a comment explaining
+%   % each input; lines only the test needs are marked "For automatic
+%   % testing only"; checks that need captured output (evalc) or hidden
+%   % setup belong in TEST cases, never DEMO (the kit's request W051)
+%   % * The speed comparison shows the pattern for long steps: one line
+%   %   % before it saying what and about how long, and a progress bar
+%   %   % made hidden when there is no desktop (the kit's request W018)
 
 % TO-DO:
 %
@@ -31,6 +41,12 @@ close all
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Demos%20Of%20Code
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Figures start with 1
+%
+% Each DEMO case is written to be copied: the call is on its own line,
+% exactly as a person would type it, with a comment explaining each input.
+% Anything only the test needs is marked "For automatic testing only".
+% Checks that need captured output (evalc) or hidden setup go in the TEST
+% cases below, never here.
 
 close all;
 fprintf(1,'Figure: 1XXXXXX: DEMO cases\n');
@@ -41,11 +57,18 @@ titleString = sprintf('DEMO case: Basic demo');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 figure(figNum); clf;
 
+% The path: one row per point, in order; columns x and y (a third column,
+% z, is allowed)
 pathXY = [0 0; 3 4; 3 8; 0 8];
+
+% The call, exactly as you would type it:
+%   pathXY - the points of the path, defined above
+%   FigNum - the figure to plot into (omit it for no plot)
 [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY, FigNum=figNum);
 
 sgtitle(titleString, 'Interpreter','none');
 
+% For automatic testing only: check the results
 % Check variable types
 assert(isnumeric(totalLength));
 assert(isnumeric(cumulativeDistance));
@@ -67,11 +90,18 @@ titleString = sprintf('DEMO case: Closed path');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 figure(figNum); clf;
 
+% The path: the same four points as above
 pathXY = [0 0; 3 4; 3 8; 0 8];
+
+% The call, exactly as you would type it:
+%   pathXY   - the points of the path, defined above
+%   IsClosed - true adds the segment from the last point back to the first
+%   FigNum   - the figure to plot into (omit it for no plot)
 [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY, IsClosed=true, FigNum=figNum);
 
 sgtitle(titleString, 'Interpreter','none');
 
+% For automatic testing only: check the results
 % Check variable types
 assert(isnumeric(totalLength));
 assert(isnumeric(cumulativeDistance));
@@ -245,6 +275,22 @@ close(figNum);
 Niterations = 100;
 pathXY = [0 0; 3 4; 3 8; 0 8];
 
+% A step that may take more than about 2 s says so first, in one line:
+% what it does, and roughly how long. (Here it is quick; the pattern is
+% what to copy.)
+fprintf(1,'Timing %.0f calls in each of three modes (about 1 s)...\n', Niterations);
+
+% A long loop shows its progress. A waitbar pops up even where other
+% figures are hidden, so make it hidden when there is no desktop to show
+% it on (matlab -batch, or Claude's MATLAB). Never use dialogs such as
+% uiprogressdlg or uialert there: they stop with an error.
+if usejava('desktop')
+    waitbarVisible = 'on';
+else
+    waitbarVisible = 'off';
+end
+progressBar = waitbar(0, 'Timing normal mode...', 'Visible', waitbarVisible);
+
 % Normal mode
 tic;
 for ith_test = 1:Niterations
@@ -253,11 +299,13 @@ end
 slow_method = toc;
 
 % Fast mode, FigNum=-1
+waitbar(1/3, progressBar, 'Timing fast mode...');
 tic;
 for ith_test = 1:Niterations
     totalLength = fcn_Templates_calculatePathLength(pathXY, FigNum=-1);
 end
 fast_method = toc;
+waitbar(2/3, progressBar, 'Timing with input checks off...');
 
 % Input checks turned off by environment variable. The code reads these
 % variables only when both are set. Save the user's settings and restore
@@ -275,10 +323,12 @@ try
 catch ME
     setenv("MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS",old_check_inputs);
     setenv("MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG",old_do_debug);
+    close(progressBar);
     rethrow(ME);
 end
 setenv("MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS",old_check_inputs);
 setenv("MATLABFLAG_TEMPLATES_FLAG_DO_DEBUG",old_do_debug);
+close(progressBar); % the progress bar is done
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
