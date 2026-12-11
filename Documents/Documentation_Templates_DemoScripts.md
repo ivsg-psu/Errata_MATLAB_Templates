@@ -56,7 +56,7 @@ Standard practice for every demo (Sean Brennan, 2026-12-06 12:41). The two examp
    3. **Each step**, with a visible change in the figure, and the aspects that matter labeled in a legend, text boxes, or both. The plot updates with the narration, so the user can tie each change to its words.
    4. **A summary**, which restates the goal and tells the user what to notice.
 5. **Pace:** at least 2 seconds per step, so the user can read and take in each one (`secondsPerStep` at the top of each example).
-6. **The end:** the final figure stays as long as the user wants, until a key press in the figure, a click, or the figure is closed. Where that does not suit (as under `matlab -batch`, with no one at the keyboard), a pause of at least 5 seconds.
+6. **The end:** the final figure stays as long as the user wants. A key press or a click in the figure ends the demo and closes the figure; closing the figure also ends it. The summary's last line says so: "Press any key or click in this figure to end the demo and close the figure." (Sean, 2026-12-10, via PlotRoad's request W019.) Where no one is at the keyboard (`matlab -batch`, or a hidden figure), a pause of at least 5 seconds, and the figure stays open so a test can check it.
 
 ## 4. The examples in this repo
 
@@ -72,7 +72,7 @@ Standard practice for every demo (Sean Brennan, 2026-12-06 12:41). The two examp
 Both call the function without `FigNum`, so the function draws no figure of its own: the demo's one figure does the showing. Their three local functions, copied as they are into a new demo:
 - `fcn_INTERNAL_openDemoFigure(figureTag, figureName)`: opens the demo's figure, or clears and reuses it if open.
 - `fcn_INTERNAL_narrate(demoAxes, goalText, stepLines, secondsToShow)`: puts the goal and this step's lines in the title, then pauses.
-- `fcn_INTERNAL_waitForUser(demoFigure)`: waits for a key press, click or close; under `matlab -batch` or with a hidden figure, 5 s.
+- `fcn_INTERNAL_waitForUser(demoFigure)`: waits for a key press, click or close, then closes the figure; under `matlab -batch` or with a hidden figure, waits 5 s and leaves the figure open.
 
 ## 5. The demo menu
 
@@ -118,6 +118,7 @@ To copy the menu into another repo: copy the section "The demo menu" of `script_
 - 2026-12-08 04:40, Sean Brennan, tests for the user:
   - T001 (try the demos from the menu; judge pacing and narration; checks: one figure per demo named "Demo <n>: ...", narrating title, at least 2 s per step, only the run command echoed). Earlier notes: demo 3, 2026-12-06 12:50, "demo works. Very simple and clear also."; demos 4 to 6, 13:53, "This example looks great!". Result: "T001: pass - looks fine, good examples". (Its item D, "s asks really submit?", was fixed by W011 and retested as T002.)
   - T002 (the menu's `s` and Enter: `s` with no demo shown; then demo 3; then Enter alone). Result: "T002: s -work well. Good for a demo (encourages user to go through everything)": `s` asks nothing, and Enter running the first demo not yet shown suits a demo menu, so it stays as DebugTools' default.
+- 2026-12-10 22:51, Claude (W024, from PlotRoad's request W019; Sean's choice there, PlotRoad Q016): rule 6 of section 3 changed: a key press or click at the end now closes the figure, and the closing line says so. All six examples' `fcn_INTERNAL_waitForUser` changed to match; hidden runs unchanged.
 
 ## Sources
 

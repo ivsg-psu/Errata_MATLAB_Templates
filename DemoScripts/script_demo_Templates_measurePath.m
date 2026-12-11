@@ -28,6 +28,11 @@
 %   % step and a summary, at least 2 s per step; nothing printed to the
 %   % Command Window; waits at the end for a key press or the figure's
 %   % close
+%
+% 2026_12_10 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - A key press or click at the end closes the figure, and the last line
+%   % of the title says so (PlotRoad's request W019; under matlab -batch
+%   % or a hidden figure, unchanged)
 
 % TO-DO:
 %
@@ -123,7 +128,7 @@ fcn_INTERNAL_narrate(demoAxes, goalText, ...
 fcn_INTERNAL_narrate(demoAxes, goalText, ...
 	{sprintf('Summary: the open path is %.1f long, the closed loop %.1f.', totalLength, totalLengthClosed); ...
 	'Notice: s at each point is the running sum of the segment lengths.'; ...
-	'Press any key in this figure, or close it, to finish.'}, 0);
+	'Press any key or click in this figure to end the demo and close the figure.'}, 0);
 fcn_INTERNAL_waitForUser(demoFigure);
 
 
@@ -167,8 +172,10 @@ end % Ends fcn_INTERNAL_narrate
 %% fcn_INTERNAL_waitForUser
 function fcn_INTERNAL_waitForUser(demoFigure)
 % Keeps the result on screen until a key press in the figure, a click, or
-% the figure is closed. With no one to press a key (matlab -batch, or a
-% hidden figure), waits 5 s instead.
+% the figure is closed; a key press or click then closes the figure, so
+% the demo ends cleanly. With no one to press a key (matlab -batch, or a
+% hidden figure), waits 5 s instead and leaves the figure open, so a test
+% can check it.
 if batchStartupOptionUsed || strcmp(demoFigure.Visible, 'off')
 	pause(5);
 	return
@@ -178,5 +185,8 @@ try
 	waitforbuttonpress;
 catch
 	% The figure was closed: that also ends the demo
+end
+if ishghandle(demoFigure)
+	close(demoFigure); % a key press or click ends the demo and closes its figure
 end
 end % Ends fcn_INTERNAL_waitForUser
