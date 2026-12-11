@@ -8,7 +8,7 @@ Next IDs: Q021 · S001 · W026 · D018 · T003 · B001 · L009 · R001
 - **Medium:** (none)
 - **Low:** (none)
 - **Someday:** (none)
-- W025 (Blocked, on the next code work): the release prep sits on `claude/2026-12-11-records` (pushed); no merge request for it alone (L008). It goes in with the next significant code merge; then Sean publishes release Templates_2026_12_11 (notes posted in the chat 2026-12-11 2:44 AM; Claude reposts them then, with the date in the name updated if needed).
+- W025 (Blocked, on the next code work): the release prep sits on `claude/2026-12-11-records` (pushed); no merge request for it alone (L008). It goes in with the next significant code merge; then Sean publishes release Templates_2026_12_11 (notes posted in the chat 2026-12-11 2:44 AM; Claude reposts them then, with the date in the name updated if needed). Ready: 2026-12-11 02:53 the full release check (`claudeRun_releaseCheckTemplates`) ran to the end on this branch, every check PASSED, no waitbar or visible figure left; demo tests rerun 02:55, all cases passed, no stray output.
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
