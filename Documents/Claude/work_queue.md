@@ -1,14 +1,25 @@
 # Work queue: Templates   (updated 2026-12-10)
-Next IDs: Q020 · S001 · W021 · D017 · T003 · B001 · L007 · R001
+Next IDs: Q020 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
+
+## Priorities
+*Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
+- **High:** W023 (project code TMPLT), W024 (demo key press closes the figure: PlotRoad waits on it)
+- **Medium:** W021 (copyable DEMO cases in the test template), W022 (`Images/` also for doc figures), W020 (long-step pattern)
+- **Low:** (none)
+- **Someday:** (none)
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- 
+- W023, W024, then W021, W022, W020, unattended (L007), on `claude/2026-12-08-records`; one merge request at the end.
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- W020 [P2] From the kit (REQ__Kit_W018, taken 2026-12-08 04:38): demos and tests show a pattern for steps longer than about 2 s (a printed line saying what and how long; progress in long loops; hidden-run safe waitbars, no dialogs under `-batch`), for repos to copy — done when: the pattern is in the template, and the kit's receipt has `Done:` naming the Templates release. Where it goes is Sean's call. Starts after Sean's menu testing.
+- W023 [P1] From the kit (REQ__Kit_W067, taken 2026-12-10 22:49): this repo's project code becomes `TMPLT` (was `KT`, the kit README's example code, which six repos got by mistake): `CLAUDE.md` line 1, `Documents/Claude/claude_app_project_instructions.md`, and any `KT-` ID prefix of this repo's own; past decision records stay as written — done when: committed, and the kit's receipt has `Done:`.
+- W024 [P1] From PlotRoad (REQ_PlotRoad_W019, taken 2026-12-10 22:49; Sean chose in PlotRoad Q016): a key press or click at a demo's end ends the demo and closes its figure, and the closing text says so; under `-batch` or a hidden figure, unchanged (5 s, figure left open for tests). In the six demo scripts' `fcn_INTERNAL_waitForUser` and the DemoScripts design file, section 3 rule 6 — done when: tests pass, committed, PlotRoad's receipt has `Done:`.
+- W021 [P2] From the kit (REQ__Kit_W051, taken 2026-12-10 22:49; Sean's words via DebugTools: "each DEMO case shows the call exactly as a student would type it, with each input explained; no evalc, no doubled quotes, no helper hiding the call"): the test script's DEMO section shows the pattern; test-only lines marked "for automatic testing only"; captured-output checks in TEST cases only — done when: the template test script follows it and passes, and the kit's receipt has `Done:`.
+- W022 [P2] From the kit (REQ__Kit_W052, taken 2026-12-10 22:49; Sean's Kit Q218 A): `Images/README_IMAGES.md` says `Images/` also holds figures for the Markdown docs in `Documents/`, linked as `../Images/<name>.png`, kept small (20 MB rule) — done when: committed, and the kit's receipt has `Done:`.
+- W020 [P2] From the kit (REQ__Kit_W018, taken 2026-12-08 04:38): demos and tests show a pattern for steps longer than about 2 s (a printed line saying what and how long; progress in long loops; hidden-run safe waitbars, no dialogs under `-batch`), for repos to copy — done when: the pattern is in the template, and the kit's receipt has `Done:` naming the Templates release.
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -39,6 +50,7 @@ Next IDs: Q020 · S001 · W021 · D017 · T003 · B001 · L007 · R001
 - L004 (Claude, 2026-12-06 14:55, from Sean's 14:52 "Did a push to clean up leftovers, but still in after-14"): a branch made with `git switch -c claude/<…> origin/main` has `origin/main` as its upstream, so GitHub Desktop's Push on it pushes straight to `main` (14:52: records commit 05402bd went to `main` that way; bookkeeping only, no harm). Create `claude/` branches with `git switch --no-track -c claude/<…> origin/main`; the first `git push -u origin claude/<…>` then sets the right upstream. → proposed layer: skill (`git-workflow` §3; kit request C under W006). Applied here now: `CLAUDE.md`, Gotchas.
 - L005 (Sean Brennan, 2026-12-06 15:14) "A clear issue with this approach, however, is that if I forget to do the pass off, then there's no record in the other repo that a request exists. What's needed is a universal template that's very clear, even in a skill definition perhaps, that explains the exact process to follow, as well the permissions for this process should be inherited from the skill, but highly walled off to avoid abuse. The idea is that there should be minimal friction in doing these pass-offs between repos." → proposed layer: skill (new) plus a kit hook; global "Several repos" points to it. Sent as kit request D (W006). **Placed: KIT-D052** (D015, 2026-12-08).
 - L006 (Sean Brennan, 2026-12-08 04:26) "Merge complete. For remainder of night, Sean is offline and when working offline, please put changes into one merge. Feel free to have as many commits as needed. Also, avoid permission issues if you can, and avoid questions - use your judgement." → proposed layer: global ("The user away": one branch, one merge request for all offline work; many commits fine; no questions, decide and record). Applied tonight: branch `claude/2026-12-08-night`.
+- L007 (Sean Brennan, 2026-12-10 22:48) "ASIDE: If running nothing, please finish out idle tasks such as these. If Sean approval is needed, please stage a question - this flags me to come back. If the agent status appears blank, Sean assumes all tasks are completed, there's no blocked tasks, no questions. In other words, please try to keep running unattended - Sean has tons of compute time allocated across agents, and task completion is more important than cautious confirmation for each small item. (Plus, the other agents get locked up also when you don't check/respond to mail)" → proposed layer: global ("When idle, keep working on the queue" and "The user away": take mailbox requests at once, work the queue unattended, stage a clickable question only where Sean must decide; never end a turn with "Running: nothing" while open items remain). Applied here from 22:48.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
