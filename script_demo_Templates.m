@@ -8,8 +8,8 @@
 % If you have questions or comments, please contact Sean Brennan at
 % sbrennan@psu.edu
 %
-% IVSG template: main demo v1.4 (2026-12-06)
-% IVSG template release: v1.4 (2026-12-06)
+% IVSG template: main demo v1.5 (2026-12-12)
+% IVSG template release: v1.4 (2026-12-12)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -31,20 +31,16 @@
 %
 % 2026_11_29 by Sean Brennan, sbrennan@psu.edu
 % - Template v1.0 to v1.2 (bootstrap v1.2), from the Laps example: see
-%   % README.md, "Release notes", release Templates_2026_12_11
+%   % README.md, "Release notes", release Templates_2026_12_12
 %
 % 2026_12_06 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Template v1.3 (bootstrap v1.3, main demo v1.3): see README.md,
-%   % "Release notes", release Templates_2026_12_11
+%   % "Release notes", release Templates_2026_12_12
 %
-% 2026_12_06b by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.4 (main demo v1.4, new kind: demo script v1.0): see
-%   % README.md, "Release notes", release Templates_2026_12_11
-%
-% 2026_12_11 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - First GitHub release, Templates_2026_12_11, holding template v1.4.
-%   % The full notes of v1.0 to v1.4 were cut from here into README.md,
-%   % "Release notes". No change to the code
+% 2026_12_12 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.4 (bootstrap v1.4, main demo v1.5, new kind: demo script
+%   % v1.0), the first GitHub release: see README.md, "Release notes",
+%   % release Templates_2026_12_12
 
 % TO-DO:
 %
@@ -245,7 +241,7 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-%% IVSG BOOTSTRAP v1.3 (2026-12-06) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.4 (2026-12-12) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copy this block verbatim from Errata_MATLAB_Templates. Do not edit it:
 % everything a repo changes is in "Settings for this repo (EDIT HERE)" at
 % the top of this file. A newer version of this block is copied over the
@@ -406,8 +402,16 @@ fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
 % (other repos' library copies, older releases, same-named functions).
 % This session only: restarting MATLAB gives back the usual path. The
 % check keeps this working with a DebugTools older than the function.
+% Report="oneLine" has DebugTools say in one line what it took off. An
+% offline computer may still have a DebugTools older than 2026_12_12,
+% which stops with an error on Report before doing anything: then the call
+% is made without it. Any other error simply happens again in that call.
 if exist('fcn_DebugTools_cleanPath','file')
-	fcn_DebugTools_cleanPath(RepoRoot=pwd);
+	try
+		fcn_DebugTools_cleanPath(RepoRoot=pwd, Report="oneLine");
+	catch
+		fcn_DebugTools_cleanPath(RepoRoot=pwd);
+	end
 end
 
 
@@ -502,4 +506,4 @@ for ith_repo = 1:length(dependencyList)
 end
 end % Ends fcn_INTERNAL_readDependencyList
 
-%% IVSG BOOTSTRAP v1.3 (2026-12-06) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.4 (2026-12-12) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
