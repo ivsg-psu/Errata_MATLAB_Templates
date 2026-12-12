@@ -2,7 +2,7 @@
 
 *Where a repo's demo scripts live, why, and how a demo shows its work. Written so other repos (and, later, a kit skill) can follow it. Layout from `Documentation_Templates_template.md`.*
 
-**Status:** BUILT in template v1.4 (in progress), 2026-12-06, Sean Brennan (drafted with Claude). The menu that runs the demos is described in section 5 (W010, 2026-12-08).
+**Status:** BUILT in template v1.4 (released in Templates_2026_12_12), 2026-12-06, Sean Brennan (drafted with Claude). The menu that runs the demos is described in section 5 (W010, 2026-12-08).
 
 ## Review now
 

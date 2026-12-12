@@ -1,7 +1,7 @@
 % script_test_fcn_Templates_calculatePathLength.m
 % tests fcn_Templates_calculatePathLength.m
 %
-% IVSG template: test script v1.1 (2026-12-10)
+% IVSG template: test script v1.2 (2026-12-12)
 
 % REVISION HISTORY:
 %
@@ -17,6 +17,13 @@
 %   % * The speed comparison shows the pattern for long steps: one line
 %   %   % before it saying what and about how long, and a progress bar
 %   %   % made hidden when there is no desktop (the kit's request W018)
+%
+% 2026_12_12 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Test script template v1.2: "Make sure plot opened up" looks in the
+%   % case's own figure, kept in figHandle, not in gcf. In hidden runs
+%   % (matlab -batch), MATLAB sometimes makes an earlier figure current, so
+%   % the gcf check failed at random. The sgtitle call names the figure
+%   % too, so the title cannot land in another one (the kit's request W079)
 
 % TO-DO:
 %
@@ -55,7 +62,7 @@ fprintf(1,'Figure: 1XXXXXX: DEMO cases\n');
 figNum = 10001;
 titleString = sprintf('DEMO case: Basic demo');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
-figure(figNum); clf;
+figHandle = figure(figNum); clf(figHandle);
 
 % The path: one row per point, in order; columns x and y (a third column,
 % z, is allowed)
@@ -66,7 +73,7 @@ pathXY = [0 0; 3 4; 3 8; 0 8];
 %   FigNum - the figure to plot into (omit it for no plot)
 [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY, FigNum=figNum);
 
-sgtitle(titleString, 'Interpreter','none');
+sgtitle(figHandle, titleString, 'Interpreter','none');
 
 % For automatic testing only: check the results
 % Check variable types
@@ -81,14 +88,16 @@ assert(isequal(size(cumulativeDistance),[size(pathXY,1) 1]));
 assert(isequal(totalLength,12));
 assert(isequal(cumulativeDistance,[0; 5; 9; 12]));
 
-% Make sure plot opened up
-assert(isequal(get(gcf,'Number'),figNum));
+% Make sure plot opened up: this case's figure has axes in it. (Do not
+% check gcf: in hidden runs MATLAB can make an earlier figure current. For
+% a map, look for 'geoaxes' instead of 'axes'.)
+assert(~isempty(findobj(figHandle,'Type','axes')));
 
 %% DEMO case: Closed path
 figNum = 10002;
 titleString = sprintf('DEMO case: Closed path');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
-figure(figNum); clf;
+figHandle = figure(figNum); clf(figHandle);
 
 % The path: the same four points as above
 pathXY = [0 0; 3 4; 3 8; 0 8];
@@ -99,7 +108,7 @@ pathXY = [0 0; 3 4; 3 8; 0 8];
 %   FigNum   - the figure to plot into (omit it for no plot)
 [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY, IsClosed=true, FigNum=figNum);
 
-sgtitle(titleString, 'Interpreter','none');
+sgtitle(figHandle, titleString, 'Interpreter','none');
 
 % For automatic testing only: check the results
 % Check variable types
@@ -115,7 +124,7 @@ assert(isequal(totalLength,20));
 assert(isequal(cumulativeDistance,[0; 5; 9; 12]));
 
 % Make sure plot opened up
-assert(isequal(get(gcf,'Number'),figNum));
+assert(~isempty(findobj(figHandle,'Type','axes')));
 
 
 %% Check assertions for basic path operations and function testing

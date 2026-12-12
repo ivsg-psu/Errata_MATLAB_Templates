@@ -31,14 +31,14 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
-- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_09, copied in by the installer on 2026-12-10). Never edited here; the installer also copies itself in at each install.
+- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_12, copied in by the installer on 2026-12-12). Never edited here; the installer also copies itself in at each install.
 - `DemoScripts/`: demo scripts (`script_demo_Templates_<topic>.m`), run by the demo's menu; no test pairs. Purpose and rules: `Documents/Documentation_Templates_DemoScripts.md`.
 - `dependencies.json` (root): the repo's direct dependencies; `[]` here (bootstrap v1.3).
 - `Documents/ExampleTemplatePowerpoint.pptx`, `Documents/Documentation_Templates_template.md`: templates for slides and design docs.
 - `Images/`: README images (`README_IMAGES.md` only for now).
 
 ## Single sources ("one list in one place")
-- The IVSG BOOTSTRAP block: `script_demo_Templates.m`, from its BEGIN line to its END line (now v1.3). Every repo copies it verbatim; it is changed only here, as a new version, with the version in its BEGIN/END lines, the demo's history and README "Release notes".
+- The IVSG BOOTSTRAP block: `script_demo_Templates.m`, from its BEGIN line to its END line (now v1.4). Every repo copies it verbatim; it is changed only here, as a new version, with the version in its BEGIN/END lines, the demo's history and README "Release notes".
 - A repo's own settings: the demo's two "EDIT HERE" sections. Its dependencies: `dependencies.json`.
 - Template versions: the `IVSG template: <kind> vX.Y (date)` line in each template file.
 

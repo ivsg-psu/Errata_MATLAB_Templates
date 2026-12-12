@@ -1,18 +1,22 @@
-# Work queue: Templates   (updated 2026-12-10)
-Next IDs: Q020 · S001 · W025 · D017 · T003 · B001 · L008 · R001
+# Work queue: Templates   (updated 2026-12-12)
+Next IDs: Q023 · S001 · W029 · D020 · T003 · B001 · L009 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Priorities
 *Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
-- **High:** (none)
+- **High:**
+  - [ ] W025 (Sean light) First GitHub release, Templates_2026_12_12 (template v1.4; D017): waits on Sean's merge (MRG003) of `claude/2026-12-11-records` and the release. W026-W028 are its code work (L008 met).
+  - [ ] W027 (Sean light) From DebugTools (REQ_DebugTools_W052): bootstrap v1.4 asks `fcn_DebugTools_cleanPath` for a report, with a fallback for an older DebugTools. Built with "oneLine" (D018) and tested — done when: merged and released, and DebugTools' receipt has `Done:`.
+  - [ ] W028 (Sean light) From VDClass (REQ_VDClass_W103): README "Making a release" and the history step under "Updating an existing repo": written, with where full notes may live (D019) — done when: merged and released, and VDClass's receipt has `Done:` with the answer.
+  - [ ] W026 (Sean light) From the kit (REQ__Kit_W079; MapGenClassLibrary waits on it): the test template's plot check looks in the case's own figure, not `gcf`. Built as test script v1.2 and tested — done when: merged, and the kit's receipt has `Done:`.
 - **Medium:** (none)
 - **Low:** (none)
 - **Someday:** (none)
-- Waiting on Sean: the merge of `claude/2026-12-08-records` (W020-W024). Then template release v1.4 can be made (all its notes are in README "Release notes").
+- Tests for W025-W028 (2026-12-12, with DebugTools_2026_12_12): `claudeRun_testBootstrapV14` (new: cleanPath missing, older, new, and with another repo's copy to take off; the plot check with another figure current) and `claudeRun_testBootstrapV13` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED from an empty `Utilities`; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED.
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- (nothing: the mailbox is answered and the queue is empty)
+- W025-W028 wait on Sean's merge, then the release.
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
@@ -22,7 +26,9 @@ Next IDs: Q020 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none open. Q019 answered 2026-12-10 22:33, "Close W006": D016.)
+- (none open. Q021 A: D018. Q022 A: D019. Both 2026-12-12.)
+- (Q020 answered 2026-12-11 02:41, "A: Release v1.4 now": D017, W025.)
+- (Q019 answered 2026-12-10 22:33, "Close W006": D016.)
 - (Q018, re-send W011 to DebugTools' mailbox?, became moot 2026-12-08 04:31: DebugTools_2026_12_07b already carries W011, checked by hand, which is what its option A said would happen. Closed by Claude under L006; Sean may reopen.)
 
 ### Tests to run
@@ -48,9 +54,12 @@ Next IDs: Q020 · S001 · W025 · D017 · T003 · B001 · L008 · R001
 - L005 (Sean Brennan, 2026-12-06 15:14) "A clear issue with this approach, however, is that if I forget to do the pass off, then there's no record in the other repo that a request exists. What's needed is a universal template that's very clear, even in a skill definition perhaps, that explains the exact process to follow, as well the permissions for this process should be inherited from the skill, but highly walled off to avoid abuse. The idea is that there should be minimal friction in doing these pass-offs between repos." → proposed layer: skill (new) plus a kit hook; global "Several repos" points to it. Sent as kit request D (W006). **Placed: KIT-D052** (D015, 2026-12-08).
 - L006 (Sean Brennan, 2026-12-08 04:26) "Merge complete. For remainder of night, Sean is offline and when working offline, please put changes into one merge. Feel free to have as many commits as needed. Also, avoid permission issues if you can, and avoid questions - use your judgement." → proposed layer: global ("The user away": one branch, one merge request for all offline work; many commits fine; no questions, decide and record). Applied tonight: branch `claude/2026-12-08-night`.
 - L007 (Sean Brennan, 2026-12-10 22:48) "ASIDE: If running nothing, please finish out idle tasks such as these. If Sean approval is needed, please stage a question - this flags me to come back. If the agent status appears blank, Sean assumes all tasks are completed, there's no blocked tasks, no questions. In other words, please try to keep running unattended - Sean has tons of compute time allocated across agents, and task completion is more important than cautious confirmation for each small item. (Plus, the other agents get locked up also when you don't check/respond to mail)" → proposed layer: global ("When idle, keep working on the queue" and "The user away": take mailbox requests at once, work the queue unattended, stage a clickable question only where Sean must decide; never end a turn with "Running: nothing" while open items remain). Applied here from 22:48.
+- L008 (Sean Brennan, 2026-12-11 02:49) "Please only select merges for large changes. These are all just documentation and no significant updates." Said about MRG002 (release notes, comment-only demo history, records) and MRG001 (template text and small demo changes). Claude broke L002 here: it treated "release preparation" as significant work because it led to a release. The test is the size of the code change, not what the change is for: documentation, comments, records, version lines and the installer's self-update are never a reason to ask for a merge; they wait on their branch for the next real code work. → proposed layer: skill (`git-workflow` §1 "Merge or just commit?": add "documentation and release notes count as records"; and the kit's PostToolUse merge-request checklist, which fires on every push: have it say "only if code work"). Applied here from 02:49: MRG002 withdrawn.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-11 W025 (Claude's part; D017): release Templates_2026_12_11 prepared on `claude/2026-12-11-records`: README "Release notes" final (full notes of v1.0-v1.4 cut there from the demo's revision history, one line each left in the demo), DemoScripts design file status, CLAUDE.md installer line; Installer updated itself to DebugTools_2026_12_11. Tests: `claudeRun_testDemoScriptsTemplates` all cases ran and passed, Code Analyzer 0 messages on 9 files. Sean's part: merge, then publish the release.
+- 2026-12-11 Two kit requests answered, no W-items (as the requests allow): REQ__Kit_W064 (first-hour survey; answers in the receipt) and REQ__Kit_W078 (commit-message files renamed COMMITTED_ by the kit's hook: this repo had no rule of its own that moved them, so nothing to retire). PR #15 merged by Sean.
 - 2026-12-10 W020, W021, W022, W023, W024 (unattended, L007; four mailbox requests taken 22:49, all Done by 22:54; branch `claude/2026-12-08-records`):
   - W023 (kit W067): project code `KT` → `TMPLT` in `CLAUDE.md` and `claude_app_project_instructions.md` (no `KT-` IDs were in use). c73d0ca.
   - W024 (PlotRoad W019): a key press or click at a demo's end closes its figure; the closing line says so; hidden runs unchanged. Six demos, DemoScripts rule 6. 47844f8.

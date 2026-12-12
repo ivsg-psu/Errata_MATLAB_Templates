@@ -8,8 +8,8 @@
 % If you have questions or comments, please contact Sean Brennan at
 % sbrennan@psu.edu
 %
-% IVSG template: main demo v1.4 (2026-12-06)
-% IVSG template release: v1.4 (2026-12-06)
+% IVSG template: main demo v1.5 (2026-12-12)
+% IVSG template release: v1.4 (2026-12-12)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -27,94 +27,22 @@
 % Releases before the one in progress are one line each; their full notes
 % are in README.md, "Release notes". The release in progress is written in
 % full below. At release time, CUT its entry (not copy) into README.md,
-% "Release notes", and leave one line here in its place.
+% "Release notes", and leave one line here in its place. (A repo with a
+% long README may keep the full notes in Documents/
+% Documentation_<Repo>_ReleaseNotes.md; README.md, "Making a release".)
 %
 % 2026_11_29 by Sean Brennan, sbrennan@psu.edu
-% - Template v1.0 (in progress), from the Laps example (Laps repo,
-%   % 2026_11_18 release) and review 3 of the Claude kit
-%   % * Settings each repo changes are gathered in one section near the
-%   %   % top, "Settings for this repo (EDIT HERE)"
-%   % * The install code is one verbatim block at the end of this file,
-%   %   % "IVSG BOOTSTRAP", identical in every repo: never edit it, copy a
-%   %   % newer version over it
-%   % * The expected MATLAB release is a setting, not hard-coded
-%   % * Class-repo behavior (Submissions, StudentWork, Assignments) is
-%   %   % switched on by one setting, FlagClassRepo
-%   % * Settings for installed libraries (PlotRoad origin, image
-%   %   % alignment) are shown commented out, to uncomment only to override
-%   % * Laps functions replaced by one small example pair:
-%   %   % fcn_Templates_calculatePathLength and its test script
-%   % * Bootstrap v1.1: prints the repo's direct and indirect
-%   %   % dependencies before installing (taken from the Laps repo)
-%   % * Bootstrap v1.2: in a class repo, Submissions and StudentWork are
-%   %   % created before the path is set, and ProjectFolders is the only
-%   %   % list of folders put on the path (found in VDClass)
+% - Template v1.0 to v1.2 (bootstrap v1.2), from the Laps example: see
+%   % README.md, "Release notes", release Templates_2026_12_12
 %
 % 2026_12_06 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.3 (bootstrap v1.3, main demo v1.3), from two DebugTools
-%   % change requests (Documents/Claude/requests/from_DebugTools_2026-12-04.md
-%   % and from_DebugTools_2026-12-05.md)
-%   % * The repo's dependencies are listed in dependencies.json at the repo
-%   %   % root, not in EDIT HERE. Only direct dependencies are listed: the
-%   %   % installer reads each library's own dependencies.json and installs
-%   %   % those too. The four repoSettings.Dependency... settings are gone
-%   % * Every demo start takes off the path, for this MATLAB session only,
-%   %   % folders that could hide this repo's functions (other repos'
-%   %   % library copies, older releases), with fcn_DebugTools_cleanPath
-%   % * The newest installed DebugTools is found by the date in its folder
-%   %   % name; before, an old DebugTools_v2023_... could win over a newer
-%   %   % one by alphabetical order, and on Mac/Linux none was found
-%   % * The path is split with pathsep, so clearing Utilities from the
-%   %   % path also works on Mac/Linux (before, only ';' was used)
-%   % * Offline use is left to the installer, which uses the newest
-%   %   % installed release of each library and lists any missing ones
-%   % * Installer/fcn_DebugTools_autoInstallRepos.m is the copy from the
-%   %   % DebugTools release that reads dependencies.json
-%   % * The header has a second version line, "IVSG template release":
-%   %   % the set of template rules the whole repo follows. Each file's own
-%   %   % "IVSG template: <kind> vX.Y" line changes only when that kind of
-%   %   % file changes; README.md, "Release notes", lists each release's
-%   %   % file versions (Q010, D007)
+% - Template v1.3 (bootstrap v1.3, main demo v1.3): see README.md,
+%   % "Release notes", release Templates_2026_12_12
 %
-% 2026_12_06b by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Template v1.4 (main demo v1.4, new kind: demo script v1.0)
-%   % * New folder DemoScripts, beside Functions, for demo scripts: scripts
-%   %   % that show the repo's functions at work and that the demo menu runs.
-%   %   % They are not functions and have no test-script pair, so they do
-%   %   % not belong in Functions. DemoScripts is in ProjectFolders, so it is
-%   %   % on the path (Sean's edit). Purpose and rules:
-%   %   % Documents/Documentation_Templates_DemoScripts.md
-%   % * Two example demo scripts, script_demo_Templates_measurePath and
-%   %   % script_demo_Templates_fastMode; this script's three demo sections
-%   %   % moved into them
-%   % * The demo opens with a menu of the demo scripts (as in VDClass's
-%   %   % script_demo_VD), built from one EDIT HERE list and run by
-%   %   % fcn_DebugTools_menuManageSelections; skipped under matlab -batch
-%   % * .gitignore: the menu's memory, Data/answersSoFar_*.mat
-%   % * The two demo scripts are exemplars of the demo-script rules (W012):
-%   %   % one figure each, titled with the menu option, whose title narrates
-%   %   % goal, setup, steps (at least 2 s each) and summary; nothing printed
-%   %   % to the Command Window; the menu tells each demo its option number
-%   %   % and, after it, prints the one command that runs it outside the
-%   %   % menu, until a key is pressed
-%   % * Third demo, script_demo_Templates_findHalfway (W013): a simple
-%   %   % demo of several steps, each drawn in the figure (distance at each
-%   %   % point, half the total, the segment it falls in, the point, a
-%   %   % check of both halves)
-%   % * Three more demos in the same style, on other topics (W014):
-%   %   % script_demo_Templates_resamplePath, _smoothSignal and _closestPoint
-%   % * The RepoShortName comment spells out the two debug flags,
-%   %   % MATLABFLAG_<REPO>_FLAG_CHECK_INPUTS and _FLAG_DO_DEBUG, which the
-%   %   % release check looks for as text (as VDClass did, 2026_12_02;
-%   %   % Q015). Before, every repo made from the template failed that check
-%   % * Demo menu (2026_12_08, W011): every line has IsSubmit = false, so
-%   %   % "s" (start over) no longer asks "Do you really want to submit
-%   %   % this?", and "q" has IsDefaultWhenDone = true; under matlab -batch
-%   %   % the menu runs when a test lists its answers in
-%   %   % MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES (both from DebugTools
-%   %   % 2026_12_07b)
-%   % * The findHalfway and closestPoint demos place their point labels
-%   %   % outside the path's corners, off the path line (2026_12_08)
+% 2026_12_12 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.4 (bootstrap v1.4, main demo v1.5, new kind: demo script
+%   % v1.0), the first GitHub release: see README.md, "Release notes",
+%   % release Templates_2026_12_12
 
 % TO-DO:
 %
@@ -315,7 +243,7 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-%% IVSG BOOTSTRAP v1.3 (2026-12-06) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.4 (2026-12-12) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copy this block verbatim from Errata_MATLAB_Templates. Do not edit it:
 % everything a repo changes is in "Settings for this repo (EDIT HERE)" at
 % the top of this file. A newer version of this block is copied over the
@@ -476,8 +404,16 @@ fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
 % (other repos' library copies, older releases, same-named functions).
 % This session only: restarting MATLAB gives back the usual path. The
 % check keeps this working with a DebugTools older than the function.
+% Report="oneLine" has DebugTools say in one line what it took off. An
+% offline computer may still have a DebugTools older than 2026_12_12,
+% which stops with an error on Report before doing anything: then the call
+% is made without it. Any other error simply happens again in that call.
 if exist('fcn_DebugTools_cleanPath','file')
-	fcn_DebugTools_cleanPath(RepoRoot=pwd);
+	try
+		fcn_DebugTools_cleanPath(RepoRoot=pwd, Report="oneLine");
+	catch
+		fcn_DebugTools_cleanPath(RepoRoot=pwd);
+	end
 end
 
 
@@ -572,4 +508,4 @@ for ith_repo = 1:length(dependencyList)
 end
 end % Ends fcn_INTERNAL_readDependencyList
 
-%% IVSG BOOTSTRAP v1.3 (2026-12-06) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.4 (2026-12-12) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
