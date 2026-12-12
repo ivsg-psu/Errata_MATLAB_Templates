@@ -98,3 +98,13 @@ Affects: W006, W017, W018, W019 all closed; nothing waits on the kit from Templa
 "A: Release v1.4 now": make the first GitHub release of Templates, holding template v1.4; Claude marks v1.0-v1.4 released on a branch and writes the release notes; Sean merges, then drafts the release. ← Q020 (A)
 Why: v1.4's notes were complete and its requests all Done; no release of the template existed yet.
 Affects: W025; README "Release notes"; script_demo_Templates.m revision history (full notes cut to the README, one line each left); release name Templates_2026_12_11 (chosen by Claude: repo short name plus date, as IVSG library releases are named).
+
+## D018 · 2026-12-12 (answered between 3:55 and 5:33 AM ET) · Sean Brennan
+"A: One line": at each demo start the bootstrap asks `fcn_DebugTools_cleanPath` for its one-line report, in every IVSG repo. ← Q021 (A)
+Why: since DebugTools_2026_12_12 the clean-up prints nothing unless asked (DebugTools' request W052).
+Affects: W027; bootstrap v1.4.
+
+## D019 · 2026-12-12 (answered between 3:55 and 5:33 AM ET) · Sean Brennan
+"A: README, or a file if long": full release notes live in the README's "Release notes"; a repo with a long README may keep them in `Documents/Documentation_<Repo>_ReleaseNotes.md`, linked from that section. ← Q022 (A)
+Why: VDClass's README is long, and its old entries would nearly double it (VDClass's request W103).
+Affects: W028; README "Making a release"; the comment above the demo's revision history.

@@ -191,6 +191,8 @@ The rule for the demo script's revision history: **full notes until the release,
 5. Commit, and merge into main.
 6. On GitHub, choose "Draft a new release", use the release name as the tag and the title, paste in the notes, and publish.
 
+**Where the full notes live:** in the README's Release notes section. If that makes the README too long, a repo may keep them in a file of their own, `Documents/Documentation_<Repo>_ReleaseNotes.md`; the README's Release notes section is then a short link to that file. Use one place or the other, never both.
+
 <a href="#errata_matlab_templates">Back to top</a>
 
 ***
@@ -281,7 +283,7 @@ The first GitHub release of this repo. It holds template v1.4 and everything bef
 * Test scripts: each DEMO case shows the call exactly as a person would type it, with each input explained; lines only the test needs are marked "For automatic testing only"; checks that capture output go in TEST cases. A step that may take more than about 2 seconds first prints what it does and about how long, and a long loop shows its progress, with a waitbar hidden when MATLAB has no desktop (see the speed comparison in the example test script).
 * Bootstrap v1.4: when a demo starts, DebugTools says in one line what it took off the MATLAB path (`fcn_DebugTools_cleanPath` with `Report="oneLine"`). From DebugTools_2026_12_12 on, it prints nothing unless asked. With an older DebugTools, the call is made the old way.
 * Test scripts: "Make sure plot opened up" now looks in the case's own figure, `assert(~isempty(findobj(figHandle,'Type','axes')))`, in place of `assert(isequal(get(gcf,'Number'),figNum))`. In hidden runs (`matlab -batch`), MATLAB sometimes makes an earlier figure current, so the old check failed at random. To update a test case: keep the handle (`figHandle = figure(figNum); clf(figHandle);`), give it to `sgtitle`, and change the check.
-* New README section <a href="#making-a-release">Making a release</a>, and a step in <a href="#updating-an-existing-repo">Updating an existing repo</a> that shortens an older demo's revision history.
+* New README section <a href="#making-a-release">Making a release</a>, and a step in <a href="#updating-an-existing-repo">Updating an existing repo</a> that shortens an older demo's revision history. A repo with a long README may keep its full release notes in `Documents/Documentation_<Repo>_ReleaseNotes.md`.
 * The Images folder also holds the figures for the Markdown documents in Documents, linked as `../Images/<name>.png` (see Images/README_IMAGES.md).
 
 File versions in release v1.4 (only the changes from v1.3; the rest as listed under v1.3):

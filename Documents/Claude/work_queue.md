@@ -1,13 +1,13 @@
 # Work queue: Templates   (updated 2026-12-12)
-Next IDs: Q023 · S001 · W029 · D018 · T003 · B001 · L009 · R001
+Next IDs: Q023 · S001 · W029 · D020 · T003 · B001 · L009 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Priorities
 *Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
 - **High:**
-  - [ ] W025 (Sean light) First GitHub release, Templates_2026_12_12 (template v1.4; D017): waits on Q021, Q022, then Sean's merge of `claude/2026-12-11-records` and the release. W026-W028 are its code work (L008 met).
-  - [ ] W027 (Sean light) From DebugTools (REQ_DebugTools_W052): bootstrap v1.4 asks `fcn_DebugTools_cleanPath` for a report, with a fallback for an older DebugTools. Built with "oneLine" and tested; the level is Sean's choice (Q021) — done when: merged and released, and DebugTools' receipt has `Done:`.
-  - [ ] W028 (Sean light) From VDClass (REQ_VDClass_W103): README "Making a release" and the history step under "Updating an existing repo": written. Where full notes may live is Sean's choice (Q022) — done when: merged and released, and VDClass's receipt has `Done:` with the answer.
+  - [ ] W025 (Sean light) First GitHub release, Templates_2026_12_12 (template v1.4; D017): waits on Sean's merge (MRG003) of `claude/2026-12-11-records` and the release. W026-W028 are its code work (L008 met).
+  - [ ] W027 (Sean light) From DebugTools (REQ_DebugTools_W052): bootstrap v1.4 asks `fcn_DebugTools_cleanPath` for a report, with a fallback for an older DebugTools. Built with "oneLine" (D018) and tested — done when: merged and released, and DebugTools' receipt has `Done:`.
+  - [ ] W028 (Sean light) From VDClass (REQ_VDClass_W103): README "Making a release" and the history step under "Updating an existing repo": written, with where full notes may live (D019) — done when: merged and released, and VDClass's receipt has `Done:` with the answer.
   - [ ] W026 (Sean light) From the kit (REQ__Kit_W079; MapGenClassLibrary waits on it): the test template's plot check looks in the case's own figure, not `gcf`. Built as test script v1.2 and tested — done when: merged, and the kit's receipt has `Done:`.
 - **Medium:** (none)
 - **Low:** (none)
@@ -16,7 +16,7 @@ Next IDs: Q023 · S001 · W029 · D018 · T003 · B001 · L009 · R001
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- W025-W028 wait on Sean (Q021, Q022, then the merge).
+- W025-W028 wait on Sean's merge, then the release.
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
@@ -26,8 +26,7 @@ Next IDs: Q023 · S001 · W029 · D018 · T003 · B001 · L009 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q021 (W027): how much the path clean-up says at each demo start, in every IVSG repo. A: one line (built). B: a summary. C: every folder. D: nothing.
-- Q022 (W028): where a repo's full release notes live. A: the README, or, when it gets long, `Documents/Documentation_<Repo>_ReleaseNotes.md` with a link from the README. B: always that separate file. C: always the README (as now).
+- (none open. Q021 A: D018. Q022 A: D019. Both 2026-12-12.)
 - (Q020 answered 2026-12-11 02:41, "A: Release v1.4 now": D017, W025.)
 - (Q019 answered 2026-12-10 22:33, "Close W006": D016.)
 - (Q018, re-send W011 to DebugTools' mailbox?, became moot 2026-12-08 04:31: DebugTools_2026_12_07b already carries W011, checked by hand, which is what its option A said would happen. Closed by Claude under L006; Sean may reopen.)

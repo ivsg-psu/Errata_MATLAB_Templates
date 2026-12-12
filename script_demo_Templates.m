@@ -27,7 +27,9 @@
 % Releases before the one in progress are one line each; their full notes
 % are in README.md, "Release notes". The release in progress is written in
 % full below. At release time, CUT its entry (not copy) into README.md,
-% "Release notes", and leave one line here in its place.
+% "Release notes", and leave one line here in its place. (A repo with a
+% long README may keep the full notes in Documents/
+% Documentation_<Repo>_ReleaseNotes.md; README.md, "Making a release".)
 %
 % 2026_11_29 by Sean Brennan, sbrennan@psu.edu
 % - Template v1.0 to v1.2 (bootstrap v1.2), from the Laps example: see
