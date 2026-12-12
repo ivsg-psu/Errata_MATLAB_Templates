@@ -4,19 +4,14 @@ Next IDs: Q023 · S001 · W029 · D020 · T003 · B001 · L009 · R001
 
 ## Priorities
 *Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
-- **High:**
-  - [ ] W025 (Sean light) First GitHub release, Templates_2026_12_12 (template v1.4; D017): waits on Sean's merge (MRG003) of `claude/2026-12-11-records` and the release. W026-W028 are its code work (L008 met).
-  - [ ] W027 (Sean light) From DebugTools (REQ_DebugTools_W052): bootstrap v1.4 asks `fcn_DebugTools_cleanPath` for a report, with a fallback for an older DebugTools. Built with "oneLine" (D018) and tested — done when: merged and released, and DebugTools' receipt has `Done:`.
-  - [ ] W028 (Sean light) From VDClass (REQ_VDClass_W103): README "Making a release" and the history step under "Updating an existing repo": written, with where full notes may live (D019) — done when: merged and released, and VDClass's receipt has `Done:` with the answer.
-  - [ ] W026 (Sean light) From the kit (REQ__Kit_W079; MapGenClassLibrary waits on it): the test template's plot check looks in the case's own figure, not `gcf`. Built as test script v1.2 and tested — done when: merged, and the kit's receipt has `Done:`.
+- **High:** (none)
 - **Medium:** (none)
 - **Low:** (none)
 - **Someday:** (none)
-- Tests for W025-W028 (2026-12-12, with DebugTools_2026_12_12): `claudeRun_testBootstrapV14` (new: cleanPath missing, older, new, and with another repo's copy to take off; the plot check with another figure current) and `claudeRun_testBootstrapV13` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED from an empty `Utilities`; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED.
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- W025-W028 wait on Sean's merge, then the release.
+- HOLD (Sean, 2026-12-12 5:43 AM: "But then hold. Need processing power for another agent"): no MATLAB and no new work until Sean says resume.
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
@@ -58,6 +53,11 @@ Next IDs: Q023 · S001 · W029 · D020 · T003 · B001 · L009 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-12 W025, W026, W027, W028: first GitHub release, Templates_2026_12_12 (template v1.4; D017), merged by Sean as ce829c3 (PR #16) and released; tag seen on origin 05:43. All three receipts say Done.
+  - W026 (kit W079): test script v1.2, the plot check looks in the case's own figure, not `gcf`.
+  - W027 (DebugTools W052): bootstrap v1.4, one-line path clean-up report (D018), old call with an older DebugTools.
+  - W028 (VDClass W103): README "Making a release", the history step under "Updating an existing repo", and where full notes may live (D019).
+  - Tests, with DebugTools_2026_12_12: `claudeRun_testBootstrapV14` (new) and `claudeRun_testBootstrapV13` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED from an empty `Utilities`; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED.
 - 2026-12-11 W025 (Claude's part; D017): release Templates_2026_12_11 prepared on `claude/2026-12-11-records`: README "Release notes" final (full notes of v1.0-v1.4 cut there from the demo's revision history, one line each left in the demo), DemoScripts design file status, CLAUDE.md installer line; Installer updated itself to DebugTools_2026_12_11. Tests: `claudeRun_testDemoScriptsTemplates` all cases ran and passed, Code Analyzer 0 messages on 9 files. Sean's part: merge, then publish the release.
 - 2026-12-11 Two kit requests answered, no W-items (as the requests allow): REQ__Kit_W064 (first-hour survey; answers in the receipt) and REQ__Kit_W078 (commit-message files renamed COMMITTED_ by the kit's hook: this repo had no rule of its own that moved them, so nothing to retire). PR #15 merged by Sean.
 - 2026-12-10 W020, W021, W022, W023, W024 (unattended, L007; four mailbox requests taken 22:49, all Done by 22:54; branch `claude/2026-12-08-records`):

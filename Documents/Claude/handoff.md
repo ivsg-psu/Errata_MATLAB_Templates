@@ -1,10 +1,10 @@
-# Handoff — 2026-12-12 (early morning)
-Was doing: three requests built and tested on `claude/2026-12-11-records`: W026 (kit W079, plot check without `gcf`, test script v1.2), W027 (DebugTools W052, bootstrap v1.4), W028 (VDClass W103, README "Making a release"). With the release prep of W025 they make the first GitHub release, now named Templates_2026_12_12 (template v1.4, main demo v1.5).
-Files touched (uncommitted): none after the last commit
-Running now: nothing
-Next step: Q021 A and Q022 A are applied (D018, D019) and the branch is pushed; the merge request (MRG003) and the release notes are in the chat. After the merge and the release: `Done:` lines in the three receipts (kit W079, DebugTools W052, VDClass W103).
+# Handoff — 2026-12-12 05:44
+Was doing: finished W025-W028. Sean merged PR #16 (ce829c3) and published the first GitHub release, Templates_2026_12_12 (template v1.4, bootstrap v1.4, test script v1.2). The receipts for kit W079, DebugTools W052 and VDClass W103 say Done.
+Files touched (uncommitted): none after the last commit (records, on `claude/2026-12-12-records`, local only, L002)
+Running now: nothing. ON HOLD since 5:43 AM (Sean: "Need processing power for another agent"): no MATLAB and no new work until Sean says resume.
+Next step: on resume, check the requests mailbox; the queue is empty.
 Open questions: none
-Waiting on the user: the merge, then the release. Waiting on other repos: nothing.
-Gotchas found this session: each demo run installs the newest DebugTools and the installer rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly). If the release is made on another day, its name changes in README, the demo's history and the DemoScripts design file.
+Waiting on the user: the word to resume. Waiting on other repos: nothing. Requests taken from other repos: all answered.
+Gotchas found this session: each demo run installs the newest DebugTools and the installer rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly).
 Commit message ready: none pending. Files not to commit: `CLAUDE.local.md` (git-ignored).
 Context not carried over: none
