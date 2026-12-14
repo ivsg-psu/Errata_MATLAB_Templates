@@ -8,8 +8,8 @@
 % If you have questions or comments, please contact Sean Brennan at
 % sbrennan@psu.edu
 %
-% IVSG template: main demo v1.5 (2026-12-12)
-% IVSG template release: v1.4 (2026-12-12)
+% IVSG template: main demo v1.6 (2026-12-14)
+% IVSG template release: v1.5 (2026-12-14)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -43,6 +43,11 @@
 % - Template v1.4 (bootstrap v1.4, main demo v1.5, new kind: demo script
 %   % v1.0), the first GitHub release: see README.md, "Release notes",
 %   % release Templates_2026_12_12
+%
+% 2026_12_14 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.5 (bootstrap v1.5, main demo v1.6, function v1.1): install
+%   % fixes for a fresh clone; see README.md, "Release notes", release
+%   % Templates_2026_12_14
 
 % TO-DO:
 %
@@ -243,7 +248,7 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-%% IVSG BOOTSTRAP v1.4 (2026-12-12) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.5 (2026-12-14) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copy this block verbatim from Errata_MATLAB_Templates. Do not edit it:
 % everything a repo changes is in "Settings for this repo (EDIT HERE)" at
 % the top of this file. A newer version of this block is copied over the
@@ -310,18 +315,26 @@ if exist(utilitiesFolderSearch,'dir')
 		end
 		[~, sortOrder] = sort(sortKeys);
 
-		flag_previousInstallFound = true; % Mark flag that it was found
-		mostRecentDebugInstall = fullfile(utilitiesFolderSearch, folderNames{sortOrder(end)}, 'Functions');
+		% Use the newest release that holds the installer. An old one (such
+		% as a DebugTools_v2023_... folder left by the 2023 zip installer)
+		% may not have it; if none has it, Installer/ is used instead.
+		for ith_folder = flip(sortOrder)
+			mostRecentDebugInstall = fullfile(utilitiesFolderSearch, folderNames{ith_folder}, 'Functions');
+			if exist(fullfile(mostRecentDebugInstall,'fcn_DebugTools_autoInstallRepos.m'),'file')
+				flag_previousInstallFound = true; % Mark flag that it was found
 
-		currentFolder = pwd; % Save the current folder
+				currentFolder = pwd; % Save the current folder
 
-		cd(mostRecentDebugInstall); % Move into the utilities folder
+				cd(mostRecentDebugInstall); % Move into the utilities folder
 
-		% Create the function handle
-		func_handle_autoInstallRepos = @fcn_DebugTools_autoInstallRepos;
+				% Create the function handle
+				func_handle_autoInstallRepos = @fcn_DebugTools_autoInstallRepos;
 
-		% Return to the root directory
-		cd(currentFolder);
+				% Return to the root directory
+				cd(currentFolder);
+				break;
+			end
+		end
 	end
 end
 end % Ends fcn_INTERNAL_checkForPriorDebugInstall
@@ -345,6 +358,11 @@ end % fcn_INTERNAL_checkForAutoinstall
 
 %% fcn_INTERNAL_setupWorkspace
 function fcn_INTERNAL_setupWorkspace(repoSettings)
+
+%% Check the repo's folder first
+% Before the install, so that a folder the installer cannot work in gets a
+% clear message, not an error from inside the installer
+fcn_INTERNAL_checkWorkingPath(pwd);
 
 %% Install dependencies
 % The repos this repo needs are listed in dependencies.json at its root.
@@ -444,30 +462,50 @@ if ~strcmpi(thisVersion,expectedRelease)
 		fcn_DebugTools_cprintf('*red','Other versions have not been tested yet but should work.\nPlease report any code discrepancies so that the code can remain up-to-date!\n');
 	end
 	warning(saved);
-	fprintf(1,'Press any key to continue.\n');
-	pause;
+	fcn_INTERNAL_waitForKey;
 end
-
-thisPath = pwd;
-
-% Confirm that path contains no spaces
-if contains(thisPath,' ')
-	warning('A space character was found in the working path: %s. Spaces in file names and paths can cause evaluation errors in some of the functions within this code set.',thisPath);
-	fcn_DebugTools_cprintf('*red','Please consider installing the code into a folder that has no spaces.');
-	fprintf(1,'Press any key to continue.\n');
-	pause;
-end
-
-% Confirm that path contains no minus signs
-if contains(thisPath,'-')
-	warning('A minus character was found in the working path: %s. Minus signs in file names and paths will cause evaluation errors in some of the functions within this code set.',thisPath);
-	fcn_DebugTools_cprintf('*red','Please re-install the code into a folder that has no minus signs in the path name.');
-	fprintf(1,'Press any key to continue.\n');
-	pause;
-end
-
 
 end % Ends fcn_INTERNAL_setupWorkspace
+
+%% fcn_INTERNAL_checkWorkingPath
+function fcn_INTERNAL_checkWorkingPath(thisPath)
+% Checks the folder the repo is in, before anything is installed, so the
+% warning comes first even if something later fails. Uses only MATLAB's
+% own functions, because DebugTools may not be installed yet.
+% - A minus sign in the path (a plain "git clone" of a repo named
+%   ivsg-psu-... gives one in the repo's own folder name) or a space may
+%   cause errors in some functions: a warning, then a wait for a key.
+%   (Installers older than DebugTools_2026_12_14 stop with "Invalid use of
+%   operator." in a folder whose name has a minus sign.)
+saved = warning("query","backtrace");
+warning("off","backtrace");
+if contains(thisPath,'-')
+	warning(['A minus sign was found in the path: %s\n' ...
+		'Minus signs in folder names can cause errors in some functions, and ' ...
+		'installers older than DebugTools_2026_12_14 stop on them. Please ' ...
+		'consider renaming the folder (for example, replace each - with _).'], thisPath);
+	fcn_INTERNAL_waitForKey;
+end
+if contains(thisPath,' ')
+	warning(['A space was found in the path: %s\n' ...
+		'Spaces in folder names can cause errors in some functions. Please ' ...
+		'consider moving the repo into a folder that has no spaces in its path.'], thisPath);
+	fcn_INTERNAL_waitForKey;
+end
+warning(saved);
+end % Ends fcn_INTERNAL_checkWorkingPath
+
+%% fcn_INTERNAL_waitForKey
+function fcn_INTERNAL_waitForKey
+% Waits for a key after a warning, so it can be read. Started with -batch,
+% MATLAB has no one to press a key (and pause with no arguments stops with
+% an error there), so it goes on at once.
+if batchStartupOptionUsed
+	return;
+end
+fprintf(1,'Press any key to continue.\n');
+pause;
+end % Ends fcn_INTERNAL_waitForKey
 
 %% fcn_INTERNAL_readDependencyList
 function [dependencyURLs, dependencySubfolders, dependencyNames] = fcn_INTERNAL_readDependencyList(listFile)
@@ -508,4 +546,4 @@ for ith_repo = 1:length(dependencyList)
 end
 end % Ends fcn_INTERNAL_readDependencyList
 
-%% IVSG BOOTSTRAP v1.4 (2026-12-12) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.5 (2026-12-14) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

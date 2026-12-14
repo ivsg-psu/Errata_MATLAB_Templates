@@ -271,6 +271,21 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
 
+### Templates_2026_12_14: Template v1.5
+
+Install fixes found when a repo made from the template was cloned onto a new computer.
+
+* Bootstrap v1.5: the repo's folder is checked before the install, so its warning about a minus sign or a space comes first. A plain `git clone` of an `ivsg-psu-...` repo gives a folder with minus signs; installers from DebugTools_2026_12_14 on work there (older ones stopped with "Invalid use of operator."), so copy the newer Installer/ file with the block. Warnings wait for a key only when someone can press one, so `matlab -batch` runs no longer stop on `pause`. A DebugTools folder in Utilities is used only if it holds the installer, so an old `DebugTools_v2023_...` folder no longer stops the demo.
+* Functions: the plot keeps its figure and axes handles and gives them to every plotting call (`plot(axesHandle, ...)`, `title(axesHandle, ...)`), so nothing can land in another figure.
+
+File versions in release v1.5 (only the changes from v1.4; the rest as listed under v1.4 and v1.3):
+
+| File | Version line |
+|---|---|
+| Demo script (script_demo_&lt;Repo&gt;.m), with IVSG BOOTSTRAP v1.5 | main demo v1.6 (2026-12-14) |
+| Function (fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.m) | function v1.1 (2026-12-14) |
+| Installer/fcn_DebugTools_autoInstallRepos.m | copy from DebugTools_2026_12_14 |
+
 ### Templates_2026_12_12: Template v1.4
 
 The first GitHub release of this repo. It holds template v1.4 and everything before it (v1.0 to v1.3, below, were never released on their own).
