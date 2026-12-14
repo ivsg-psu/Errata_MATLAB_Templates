@@ -1,17 +1,22 @@
 # Work queue: Templates   (updated 2026-12-12)
-Next IDs: Q023 · S001 · W029 · D020 · T003 · B001 · L009 · R001
+Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Priorities
 *Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
-- **High:** (none)
-- **Medium:** (none)
-- **Low:** (none)
+- **High:**
+  - [ ] W029 (Blocked, on DebugTools' release: Sean 12:55 PM, "This may require us to hold here until that is done") Medium-high importance (Sean: "a clear bug that breaks installs on other repos if they copy the template"). STATE: both fixes written in `script_demo_Templates.m` (bootstrap v1.5, main demo v1.6, release line v1.5, history entry), uncommitted and NOT TESTED; no MATLAB run yet. On resume: read DebugTools' release notes first. If its installer then works in a folder with a minus sign, the new error for a minus sign in the repo's folder name may be too strict (make it a warning); fix (2) does not depend on DebugTools. Then tests (a new `claudeRun_testBootstrapV15`: checkWorkingPath cases, a DebugTools folder without the installer, a run in a minus-named temp folder), demo, first run, release check. From VertexSkeleton (REQ_VertexSkeleton_W028, taken 2026-12-14 12:48 PM; its bug B024, found on an outside computer): bootstrap v1.5. (1) Run the space and minus-sign path checks before the install call, and stop with the clear message without `pause` (which fails under -batch); a plain clone of an `ivsg-psu-...` repo lands in a folder with minus signs. (2) Use a found `Utilities/DebugTools_*` folder only if it holds `fcn_DebugTools_autoInstallRepos.m`, else fall back to `Installer/`. Both confirmed by reading bootstrap v1.4 — done when: tests with no network pass (including both faults), demo and first run pass, released, and the receipt has `Done:` naming the release.
+- **Medium:**
+  - [ ] W030 (Blocked, on W029: goes out with release v1.5; D021) BUILT and tested 2026-12-14 about 1:00 PM: function template v1.1, every plotting call given `axesHandle` or `figHandle`; `claudeRun_testFunctionTemplateV11` ALL TESTS PASSED (static check of 10 calls; plot lands in the named figure; the test script runs). Committed; README note uncommitted, goes in with W029. Note: DebugTools_2026_12_12b came out meanwhile (a document removed, its W054); it is not the minus-sign fix W029 waits on. Was: the function template's plot uses no handles (`fcn_Templates_calculatePathLength.m` lines 187-209: `figure(figNum); clf; hold on; plot(...); title(...)`). In hidden runs MATLAB can make another figure current, and then these calls draw into the wrong figure (the kit's W079 finding). Keep the figure and axes handles and pass them to every plotting call; function template v1.1 — done when: the test script passes and the README table lists function v1.1.
+- **Low:**
+  - [ ] W031 (Unattended) Not chosen for release v1.5 (Q024, D021): README "Installation" step 4 says the demo "plots the example path"; since v1.4 it opens a menu of demos instead. Rewrite the step — done when: README matches what the demo does.
+  - [ ] W032 (Unattended) Records, rides along with v1.5: `CLAUDE.md` still says "bootstrap v1.3" for `dependencies.json` and lists only `claudeRun_testBootstrapV13`; add V14 and V15 — done when: committed.
+  - [ ] W033 (Blocked, on release v1.5) After the release: one request to the kit, so skills `matlab-ivsg-style` and `repo-migration` describe template v1.5 (bootstrap v1.5; they still say v1.4) — done when: the kit's receipt says Done.
 - **Someday:** (none)
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- HOLD (Sean, 2026-12-12 5:43 AM: "But then hold. Need processing power for another agent"): no MATLAB and no new work until Sean says resume.
+- W029 paused at 12:56 PM: waits on DebugTools' release (Sean 12:55 PM). Resumed from the 12-12 hold at 12:54 PM (Q023 A, D020).
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*

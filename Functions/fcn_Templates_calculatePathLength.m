@@ -47,7 +47,7 @@ function [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(p
 % This function was written on 2026_11_29 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: function v1.0 (2026-11-29)
+% IVSG template: function v1.1 (2026-12-14)
 
 % REVISION HISTORY:
 %
@@ -57,6 +57,14 @@ function [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(p
 % 2026_12_06 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Added the "IVSG template: function v1.0" line, as every template file
 %   % has one (template release v1.3). No change to the code.
+%
+% 2026_12_14 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Function template v1.1: the plot keeps its figure and axes handles
+%   % and gives them to every plotting call (plot, text, title, labels,
+%   % legend). Without them, a call draws into whichever figure is current,
+%   % and in hidden runs (matlab -batch) MATLAB can make another figure
+%   % current (found by the kit and MapGenClassLibrary). No change to the
+%   % results.
 
 % TO-DO:
 %
@@ -183,12 +191,16 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
 
-    % Prep the figure
-    figure(figNum);
-    clf;
-    hold on;
-    grid on;
-    axis equal;
+    % Prep the figure. Every plotting call below is given the figure or
+    % axes handle, so nothing can land in another figure, even if MATLAB
+    % makes another figure current part way through (it can, in hidden
+    % runs)
+    figHandle = figure(figNum);
+    clf(figHandle);
+    axesHandle = axes('Parent',figHandle);
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    axis(axesHandle,'equal');
 
     % Plot the path, closing it if asked
     if flag_is_closed
@@ -196,17 +208,17 @@ if flag_do_plots
     else
         plotXY = pathXY;
     end
-    plot(plotXY(:,1),plotXY(:,2),'b.-','MarkerSize',20,'LineWidth',2,'DisplayName','Path');
+    plot(axesHandle,plotXY(:,1),plotXY(:,2),'b.-','MarkerSize',20,'LineWidth',2,'DisplayName','Path');
 
     % Label each point with its distance along the path
     for ith_point = 1:size(pathXY,1)
-        text(pathXY(ith_point,1),pathXY(ith_point,2),sprintf('  %.2f',cumulativeDistance(ith_point)));
+        text(axesHandle,pathXY(ith_point,1),pathXY(ith_point,2),sprintf('  %.2f',cumulativeDistance(ith_point)));
     end
 
-    title(sprintf('Path length: %.2f',totalLength));
-    xlabel('X');
-    ylabel('Y');
-    legend('Interpreter','none');
+    title(axesHandle,sprintf('Path length: %.2f',totalLength));
+    xlabel(axesHandle,'X');
+    ylabel(axesHandle,'Y');
+    legend(axesHandle,'Interpreter','none');
 
 end
 

@@ -108,3 +108,13 @@ Affects: W027; bootstrap v1.4.
 "A: README, or a file if long": full release notes live in the README's "Release notes"; a repo with a long README may keep them in `Documents/Documentation_<Repo>_ReleaseNotes.md`, linked from that section. ← Q022 (A)
 Why: VDClass's README is long, and its old entries would nearly double it (VDClass's request W103).
 Affects: W028; README "Making a release"; the comment above the demo's revision history.
+
+## D020 · 2026-12-14 12:54 PM ET · Sean Brennan
+"A: Resume now": the hold of 2026-12-12 5:43 AM ends, to build bootstrap v1.5 (W029). Then, 12:55 PM: "The vertex skeleton item is medium to high importance because it's a clear bug that breaks installs on other repos if they copy the template. Debug Tools is fixing this now, and should soon have a release ready. This may require us to hold here until that is done." ← Q023 (A)
+Why: VertexSkeleton's bug B024 breaks installs; DebugTools' installer fix may change what the bootstrap should do about minus signs.
+Affects: W029 (written, untested, waits on DebugTools' release).
+
+## D021 · 2026-12-14 about 1:00 PM ET · Sean Brennan
+Release v1.5 holds W029 (bootstrap v1.5) and W030 (plot handles in the function template); W031 (README install step) was not chosen and stays Low in the queue. ← Q024 (W030 selected)
+Why: Sean, 12:56 PM: "since we're going to have to do a new release on templates anyway, let's go ahead and pull up a to-do list to see what should be included in that new release."
+Affects: W029, W030, W031; README "Release notes" (v1.5, in progress).
