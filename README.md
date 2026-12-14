@@ -94,7 +94,7 @@ To get a local copy up and running follow these simple steps.
 
 3. Run the main script in the root of the folder, script_demo_Templates.m. The first time it runs, it downloads the latest release of each required library from GitHub, unzips each into its own folder under ./Utilities, and adds those folders to the MATLAB path. Each demo start also takes off the MATLAB path, for that session only, any folders that could hide this repo's functions, such as other repos' copies of a library or older releases. An internet connection is needed for this first run. On later runs, or if the computer is offline, the newest release of each library already in ./Utilities is used; if one is missing, the installer stops and lists every missing library. To force a fresh install, delete the Utilities folder and run script_demo_Templates again.
 
-4. Confirm it works! If the code works, script_demo_Templates runs without errors and plots the example path.
+4. Confirm it works! If the code works, script_demo_Templates installs without errors, then shows a menu of demos in the Command Window. Type a demo's number and press Enter to watch it in a figure; type q to leave the menu.
 
 <a href="#errata_matlab_templates">Back to top</a>
 

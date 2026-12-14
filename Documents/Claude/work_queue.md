@@ -7,7 +7,6 @@ Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 - **High:** (none)
 - **Medium:** (none)
 - **Low:**
-  - [ ] W031 (Unattended) Not chosen for release v1.5 (Q024, D021): README "Installation" step 4 says the demo "plots the example path"; since v1.4 it opens a menu of demos instead. Rewrite the step — done when: README matches what the demo does.
   - [ ] W033 (Blocked, on the kit) Waiting on _Kit: REQ_Templates_W033 (sent 2026-12-14 1:18 PM): skills `matlab-ivsg-style` and `repo-migration` should describe template v1.5 — done when: the kit's receipt says Done and its Check line is found in the installed skills.
 - **Someday:** (none)
 
@@ -55,6 +54,7 @@ Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-14 W031: README "Installation" step 4 says the demo shows a menu of demos (it said "plots the example path"). Checked against the demo code: the menu (`fcn_DebugTools_menuManageSelections`), numbers for demos, q to quit. Committed locally; goes to main with the next code work (L008).
 - 2026-12-14 W029, W030: release Templates_2026_12_14 (template v1.5), merged by Sean as ff30f5c (PR #17) and released; tag seen on origin 1:17 PM. W029 (VertexSkeleton W028): bootstrap v1.5, folder check before the install, no pause under -batch, an old DebugTools folder without the installer skipped; VertexSkeleton's receipt says Done. W030: function template v1.1, plot handles.
 - 2026-12-14 W032 (records): `CLAUDE.md` names bootstrap v1.5's tests and the installer copy from DebugTools_2026_12_14.
 - 2026-12-14 Tests for W029 and W030, with DebugTools_2026_12_14: `claudeRun_testBootstrapV15` (new, no network: the folder check comes before the install, the only `pause` is in `fcn_INTERNAL_waitForKey`, 5 folder names give the expected warnings with no error and no wait under -batch, an old DebugTools folder without the installer is skipped) ALL TESTS PASSED; `claudeRun_firstRunMinusFolderTemplates` (new: a copy in a folder named with minus signs, with an empty `DebugTools_v2023_01_18`, pause left on) PASSED: warning before the install, old folder skipped, no pause, demo ran; `claudeRun_testBootstrapV13`, `V14`, `claudeRun_testFunctionTemplateV11` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED. Not tested: a person's key press after a warning outside -batch (unchanged behavior).
