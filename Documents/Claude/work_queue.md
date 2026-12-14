@@ -1,22 +1,21 @@
-# Work queue: Templates   (updated 2026-12-12)
-Next IDs: Q023 · S001 · W029 · D020 · T003 · B001 · L009 · R001
+# Work queue: Templates   (updated 2026-12-14)
+Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Priorities
 *Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
 - **High:**
-  - [ ] W025 (Sean light) First GitHub release, Templates_2026_12_12 (template v1.4; D017): waits on Sean's merge (MRG003) of `claude/2026-12-11-records` and the release. W026-W028 are its code work (L008 met).
-  - [ ] W027 (Sean light) From DebugTools (REQ_DebugTools_W052): bootstrap v1.4 asks `fcn_DebugTools_cleanPath` for a report, with a fallback for an older DebugTools. Built with "oneLine" (D018) and tested — done when: merged and released, and DebugTools' receipt has `Done:`.
-  - [ ] W028 (Sean light) From VDClass (REQ_VDClass_W103): README "Making a release" and the history step under "Updating an existing repo": written, with where full notes may live (D019) — done when: merged and released, and VDClass's receipt has `Done:` with the answer.
-  - [ ] W026 (Sean light) From the kit (REQ__Kit_W079; MapGenClassLibrary waits on it): the test template's plot check looks in the case's own figure, not `gcf`. Built as test script v1.2 and tested — done when: merged, and the kit's receipt has `Done:`.
-- **Medium:** (none)
-- **Low:** (none)
+  - [ ] W029 (Sean light) BUILT and tested 2026-12-14 1:10 PM, with DebugTools_2026_12_14 (its installer now works in a folder with minus signs, so the minus-sign check became a warning before the install, not an error). Waits on Sean's merge (MRG004) and release Templates_2026_12_14, then the receipt's `Done:`. From VertexSkeleton (REQ_VertexSkeleton_W028, taken 2026-12-14 12:48 PM; its bug B024, found on an outside computer): bootstrap v1.5. (1) Run the space and minus-sign path checks before the install call, and stop with the clear message without `pause` (which fails under -batch); a plain clone of an `ivsg-psu-...` repo lands in a folder with minus signs. (2) Use a found `Utilities/DebugTools_*` folder only if it holds `fcn_DebugTools_autoInstallRepos.m`, else fall back to `Installer/`. Both confirmed by reading bootstrap v1.4 — done when: tests with no network pass (including both faults), demo and first run pass, released, and the receipt has `Done:` naming the release.
+- **Medium:**
+  - [ ] W030 (Sean light: goes out with W029 in release Templates_2026_12_14; D021) BUILT and tested 2026-12-14 about 1:00 PM: function template v1.1, every plotting call given `axesHandle` or `figHandle`; `claudeRun_testFunctionTemplateV11` ALL TESTS PASSED (static check of 10 calls; plot lands in the named figure; the test script runs). Committed; README note uncommitted, goes in with W029. Note: DebugTools_2026_12_12b came out meanwhile (a document removed, its W054); it is not the minus-sign fix W029 waits on. Was: the function template's plot uses no handles (`fcn_Templates_calculatePathLength.m` lines 187-209: `figure(figNum); clf; hold on; plot(...); title(...)`). In hidden runs MATLAB can make another figure current, and then these calls draw into the wrong figure (the kit's W079 finding). Keep the figure and axes handles and pass them to every plotting call; function template v1.1 — done when: the test script passes and the README table lists function v1.1.
+- **Low:**
+  - [ ] W031 (Unattended) Not chosen for release v1.5 (Q024, D021): README "Installation" step 4 says the demo "plots the example path"; since v1.4 it opens a menu of demos instead. Rewrite the step — done when: README matches what the demo does.
+  - [ ] W033 (Blocked, on release v1.5) After the release: one request to the kit, so skills `matlab-ivsg-style` and `repo-migration` describe template v1.5 (bootstrap v1.5; they still say v1.4) — done when: the kit's receipt says Done.
 - **Someday:** (none)
-- Tests for W025-W028 (2026-12-12, with DebugTools_2026_12_12): `claudeRun_testBootstrapV14` (new: cleanPath missing, older, new, and with another repo's copy to take off; the plot check with another figure current) and `claudeRun_testBootstrapV13` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED from an empty `Utilities`; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED.
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- W025-W028 wait on Sean's merge, then the release.
+- W029, W030 wait on Sean's merge (MRG004) and release Templates_2026_12_14.
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
@@ -58,6 +57,13 @@ Next IDs: Q023 · S001 · W029 · D020 · T003 · B001 · L009 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-14 W032 (records): `CLAUDE.md` names bootstrap v1.5's tests and the installer copy from DebugTools_2026_12_14.
+- 2026-12-14 Tests for W029 and W030, with DebugTools_2026_12_14: `claudeRun_testBootstrapV15` (new, no network: the folder check comes before the install, the only `pause` is in `fcn_INTERNAL_waitForKey`, 5 folder names give the expected warnings with no error and no wait under -batch, an old DebugTools folder without the installer is skipped) ALL TESTS PASSED; `claudeRun_firstRunMinusFolderTemplates` (new: a copy in a folder named with minus signs, with an empty `DebugTools_v2023_01_18`, pause left on) PASSED: warning before the install, old folder skipped, no pause, demo ran; `claudeRun_testBootstrapV13`, `V14`, `claudeRun_testFunctionTemplateV11` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED. Not tested: a person's key press after a warning outside -batch (unchanged behavior).
+- 2026-12-12 W025, W026, W027, W028: first GitHub release, Templates_2026_12_12 (template v1.4; D017), merged by Sean as ce829c3 (PR #16) and released; tag seen on origin 05:43. All three receipts say Done.
+  - W026 (kit W079): test script v1.2, the plot check looks in the case's own figure, not `gcf`.
+  - W027 (DebugTools W052): bootstrap v1.4, one-line path clean-up report (D018), old call with an older DebugTools.
+  - W028 (VDClass W103): README "Making a release", the history step under "Updating an existing repo", and where full notes may live (D019).
+  - Tests, with DebugTools_2026_12_12: `claudeRun_testBootstrapV14` (new) and `claudeRun_testBootstrapV13` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED from an empty `Utilities`; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED.
 - 2026-12-11 W025 (Claude's part; D017): release Templates_2026_12_11 prepared on `claude/2026-12-11-records`: README "Release notes" final (full notes of v1.0-v1.4 cut there from the demo's revision history, one line each left in the demo), DemoScripts design file status, CLAUDE.md installer line; Installer updated itself to DebugTools_2026_12_11. Tests: `claudeRun_testDemoScriptsTemplates` all cases ran and passed, Code Analyzer 0 messages on 9 files. Sean's part: merge, then publish the release.
 - 2026-12-11 Two kit requests answered, no W-items (as the requests allow): REQ__Kit_W064 (first-hour survey; answers in the receipt) and REQ__Kit_W078 (commit-message files renamed COMMITTED_ by the kit's hook: this repo had no rule of its own that moved them, so nothing to retire). PR #15 merged by Sean.
 - 2026-12-10 W020, W021, W022, W023, W024 (unattended, L007; four mailbox requests taken 22:49, all Done by 22:54; branch `claude/2026-12-08-records`):
