@@ -1,10 +1,10 @@
-# Handoff — 2026-12-14 13:11
-Was doing: release v1.5, Templates_2026_12_14 = W029 (bootstrap v1.5, VertexSkeleton's request W028) + W030 (function template v1.1, plot handles); D021. Built, tested with DebugTools_2026_12_14, committed and pushed on `claude/2026-12-12-records`; merge request MRG004 and release notes in the chat.
-Files touched (uncommitted): none after the last commit
+# Handoff — 2026-12-14 13:19
+Was doing: release v1.5. Sean merged PR #17 (ff30f5c) and published Templates_2026_12_14 (bootstrap v1.5, main demo v1.6, function v1.1). VertexSkeleton's receipt says Done. W033 sent to the kit (REQ_Templates_W033: its two template skills should describe v1.5).
+Files touched (uncommitted): none after the last commit (records on `claude/2026-12-14-records`, local only, L002)
 Running now: nothing
-Next step: after Sean's merge and release: `Done:` in VertexSkeleton's receipt (RCPT_Templates_for_VertexSkeleton_W028, naming Templates_2026_12_14), then W033 (request to the kit: its two template skills describe v1.5).
+Next step: when the kit's receipt for W033 says Done, check its Check line in the installed skills and close W033. W031 (README install step, Low) is open for an unattended moment.
 Open questions: none
-Waiting on the user: the merge (MRG004) and the release. Waiting on other repos: nothing.
-Gotchas found this session: each demo run installs the newest DebugTools and the installer rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly). A test of the -batch path must leave pause on (pause('off') hides the bug); `claudeRun_firstRunMinusFolderTemplates` does.
+Waiting on the user: nothing. Waiting on other repos: the kit (W033).
+Gotchas found this session: each demo run installs the newest DebugTools and the installer rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly). A test of the -batch path must leave pause on; `claudeRun_firstRunMinusFolderTemplates` does.
 Commit message ready: none pending. Files not to commit: `CLAUDE.local.md` (git-ignored).
 Context not carried over: none

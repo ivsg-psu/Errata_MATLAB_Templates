@@ -4,18 +4,16 @@ Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 
 ## Priorities
 *Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
-- **High:**
-  - [ ] W029 (Sean light) BUILT and tested 2026-12-14 1:10 PM, with DebugTools_2026_12_14 (its installer now works in a folder with minus signs, so the minus-sign check became a warning before the install, not an error). Waits on Sean's merge (MRG004) and release Templates_2026_12_14, then the receipt's `Done:`. From VertexSkeleton (REQ_VertexSkeleton_W028, taken 2026-12-14 12:48 PM; its bug B024, found on an outside computer): bootstrap v1.5. (1) Run the space and minus-sign path checks before the install call, and stop with the clear message without `pause` (which fails under -batch); a plain clone of an `ivsg-psu-...` repo lands in a folder with minus signs. (2) Use a found `Utilities/DebugTools_*` folder only if it holds `fcn_DebugTools_autoInstallRepos.m`, else fall back to `Installer/`. Both confirmed by reading bootstrap v1.4 — done when: tests with no network pass (including both faults), demo and first run pass, released, and the receipt has `Done:` naming the release.
-- **Medium:**
-  - [ ] W030 (Sean light: goes out with W029 in release Templates_2026_12_14; D021) BUILT and tested 2026-12-14 about 1:00 PM: function template v1.1, every plotting call given `axesHandle` or `figHandle`; `claudeRun_testFunctionTemplateV11` ALL TESTS PASSED (static check of 10 calls; plot lands in the named figure; the test script runs). Committed; README note uncommitted, goes in with W029. Note: DebugTools_2026_12_12b came out meanwhile (a document removed, its W054); it is not the minus-sign fix W029 waits on. Was: the function template's plot uses no handles (`fcn_Templates_calculatePathLength.m` lines 187-209: `figure(figNum); clf; hold on; plot(...); title(...)`). In hidden runs MATLAB can make another figure current, and then these calls draw into the wrong figure (the kit's W079 finding). Keep the figure and axes handles and pass them to every plotting call; function template v1.1 — done when: the test script passes and the README table lists function v1.1.
+- **High:** (none)
+- **Medium:** (none)
 - **Low:**
   - [ ] W031 (Unattended) Not chosen for release v1.5 (Q024, D021): README "Installation" step 4 says the demo "plots the example path"; since v1.4 it opens a menu of demos instead. Rewrite the step — done when: README matches what the demo does.
-  - [ ] W033 (Blocked, on release v1.5) After the release: one request to the kit, so skills `matlab-ivsg-style` and `repo-migration` describe template v1.5 (bootstrap v1.5; they still say v1.4) — done when: the kit's receipt says Done.
+  - [ ] W033 (Blocked, on the kit) Waiting on _Kit: REQ_Templates_W033 (sent 2026-12-14 1:18 PM): skills `matlab-ivsg-style` and `repo-migration` should describe template v1.5 — done when: the kit's receipt says Done and its Check line is found in the installed skills.
 - **Someday:** (none)
 
 ## Now
 *What Claude is actively doing; at most two items, each with what "done" looks like.*
-- W029, W030 wait on Sean's merge (MRG004) and release Templates_2026_12_14.
+- (nothing: W033 waits on the kit)
 
 ## Next
 *Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
@@ -57,6 +55,7 @@ Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Done (last two weeks)
+- 2026-12-14 W029, W030: release Templates_2026_12_14 (template v1.5), merged by Sean as ff30f5c (PR #17) and released; tag seen on origin 1:17 PM. W029 (VertexSkeleton W028): bootstrap v1.5, folder check before the install, no pause under -batch, an old DebugTools folder without the installer skipped; VertexSkeleton's receipt says Done. W030: function template v1.1, plot handles.
 - 2026-12-14 W032 (records): `CLAUDE.md` names bootstrap v1.5's tests and the installer copy from DebugTools_2026_12_14.
 - 2026-12-14 Tests for W029 and W030, with DebugTools_2026_12_14: `claudeRun_testBootstrapV15` (new, no network: the folder check comes before the install, the only `pause` is in `fcn_INTERNAL_waitForKey`, 5 folder names give the expected warnings with no error and no wait under -batch, an old DebugTools folder without the installer is skipped) ALL TESTS PASSED; `claudeRun_firstRunMinusFolderTemplates` (new: a copy in a folder named with minus signs, with an empty `DebugTools_v2023_01_18`, pause left on) PASSED: warning before the install, old folder skipped, no pause, demo ran; `claudeRun_testBootstrapV13`, `V14`, `claudeRun_testFunctionTemplateV11` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED. Not tested: a person's key press after a warning outside -batch (unchanged behavior).
 - 2026-12-12 W025, W026, W027, W028: first GitHub release, Templates_2026_12_12 (template v1.4; D017), merged by Sean as ce829c3 (PR #16) and released; tag seen on origin 05:43. All three receipts say Done.
