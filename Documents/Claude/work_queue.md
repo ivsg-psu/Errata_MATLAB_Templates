@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-14)
-Next IDs: Q057 · S001 · W038 · D029 · T004 · B001 · L012 · R001
+Next IDs: Q067 · S001 · W038 · D031 · T004 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,10 +12,10 @@ Next IDs: Q057 · S001 · W038 · D029 · T004 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-16 00:38*
+*As of: 2026-12-16 04:48*
 
 ### #1 Every Templates demo plays as panels, chosen from a figure menu with no DebugTools
-*VertexSkeleton asked Templates to adopt its panel navigator (REQ_VertexSkeleton_W026). Sean chose to carry it in Templates, convert all six demos, require an explanation file per demo, and replace the Command Window menu with Templates' own figure menu. Built and tested hidden: the navigator with its tests (885aea5) and all six demos as panels (f43cf77). Left: the figure menu, the six explanation files, the DemoScripts design rules.*
+*VertexSkeleton asked Templates to adopt its panel navigator (REQ_VertexSkeleton_W026). Built, tested hidden and approved by Sean on screen (T003 passed; 04:47 "Works great"): the navigator with control strip L3 (D027), drawn icons, progress bar, speed carried between menu demos (Q056), the plot centered and fixed with the legend under it (Q057); all six demos as panels; the figure menu M2 (D028) in Templates' own code. Pushed through 0d7cdc3. Left: the DemoScripts design rules, the six explanation files, then the merge.*
 - **Status:** Now
 - **Goal:** G1 (and request from VertexSkeleton)
 - **What:** `Functions/fcn_Templates_demoPanels.m` and its test script (from VertexSkeleton's navigator, plus a Close button and q/Escape); the six demos in `DemoScripts/` rewritten as panel lists (with `demoStartPanel`); one `Documents/Documentation_Templates_DemoExplanation_<topic>.md` per demo; a figure menu in the main demo, Templates' own code, replacing `fcn_DebugTools_menuManageSelections`; DemoScripts design file sections 3-5 rewritten.
@@ -23,11 +23,11 @@ Next IDs: Q057 · S001 · W038 · D029 · T004 · B001 · L012 · R001
 - **How:** branch `claude/2026-12-16-demo-panels` (stacked on the records branch); navigator first with its tests, then a pilot demo, then the other five, then the menu; hidden tests (`claudeRun_testDemoScriptsTemplates` updated) and Code Analyzer.
 - **Then:** Sean judges look and feel (T-steps); Sean merges; the receipt to VertexSkeleton gets Done with the release.
 - **Next by:** Claude
-- **Next:** build the figure menu in `script_demo_Templates.m` (Templates' own code, replacing `fcn_DebugTools_menuManageSelections`), with scripted answers for hidden tests.
-- **Sean's part:** Light: T-steps on the look of the demos and the menu (about 15 min); the merge.
-- **Duration:** Claude 2.5 h left, Sean 20 min
+- **Next:** (unattended, D030) rewrite sections 3-5 of `Documents/Documentation_Templates_DemoScripts.md` for panels, the control strip and the figure menu, with the explanation-file format; then the six explanation files.
+- **Sean's part:** Unattended until the merge and release in the morning (D030).
+- **Duration:** Claude 1.5 h left, Sean 10 min
 - **Can start:** now
-- **As of:** 2026-12-16 00:38
+- **As of:** 2026-12-16 04:48
 - **ID:** W034
 
 ### #2 Images are named after their use, and review pictures stay out of Images/
@@ -48,19 +48,18 @@ Next IDs: Q057 · S001 · W038 · D029 · T004 · B001 · L012 · R001
 
 ### #3 Templates runs with no DebugTools when its dependency list is empty
 *Second batch of Sean's plan (D024): the bootstrap installs DebugTools only when `dependencies.json` is not empty, and the function template checks its inputs natively.*
-- **Status:** Waiting
+- **Status:** Now
 - **Goal:** G1
-- **What:** bootstrap v1.6: no install when `dependencies.json` is `[]`, with plain-MATLAB fallbacks for its DebugTools helpers (folders on the path, coloured lines, no path clean-up) when DebugTools is absent; function template v1.2: an arguments block plus gated checks, as in the navigator, in place of `fcn_DebugTools_checkInputsToFunctions`. The release check stays on DebugTools.
+- **What:** (D030: tonight, unattended, on the same branch, one merge) bootstrap v1.6: no install when `dependencies.json` is `[]`, with plain-MATLAB fallbacks for its DebugTools helpers (folders on the path, coloured lines, no path clean-up) when DebugTools is absent; function template v1.2: an arguments block plus gated checks, as in the navigator, in place of `fcn_DebugTools_checkInputsToFunctions`. The release check stays on DebugTools.
 - **Why:** native checks are much faster, and Templates' simple examples need no libraries (Sean, Q033).
 - **How:** new bootstrap version with a no-network test, an end-to-end demo run and a first run from an empty `Utilities` (repo rule for bootstrap changes).
 - **Then:** Sean merges and releases; every repo moves to v1.6 in its own session.
 - **Next by:** Claude
-- **Next:** after W034 is merged, start branch `claude/<date>-no-debugtools`.
-- **Sean's part:** Light: merge and release.
-- **Duration:** Claude 3 h, Sean 15 min
-- **Can start:** after W034 is merged
-- **Waits on:** W034's merge
-- **As of:** 2026-12-16 00:20
+- **Next:** after cards #1 and #2, on `claude/2026-12-16-demo-panels`: bootstrap v1.6 and its no-network test; function template v1.2; the release check installs DebugTools on demand (Q061 A); `Documents/Documentation_Templates_Dependencies.md` with a pointer to Laps, and a hidden test of a copy with dependencies.json = [DebugTools] (Q063 A).
+- **Sean's part:** Light: merge and release in the morning.
+- **Duration:** Claude 2 h, Sean 15 min
+- **Can start:** now (D030)
+- **As of:** 2026-12-16 05:03
 - **ID:** W036
 
 ### #4 DebugTools knows Templates took the navigator, and Sean's deprecation plan

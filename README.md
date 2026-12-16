@@ -94,7 +94,7 @@ To get a local copy up and running follow these simple steps.
 
 3. Run the main script in the root of the folder, script_demo_Templates.m. The first time it runs, it downloads the latest release of each required library from GitHub, unzips each into its own folder under ./Utilities, and adds those folders to the MATLAB path. Each demo start also takes off the MATLAB path, for that session only, any folders that could hide this repo's functions, such as other repos' copies of a library or older releases. An internet connection is needed for this first run. On later runs, or if the computer is offline, the newest release of each library already in ./Utilities is used; if one is missing, the installer stops and lists every missing library. To force a fresh install, delete the Utilities folder and run script_demo_Templates again.
 
-4. Confirm it works! If the code works, script_demo_Templates installs without errors, then shows a menu of demos in the Command Window. Type a demo's number and press Enter to watch it in a figure; type q to leave the menu.
+4. Confirm it works! If the code works, script_demo_Templates starts without errors, then opens a menu of demos in its own window. Click a demo (or type its number) to watch it: it plays as panels, with buttons along the bottom to step back and forward, pause, change speed, and close. Press Enter in the menu to run the next demo not yet shown; close the menu with its cross button or q.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
@@ -105,11 +105,11 @@ To get a local copy up and running follow these simple steps.
 
 The following are the top level directories within the repository:
 <ul>
- <li>/DemoScripts folder: Demo scripts, named script_demo_&lt;Repo&gt;_&lt;topic&gt;, that show the functions at work; the demo script's menu runs them. They are not functions and have no test scripts. Purpose and rules: Documents/Documentation_Templates_DemoScripts.md.</li>
+ <li>/DemoScripts folder: Demo scripts, named script_demo_&lt;Repo&gt;_&lt;topic&gt;, that show the functions at work, each as panels a reader can step through; the demo script's menu runs them. They are not functions and have no test scripts; each has an explanation file, Documents/Documentation_&lt;Repo&gt;_DemoExplanation_&lt;topic&gt;.md. Purpose and rules: Documents/Documentation_Templates_DemoScripts.md.</li>
  <li>/Data folder: Small data files used by the library, with README_DATA.md describing them. Large data does not go here (see /LargeData).</li>
  <li>/Documents folder: Descriptions of the functionality and usage of the functions and scripts in the repository.</li>
  <li>/Functions folder: All functions of the library, each named fcn_&lt;Repo&gt;_&lt;verbNoun&gt; and each with a test script named script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.</li>
- <li>/Images folder: Images used in this README, and figures for the Markdown documents in /Documents (see Images/README_IMAGES.md).</li>
+ <li>/Images folder: Long-term home of the images this README and the Markdown documents in /Documents use, each named after its use (for example DemoExplanation_findHalfway_lastPanel.png), never after a work item. Scratch and review pictures do not go here. Rules: Images/README_IMAGES.md.</li>
  <li>/Installer folder: The installer function that the demo script uses to download and install the dependencies. It is a verbatim copy of fcn_DebugTools_autoInstallRepos from DebugTools.</li>
  <li>/LargeData folder: Data files too large for GitHub. Not part of the repo (it is in .gitignore); it is backed up internally.</li>
  <li>/Utilities folder: Created by the installer on the first run of the demo script. Holds the dependencies, one folder per library, named by library and release date (for example, ./Utilities/DebugTools_2026_11_17). Not part of the repo (it is in .gitignore).</li>
@@ -174,6 +174,8 @@ A file is current when its version matches the one listed for the repo's release
 * **From bootstrap v1.2 or older to v1.3:** move the repo's direct dependencies from the demo's `repoSettings.Dependency...` lines into a new dependencies.json at the repo root (`[]` if none besides DebugTools), then delete those lines.
 * **The rest of the demo script, the functions and the tests:** move the repo's own settings and code into the newer layout by hand. The revision history in each file says what changed in each template version.
 * **The demo script's revision history:** move the entry of every release already made into <a href="#release-notes">Release notes</a>, word for word, and leave one line for each in the demo script. Only changes not yet released stay there in full (see <a href="#making-a-release">Making a release</a>).
+* **Images:** keep in Images/ only the images the README and Documents/ use, and rename any named otherwise (after a work item such as W031, or a test's output name) after its use, `<DocTopic>_<what>.png` (see Images/README_IMAGES.md). Rename with `git mv old new`, update every link to it in the same commit, and check that every image link still opens. Move scratch and review pictures out of the repo.
+* **From template v1.5 to v1.6 (demos as panels, the figure menu):** copy Functions/fcn_Templates_demoPanels.m, fcn_Templates_demoMenu.m and fcn_Templates_demoIcon.m with their test scripts, renamed fcn_&lt;Repo&gt;_..., replace the demo script's section "The demo menu", rewrite each demo in DemoScripts as panels (see the six examples), and write one Documents/Documentation_&lt;Repo&gt;_DemoExplanation_&lt;topic&gt;.md per demo. Rules: Documents/Documentation_Templates_DemoScripts.md.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
@@ -209,6 +211,18 @@ The template's example function. It returns the total length of a path, and the 
 ```
 
 Its test script, script_test_fcn_Templates_calculatePathLength, shows the standard test layout: DEMO cases (figures 1XXXX), TEST cases (2XXXX), FAST mode cases with a speed comparison (8XXXX), BUG cases (9XXXX), and fail conditions that do not run.
+
+#### fcn_Templates_demoPanels
+
+Plays a demo as a list of panels in one figure, with a control strip along the bottom: a status line, a progress bar (a click jumps to a step), step and panel buttons, Play / Pause, speed, and Close. Every demo in DemoScripts uses it. Copy it into another repo renamed fcn_&lt;Repo&gt;_demoPanels.
+
+#### fcn_Templates_demoMenu
+
+The demo menu in its own figure: one row per demo, marks for demos shown, play all, start over, Close, and a status line. script_demo_Templates opens it. Copy it renamed fcn_&lt;Repo&gt;_demoMenu.
+
+#### fcn_Templates_demoIcon
+
+Draws the icons the navigator and the menu show on their buttons, the same on every computer. Copy it renamed fcn_&lt;Repo&gt;_demoIcon.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
