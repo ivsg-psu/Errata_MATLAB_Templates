@@ -2,21 +2,34 @@
 Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
+## Goals
+- **G1 (draft) Every IVSG MATLAB repo can copy a current, working template from here (bootstrap, demo menu and demos, function and test templates), with as few dependencies as possible.** Done when: the latest Templates release passes its own tests and other repos move to it without fixes of their own.
+- **G2 (draft) Requests from other repos get a receipt and, when taken, land in a Templates release.** Done when: no request in Templates' mailbox is without a receipt, and every Taken one has Done.
+
+## Names
+- **Bootstrap**: the install block at the end of every repo's demo script (IVSG BOOTSTRAP vX.Y).
+- **The kit**: Claude_BrennanStarterKit, the rules and skills every Claude session uses; its mailbox is `_Kit`.
+- **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
+
 ## Priorities
-*Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
-- **High:** (none)
-- **Medium:** (none)
-- **Low:**
-  - [ ] W033 (Blocked, on the kit) Waiting on _Kit: REQ_Templates_W033 (sent 2026-12-14 1:18 PM): skills `matlab-ivsg-style` and `repo-migration` should describe template v1.5 — done when: the kit's receipt says Done and its Check line is found in the installed skills.
-- **Someday:** (none)
+*As of: 2026-12-16 00:19*
 
-## Now
-*What Claude is actively doing; at most two items, each with what "done" looks like.*
-- (nothing: W033 waits on the kit)
-
-## Next
-*Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- (none)
+### #1 The kit's two template skills describe template v1.5
+*The kit was asked to update its skills `matlab-ivsg-style` and `repo-migration` to template v1.5. Its receipt is awaited.*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** the kit's skills that describe this template say v1.5.
+- **Why:** sessions in other repos follow those skills; an old description leads them to copy an old template.
+- **How:** request REQ_Templates_W033 in the kit's mailbox; check its receipt's Check line in the installed skills.
+- **Then:** Claude closes the card.
+- **Next by:** _Kit
+- **Next:** the kit answers with Done and a Check line.
+- **Sean's part:** Unattended: none.
+- **Duration:** Claude 5 min
+- **Can start:** when the kit's receipt says Done
+- **Waits on:** the kit's receipt (sent 2026-12-14 1:18 PM)
+- **As of:** 2026-12-16 00:19
+- **ID:** W033
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -31,15 +44,9 @@ Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 *T-step ranges and the design file they are in.*
 - (none: T001, T002 passed 2026-12-08 04:40)
 
-## Blocked
-- (none)
-
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
 - 
-
-## Parked / Someday
-- (none; W006 and W007, parked at 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -52,6 +59,10 @@ Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 - L007 (Sean Brennan, 2026-12-10 22:48) "ASIDE: If running nothing, please finish out idle tasks such as these. If Sean approval is needed, please stage a question - this flags me to come back. If the agent status appears blank, Sean assumes all tasks are completed, there's no blocked tasks, no questions. In other words, please try to keep running unattended - Sean has tons of compute time allocated across agents, and task completion is more important than cautious confirmation for each small item. (Plus, the other agents get locked up also when you don't check/respond to mail)" → proposed layer: global ("When idle, keep working on the queue" and "The user away": take mailbox requests at once, work the queue unattended, stage a clickable question only where Sean must decide; never end a turn with "Running: nothing" while open items remain). Applied here from 22:48.
 - L008 (Sean Brennan, 2026-12-11 02:49) "Please only select merges for large changes. These are all just documentation and no significant updates." Said about MRG002 (release notes, comment-only demo history, records) and MRG001 (template text and small demo changes). Claude broke L002 here: it treated "release preparation" as significant work because it led to a release. The test is the size of the code change, not what the change is for: documentation, comments, records, version lines and the installer's self-update are never a reason to ask for a merge; they wait on their branch for the next real code work. → proposed layer: skill (`git-workflow` §1 "Merge or just commit?": add "documentation and release notes count as records"; and the kit's PostToolUse merge-request checklist, which fires on every push: have it say "only if code work"). Applied here from 02:49: MRG002 withdrawn.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
+
+## Item notes
+- W033 (Blocked, on the kit) Waiting on _Kit: REQ_Templates_W033 (sent 2026-12-14 1:18 PM): skills `matlab-ivsg-style` and `repo-migration` should describe template v1.5 — done when: the kit's receipt says Done and its Check line is found in the installed skills.
+- (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
 - 2026-12-14 W031: README "Installation" step 4 says the demo shows a menu of demos (it said "plots the example path"). Checked against the demo code: the menu (`fcn_DebugTools_menuManageSelections`), numbers for demos, q to quit. Committed locally; goes to main with the next code work (L008).
