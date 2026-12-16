@@ -233,6 +233,6 @@ if stage >= 6
 end
 
 if stage >= 2
-	legend(demoAxes, 'Location', 'eastoutside'); % outside the axes, so it never covers the data (Sean, T003)
+	legend(demoAxes); % fcn_Templates_demoPanels places it under the plot, centered (Sean, T003, Q057 A)
 end
 end % Ends fcn_INTERNAL_drawScene

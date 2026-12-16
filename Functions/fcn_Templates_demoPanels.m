@@ -63,7 +63,10 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %                    It draws the panel at that step into axesHandle,
 %                    which has been cleared (all its children deleted, no
 %                    legend, no colour bar) and has "hold on". It sets its
-%                    own axis limits. It returns a cell array of extra
+%                    own axis limits. Its plot box is centered and held in
+%                    place: a legend it makes, legend(axesHandle), is moved
+%                    to a band under the plot, centered, in one or two
+%                    rows, so the plot never moves when it appears. It returns a cell array of extra
 %                    narration lines for that step ({} for none), for
 %                    example {'Now at cut 0.50 m'}, shown under the
 %                    panel's Lines.
@@ -192,6 +195,12 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %   % Play's frame; Sean, T003, 03:58)
 % - The playing speed carries from one demo to the next run from the same
 %   % demo menu, through the menu session's speed on groot (Sean, Q056 A)
+% - The plot box is centered and held fixed (PositionConstraint
+%   % 'innerposition'), and a demo's legend is placed in a band under the
+%   % plot, horizontal and centered, in as few rows as fit (Location
+%   % 'none', so MATLAB does not move the plot): the plot no longer jumps
+%   % when the first legend appears, and stays centered (Sean, T003, 04:39;
+%   % Q057 A)
 
 % TO-DO:
 %
@@ -564,13 +573,51 @@ set(findobj(demoFigure, 'Tag', 'demoPanels_faster'), 'Position', [centerX+24 10 
 % Close: always the bottom right corner
 set(findobj(demoFigure, 'Tag', 'demoPanels_close'), 'Position', [figureWidth-56 10 44 40]);
 
-% The plot axes: from just above the strip to the text at the top
-axesBottom = (stripHeight + 2 + 10)/figureHeight;
-if ~isempty(state) && axesBottom < 0.78
-    set(state.Axes, 'Units', 'normalized', 'OuterPosition', [0 axesBottom 1 0.80-axesBottom]);
+% The plot axes: the plot box (the inner position) is centered in the
+% figure and held fixed, from above the legend band to the text at the
+% top, so the plot never moves when a panel adds, removes or widens its
+% legend (Sean, T003, 04:39 and Q057 A). Under the box: room for tick
+% labels and the x label, then a band for the legend, in one or two
+% centered rows (fcn_INTERNAL_placeLegend), then the strip.
+legendBandHeight = 48;
+axesBottom = (stripHeight + 2 + legendBandHeight + 46)/figureHeight;
+axesTop = 0.78;
+if ~isempty(state) && axesBottom < axesTop - 0.05
+    set(state.Axes, 'Units', 'normalized', 'PositionConstraint', 'innerposition', ...
+        'InnerPosition', [0.10 axesBottom 0.80 axesTop-axesBottom]);
+    fcn_INTERNAL_placeLegend(demoFigure);
     fcn_INTERNAL_drawProgress(demoFigure); % its marker box is sized in pixels
 end
 end % Ends fcn_INTERNAL_layout
+
+%% fcn_INTERNAL_placeLegend
+function fcn_INTERNAL_placeLegend(demoFigure)
+% Puts the plot's legend, if it has one, in the band under the plot:
+% horizontal, centered, in one row, or in two (or more) if one row is
+% wider than the figure. Location 'none' keeps MATLAB from moving the
+% plot to make room for it (Sean, Q057 A).
+state = getappdata(demoFigure, 'demoPanelsState');
+if isempty(state) || ~ishghandle(state.Axes)
+    return
+end
+legendHandle = get(state.Axes, 'Legend');
+if isempty(legendHandle) || ~isvalid(legendHandle)
+    return
+end
+figurePosition = getpixelposition(demoFigure);
+numEntries = numel(legendHandle.String);
+set(legendHandle, 'Orientation', 'horizontal', 'Location', 'none', 'Units', 'pixels', 'NumColumns', max(numEntries,1));
+legendPixels = get(legendHandle, 'Position');
+numColumns = max(numEntries,1);
+while legendPixels(3) > figurePosition(3) - 20 && numColumns > 1
+    numColumns = numColumns - 1;
+    set(legendHandle, 'NumColumns', numColumns);
+    legendPixels = get(legendHandle, 'Position');
+end
+bandBottom = 170 + 2 + 6; % just above the strip and its line
+set(legendHandle, 'Position', [(figurePosition(3) - legendPixels(3))/2, bandBottom, legendPixels(3), legendPixels(4)]);
+set(legendHandle, 'Units', 'normalized');
+end % Ends fcn_INTERNAL_placeLegend
 
 %% fcn_INTERNAL_drawProgress
 function fcn_INTERNAL_drawProgress(demoFigure)
@@ -811,6 +858,7 @@ end
 set(findall(demoFigure, 'Tag', 'demoPanels_goal'), 'String', goalLine);
 set(findall(demoFigure, 'Tag', 'demoPanels_narration'), 'String', [thisPanel.Lines(:); stepLines(:)]);
 title(demoAxes, '');
+fcn_INTERNAL_placeLegend(demoFigure);
 fcn_INTERNAL_drawProgress(demoFigure);
 fcn_INTERNAL_updateControls(demoFigure);
 drawnow;

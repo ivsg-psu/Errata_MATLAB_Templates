@@ -532,6 +532,33 @@ assert(~isappdata(groot, 'demoPanelsSessionSpeed'), 'a speed change made a sessi
 % Make sure plot opened up
 assert(~isempty(findobj(demoFigure,'Type','axes')));
 
+%% TEST case: The plot box stays put when a legend appears
+figNum = 20013;
+titleString = sprintf('TEST case: The plot box stays put when a legend appears');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+% Panel 1 draws no legend; panel 2 adds a long legend outside the axes
+panels = struct('Lines', {{'No legend'}, {'A long legend outside the axes'}}, 'Nsteps', {1, 1}, 'Seconds', {0.5, 0.5}, ...
+    'DrawFcn', {@(axesHandle, stepIndex) fcn_INTERNAL_drawWithLegend(axesHandle, false), ...
+    @(axesHandle, stepIndex) fcn_INTERNAL_drawWithLegend(axesHandle, true)});
+demoFigure = fcn_Templates_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+state = getappdata(demoFigure, 'demoPanelsState');
+boxWithoutLegend = get(state.Axes, 'InnerPosition');
+fcn_INTERNAL_press(demoFigure, 'demoPanels_nextPanel');
+assert(~isempty(findobj(demoFigure, 'Type', 'legend')), 'panel 2 drew no legend');
+boxWithLegend = get(state.Axes, 'InnerPosition');
+assert(max(abs(boxWithLegend - boxWithoutLegend)) < 1E-9, 'the plot box moved when the legend appeared');
+% The plot box is centered, and the legend sits below it, centered
+% (Sean, Q057 A)
+assert(abs(boxWithLegend(1) + boxWithLegend(3)/2 - 0.5) < 1E-9, 'the plot box is not centered');
+legendBox = get(findobj(demoFigure, 'Type', 'legend'), 'Position');
+assert(legendBox(2) + legendBox(4) < boxWithLegend(2), 'the legend is not below the plot box');
+assert(abs(legendBox(1) + legendBox(3)/2 - 0.5) < 0.01, 'the legend is not centered');
+assert(strcmp(get(findobj(demoFigure, 'Type', 'legend'), 'Orientation'), 'horizontal'));
+
+% Make sure plot opened up
+assert(~isempty(findobj(demoFigure,'Type','axes')));
+
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -719,6 +746,17 @@ for ith_tile = 1:2
 end
 stepLines = {sprintf('drawn: two tiles, step %.0f', stepIndex)};
 end % Ends fcn_INTERNAL_drawTiles
+
+%% fcn_INTERNAL_drawWithLegend
+function stepLines = fcn_INTERNAL_drawWithLegend(axesHandle, flagLegend)
+% A line, and (if asked) a legend with a long entry
+plot(axesHandle, [0 1], [0 1], 'b-', 'DisplayName', 'A line with a long legend entry, to test the space it takes');
+axis(axesHandle, [0 1 0 1]);
+if flagLegend
+    legend(axesHandle);
+end
+stepLines = {};
+end % Ends fcn_INTERNAL_drawWithLegend
 
 %% fcn_INTERNAL_press
 function fcn_INTERNAL_press(demoFigure, buttonTag)
