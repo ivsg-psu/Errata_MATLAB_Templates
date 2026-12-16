@@ -118,3 +118,26 @@ Affects: W029 (written, untested, waits on DebugTools' release).
 Release v1.5 holds W029 (bootstrap v1.5) and W030 (plot handles in the function template); W031 (README install step) was not chosen and stays Low in the queue. ← Q024 (W030 selected)
 Why: Sean, 12:56 PM: "since we're going to have to do a new release on templates anyway, let's go ahead and pull up a to-do list to see what should be included in that new release."
 Affects: W029, W030, W031; README "Release notes" (v1.5, in progress).
+
+## D022 · 2026-12-16 00:03 ET · Sean Brennan
+"A: Approve read-only": Claude may read VertexSkeleton's scratch copies of its demo navigator and its test (one folder, read only), added to `CLAUDE.local.md`. ← Q025 (A)
+Why: to compare the navigator with Templates' demo design (REQ_VertexSkeleton_W026).
+Affects: W034.
+
+## D023 · 2026-12-16 00:03-00:10 ET · Sean Brennan
+Templates takes VertexSkeleton's panel navigator itself, not through DebugTools. Sean, Q026: "(B) and we are going to deprecate DebugTools behavior of distributing template out. It makes more sense for Template to have this behavior. If helper functions for the demo toolset correspond to a small but self-contained code set, let's put that into its own repo, for example DemoHelper. We can make that decision and, if needed, to that transfer after we fix up template menu system first, to work through any detail-level edits or fixes." Details: the navigator lives in `Functions/` with its test script (Q028 A); a copy in another repo is renamed `fcn_<Repo>_demoPanels` (Q029 A); all six demos move to panels (Q030 A); a "Close" button plus q/Escape ends a demo (Q031 A); no minimum seconds per step (Q032 C); one `Documentation_<Repo>_DemoExplanation_<topic>.md` required for every demo (Q034 B); `demoStartPanel` supported (Q035 A). ← Q026 (B), Q028-Q032, Q034, Q035
+Why: one look and controls for every repo's demos; hidden testing; panel counts an explanation can cite.
+Affects: W034; DemoScripts design file sections 3-5; main demo v1.7, demo script v2.0.
+
+## D024 · 2026-12-16 00:10-00:17 ET · Sean Brennan
+The demo menu becomes a figure menu in Templates' own code, replacing the Command Window menu (Q037 A). Sean, Q033: "(B) with no dependence on DebugTools if possible. See as well VertexSkeleton's function input/output testing that uses MATLAB's native testing. This is so much faster than DebugTool calls that plan now is to deprecate DebugTools input checking also. So, when building out this menu system, goal is to eventually and quickly remove dependency on DebugTools install. We'll still keep the JSON file describing THIS repos dependencies, which if not empty, requires us to install DebugTools auto-installer. But I think Templates may be able to run without dependencies, as demonstration examples are very simple cases - and simpler cases can be made easily that do not require, for example, Path install." The input-check pattern is the navigator's (arguments block plus gated checks; Q036 A). In a second batch: bootstrap v1.6 installs DebugTools only when `dependencies.json` is not empty (Q038 A), with plain-MATLAB fallbacks for its DebugTools helpers when DebugTools is absent (Q040 A); the function template's input checks move to the native pattern (Q039: input checks only; the release check stays on DebugTools). ← Q033 (B), Q036-Q040
+Why: native checks are much faster; Templates' simple examples need no libraries.
+Affects: W034 (menu), W036 (batch 2), W037 (request to DebugTools).
+
+## D025 · 2026-12-16 00:03 ET · Sean Brennan
+"A: Take it after W026": VDClass's image-naming request goes in tonight, after the demo panels. ← Q027 (A)
+Affects: W035; `Images/README_IMAGES.md`, README.
+
+## D026 · 2026-12-16 00:17 ET · Sean Brennan
+Goals G1 and G2 approved as drafted (Q041 A); batch 1 on `claude/2026-12-16-demo-panels`, stacked on `claude/2026-12-14-records` (Q042 A); DebugTools told now (Q043 A, REQ_Templates_W037). ← Q041 (A), Q042 (A), Q043 (A)
+Affects: work queue cards; W037.
