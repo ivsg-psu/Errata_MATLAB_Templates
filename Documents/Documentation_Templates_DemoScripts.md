@@ -103,7 +103,16 @@ To copy the menu into another repo: copy the section "The demo menu" of `script_
 
 ## Tests for the user
 
-(none open: T001 and T002 passed 2026-12-08 04:40; see the Change log)
+### T003: are the panel demos and the figure menu good exemplars? (W034, 2026-12-16)
+Setup: in MATLAB, on branch `claude/2026-12-16-demo-panels`, from the repo root:
+```
+script_demo_Templates
+```
+Code has already checked the details (hidden runs: every demo runs from the menu, every step redraws, labels stay off the path, marks and Enter work). Sean judges the qualities only:
+- T003a, the menu: its size, order and wording; whether "< next", the green "shown" and the help line read clearly.
+- T003b, one demo through (demo 1 or 3 suggested): pace at speed x1; whether the narration at the top and the panel count read well; whether the buttons along the bottom are where a reader expects.
+- T003c, smoothSignal (demo 5): the sliding-window animation (27 frames, 0.25 s each): too fast, too slow, or right?
+- T003d, overall: does this read as the exemplar every IVSG repo should copy? Anything to change before the explanation files are written from it?
 
 ## Open questions
 

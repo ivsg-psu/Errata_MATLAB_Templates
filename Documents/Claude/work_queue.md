@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-14)
-Next IDs: Q044 · S001 · W038 · D027 · T003 · B001 · L009 · R001
+Next IDs: Q044 · S001 · W038 · D027 · T004 · B001 · L009 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -92,7 +92,8 @@ Next IDs: Q044 · S001 · W038 · D027 · T003 · B001 · L009 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- (none: T001, T002 passed 2026-12-08 04:40)
+- T003 (2026-12-16 01:20): the panel demos and the figure menu as exemplars (menu look, one demo's pace and layout, smoothSignal's animation, overall). In `Documents/Documentation_Templates_DemoScripts.md`, "Tests for the user". Blocks the explanation files (W034).
+- (T001, T002 passed 2026-12-08 04:40)
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*

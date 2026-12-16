@@ -13,6 +13,8 @@
 % - copied into Templates for fcn_Templates_demoPanels (Templates W034)
 % - eight buttons now (Close added); TEST 20010: the Close button, and
 %   % the q and Escape keys, close the figure (Templates Q031)
+% - TEST 20001 checks Play / Pause is framed with a thick border and bold
+%   % (Sean, T003)
 
 % TO-DO:
 %
@@ -126,6 +128,11 @@ assert(isempty(get(get(findobj(demoFigure,'Type','axes'),'Title'),'String')));
 assert(contains(get(findobj(demoFigure,'Tag','demoPanels_label'),'String'), 'Panel 2 of 3, step 1 of 4'));
 assert(contains(get(findobj(demoFigure,'Tag','demoPanels_label'),'String'), '(paused)'));
 assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'String'), 'Play'));
+% Play / Pause is the main button: in a frame with a thick border, bold
+playButton = findobj(demoFigure,'Tag','demoPanels_play');
+assert(strcmp(get(get(playButton,'Parent'),'Tag'), 'demoPanels_playFrame'));
+assert(get(get(playButton,'Parent'),'BorderWidth') >= 3);
+assert(strcmp(get(playButton,'FontWeight'), 'bold'));
 
 % Drawn once
 assert(1==drawCounter('2'));
