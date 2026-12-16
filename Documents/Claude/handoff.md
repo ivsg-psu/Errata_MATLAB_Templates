@@ -1,10 +1,11 @@
-# Handoff — 2026-12-14 13:23 (session archived after this)
-Was doing: release v1.5. Sean merged PR #17 (ff30f5c) and published Templates_2026_12_14 (bootstrap v1.5, main demo v1.6, function v1.1). VertexSkeleton's receipt says Done. W033 sent to the kit (REQ_Templates_W033: its two template skills should describe v1.5).
-Files touched (uncommitted): none. Records and the W031 README line are on `claude/2026-12-14-records` (from ff30f5c), pushed to GitHub as a backup at 1:22 PM; no merge request (L008): it goes in with the next code work. A new session can keep working on that branch, or start a new one from origin/main if main has moved.
-Running now: nothing
-Next step: when the kit's receipt for W033 says Done, check its Check line in the installed skills and close W033. W031 (README install step) done 1:18 PM, committed locally (ca45f48); it reaches main with the next code work.
-Open questions: none
-Waiting on the user: nothing urgent; at the next merge, ask Sean to review `Project_Templates\delete_ready.txt` (one empty scratch file). Waiting on other repos: the kit (W033).
-Gotchas found this session: each demo run installs the newest DebugTools and the installer rewrites `Installer/fcn_DebugTools_autoInstallRepos.m` (commit it plainly). A test of the -batch path must leave pause on; `claudeRun_firstRunMinusFolderTemplates` does.
-Commit message ready: none pending. Files not to commit: `CLAUDE.local.md` (git-ignored).
-Context not carried over: none
+# Handoff — 2026-12-16 05:25 ET
+Was doing: the unattended run (D030) is finished: W034 (demos as panels, figure menu, drawn icons, explanation files), W035 (image naming), W036 (bootstrap v1.6, function template v1.2, dependencies document) are built, tested hidden and committed on `claude/2026-12-16-demo-panels` (pushed to GitHub). The release check was run by Claude: every check PASSED.
+Files touched (uncommitted): none after the 05:25 commit.
+Running now: nothing.
+Next step: Sean merges the pull request from `claude/2026-12-16-demo-panels` (https://github.com/ivsg-psu/Errata_MATLAB_Templates/pull/new/claude/2026-12-16-demo-panels), Squash and merge; then publishes the GitHub release Templates_2026_12_16 with the notes box in Claude's last chat message of the night (sent about 5:30 AM) (the same notes as README "Release notes"). Then Claude: Done on the receipts to VertexSkeleton (W026) and VDClass (W108) with the release name and Check lines; look for the kit's receipt (W038) and DebugTools' (W037, W039); check whether VertexSkeleton's session read the 05:02 note (a line in `Requests\VertexSkeleton\seen.txt`; Sean's cross-account delivery test).
+Open questions: Q067 (play-all button as text or drawn icon; Claude chose text, D031).
+Waiting on the user: the merge and the release (W040); Q067; at the merge, review `Project_Templates\delete_ready.txt` (one empty scratch file from 2026-12-14).
+Waiting on other repos: the kit (W038), DebugTools (W037, W039).
+Gotchas found this session: L009 mock up layouts before code; L010 a check request names the one command to run, not helpers; L011 read the clock through MATLAB (PowerShell Get-Date began prompting). DebugTools' release check runs each test-script section as a separate test: a section must not rely on variables from another (fixed in the menu test). The release check reads the code's text for function prefixes: naming another repo's function in a comment makes it warn of a missing dependency. A hidden run cannot draw uicontrols (print, getframe and exportgraphics all refuse): pictures of the plot only.
+Commit message ready: none pending (all committed).
+Context not carried over: none.

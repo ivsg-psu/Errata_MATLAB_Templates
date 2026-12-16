@@ -6,7 +6,7 @@
 % REVISION HISTORY:
 %
 % 2026_12_14 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - first write of the code in VertexSkeleton, for fcn_VSkel_demoPanels
+% - first write of the code in VertexSkeleton, for its demoPanels function
 %   % (VertexSkeleton W024, W025)
 %
 % 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)

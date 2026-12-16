@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-14)
-Next IDs: Q067 · S001 · W038 · D031 · T004 · B001 · L012 · R001
+Next IDs: Q068 · S001 · W041 · D032 · T004 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,57 +12,25 @@ Next IDs: Q067 · S001 · W038 · D031 · T004 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-16 04:48*
+*As of: 2026-12-16 05:19*
 
-### #1 Every Templates demo plays as panels, chosen from a figure menu with no DebugTools
-*VertexSkeleton asked Templates to adopt its panel navigator (REQ_VertexSkeleton_W026). Built, tested hidden and approved by Sean on screen (T003 passed; 04:47 "Works great"): the navigator with control strip L3 (D027), drawn icons, progress bar, speed carried between menu demos (Q056), the plot centered and fixed with the legend under it (Q057); all six demos as panels; the figure menu M2 (D028) in Templates' own code. Pushed through 0d7cdc3. Left: the DemoScripts design rules, the six explanation files, then the merge.*
-- **Status:** Now
-- **Goal:** G1 (and request from VertexSkeleton)
-- **What:** `Functions/fcn_Templates_demoPanels.m` and its test script (from VertexSkeleton's navigator, plus a Close button and q/Escape); the six demos in `DemoScripts/` rewritten as panel lists (with `demoStartPanel`); one `Documents/Documentation_Templates_DemoExplanation_<topic>.md` per demo; a figure menu in the main demo, Templates' own code, replacing `fcn_DebugTools_menuManageSelections`; DemoScripts design file sections 3-5 rewritten.
-- **Why:** one look and set of controls for every repo's demos, hidden testing, panel counts an explanation can cite; and the first step to Templates needing no DebugTools (D023, D024).
-- **How:** branch `claude/2026-12-16-demo-panels` (stacked on the records branch); navigator first with its tests, then a pilot demo, then the other five, then the menu; hidden tests (`claudeRun_testDemoScriptsTemplates` updated) and Code Analyzer.
-- **Then:** Sean judges look and feel (T-steps); Sean merges; the receipt to VertexSkeleton gets Done with the release.
-- **Next by:** Claude
-- **Next:** (unattended, D030) rewrite sections 3-5 of `Documents/Documentation_Templates_DemoScripts.md` for panels, the control strip and the figure menu, with the explanation-file format; then the six explanation files.
-- **Sean's part:** Unattended until the merge and release in the morning (D030).
-- **Duration:** Claude 1.5 h left, Sean 10 min
-- **Can start:** now
-- **As of:** 2026-12-16 04:48
-- **ID:** W034
-
-### #2 Images are named after their use, and review pictures stay out of Images/
-*VDClass asked the template to take up Sean's image rule (REQ_VDClass_W108). Sean chose to do it tonight, after the demo panels.*
-- **Status:** Now
-- **Goal:** G1 (and request from VDClass)
-- **What:** `Images/README_IMAGES.md` and the README say: `Images/` holds only images the README or a document uses; each is named `<DocTopic>_<what>.<ext>`, never with a work-item number; review pictures stay in the session's scratch folder; a step in "Updating an existing repo" for renaming with `git mv`.
-- **Why:** an image named after a work item loses its meaning when IDs move on; the folder is for long-term documentation (Sean, VDClass L024).
-- **How:** edit the two files on the same branch as W034; the demo explanation pictures (W034) already follow the rule.
-- **Then:** goes out in the same release as W034; receipt to VDClass gets Done.
-- **Next by:** Claude
-- **Next:** after W034's demos, write the rule into `Images/README_IMAGES.md`.
-- **Sean's part:** Unattended: none beyond the merge.
-- **Duration:** Claude 30 min
-- **Can start:** after W034
-- **As of:** 2026-12-16 00:20
-- **ID:** W035
-
-### #3 Templates runs with no DebugTools when its dependency list is empty
-*Second batch of Sean's plan (D024): the bootstrap installs DebugTools only when `dependencies.json` is not empty, and the function template checks its inputs natively.*
+### #1 Templates_2026_12_16 (template v1.6) is released
+*Tonight's work is built, tested hidden and committed on `claude/2026-12-16-demo-panels`: demos as panels with the figure menu (W034, approved on screen, T003), the image rule (W035), bootstrap v1.6 and function template v1.2 (W036), release notes in the README. Left: Sean's merge and release.*
 - **Status:** Now
 - **Goal:** G1
-- **What:** (D030: tonight, unattended, on the same branch, one merge) bootstrap v1.6: no install when `dependencies.json` is `[]`, with plain-MATLAB fallbacks for its DebugTools helpers (folders on the path, coloured lines, no path clean-up) when DebugTools is absent; function template v1.2: an arguments block plus gated checks, as in the navigator, in place of `fcn_DebugTools_checkInputsToFunctions`. The release check stays on DebugTools.
-- **Why:** native checks are much faster, and Templates' simple examples need no libraries (Sean, Q033).
-- **How:** new bootstrap version with a no-network test, an end-to-end demo run and a first run from an empty `Utilities` (repo rule for bootstrap changes).
-- **Then:** Sean merges and releases; every repo moves to v1.6 in its own session.
-- **Next by:** Claude
-- **Next:** after cards #1 and #2, on `claude/2026-12-16-demo-panels`: bootstrap v1.6 and its no-network test; function template v1.2; the release check installs DebugTools on demand (Q061 A); `Documents/Documentation_Templates_Dependencies.md` with a pointer to Laps, and a hidden test of a copy with dependencies.json = [DebugTools] (Q063 A).
-- **Sean's part:** Light: merge and release in the morning.
-- **Duration:** Claude 2 h, Sean 15 min
-- **Can start:** now (D030)
-- **As of:** 2026-12-16 05:03
-- **ID:** W036
+- **What:** merge the branch into main; publish the GitHub release Templates_2026_12_16 with the notes Claude prepared (handoff and the morning message).
+- **Why:** other repos copy the template from releases; another repo is waiting on the demo navigator and menu (Sean, 01:07).
+- **How:** the merge request (pull request) from `claude/2026-12-16-demo-panels`; then "Draft a new release" on GitHub with the release-notes box.
+- **Then:** Claude writes Done on the receipts to VertexSkeleton (W026) and VDClass (W108), and checks for the kit's and DebugTools' receipts.
+- **Next by:** Sean
+- **Next:** open the pull request (link in the handoff), look at Files changed, Squash and merge; then publish the release with the notes box.
+- **Sean's part:** Light: merge and release, about 10 min.
+- **Duration:** Claude 10 min after the release, Sean 10 min
+- **Can start:** now
+- **As of:** 2026-12-16 05:19
+- **ID:** W040
 
-### #4 DebugTools knows Templates took the navigator, and Sean's deprecation plan
+### #2 DebugTools knows Templates took the navigator, and Sean's deprecation plan
 *Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
@@ -79,11 +47,46 @@ Next IDs: Q067 · S001 · W038 · D031 · T004 · B001 · L012 · R001
 - **As of:** 2026-12-16 00:20
 - **ID:** W037
 
+### #3 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
+*Request REQ_Templates_W039 sent to DebugTools 05:18 (Q066): an empty list installs nothing, fallbacks without DebugTools, the release check installs it on demand.*
+- **Status:** Blocked
+- **Goal:** request to DebugTools (G2)
+- **What:** DebugTools' receipt, Taken or Declined, and any way its installer or release check would behave differently in a repo with no Utilities/.
+- **Why:** DebugTools plans its deprecations (W037) and should know which of its functions the template still calls.
+- **How:** the receipt arrives in Templates' mailbox.
+- **Then:** Claude notes it and closes the card.
+- **Next by:** DebugTools
+- **Next:** DebugTools reads and answers the request.
+- **Sean's part:** Unattended: none.
+- **Duration:** Claude 5 min
+- **Can start:** when DebugTools answers
+- **Waits on:** DebugTools' receipt
+- **As of:** 2026-12-16 05:19
+- **ID:** W039
+
+### #4 The kit's two template skills describe template v1.6
+*Request REQ_Templates_W038 sent to the kit 05:18 (Q066): skills `matlab-ivsg-style` and `repo-migration` should describe v1.6 (panels, figure menu, no DebugTools for [], native checks, image naming).*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** the kit's skills say v1.6.
+- **Why:** sessions in other repos follow those skills; an old description leads them to copy an old template.
+- **How:** the kit's receipt, then its Check line found in the installed skills.
+- **Then:** Claude closes the card.
+- **Next by:** _Kit
+- **Next:** the kit answers with Done and a Check line.
+- **Sean's part:** Unattended: none (the kit's own session may ask Sean).
+- **Duration:** Claude 5 min
+- **Can start:** when the kit answers
+- **Waits on:** the kit's receipt; best after Sean publishes the release
+- **As of:** 2026-12-16 05:19
+- **ID:** W038
+
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none open. Q025-Q043 answered 2026-12-16 00:03-00:17: D022-D026.)
+- Q067 (staged unattended, Q065 A; Claude's choice D031, for Sean to keep or reverse): the menu's play-all button shows its triangle as text, "▶ 1 → 6", not a drawn icon, because a MATLAB pushbutton cannot reliably show a picture and text together. (A) Keep it as text (it looked right in Sean's 03:48 screenshot). (B) Draw the triangle and the "1 → N" into one picture.
+- (Q044-Q066 answered 2026-12-16 01:47-05:01: D027-D030. Q025-Q043 answered 00:03-00:17: D022-D026.)
 - (Q021 A: D018. Q022 A: D019. Both 2026-12-12.)
 - (Q020 answered 2026-12-11 02:41, "A: Release v1.4 now": D017, W025.)
 - (Q019 answered 2026-12-10 22:33, "Close W006": D016.)
@@ -118,6 +121,9 @@ Next IDs: Q067 · S001 · W038 · D031 · T004 · B001 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-16 W036 (unattended, D030): bootstrap v1.6 (an empty dependencies.json installs nothing; fallbacks without DebugTools; the release check installs it on demand), function template v1.2 (native input checks with error IDs), `Documents/Documentation_Templates_Dependencies.md` (how a repo with libraries installs them, tested example). Tests: `claudeRun_testBootstrapV16`, `claudeRun_testFunctionTemplateV11`, `claudeRun_testDemoScriptsTemplates` all passed. b7a3c48.
+- 2026-12-16 W035 (VDClass W108): `Images/README_IMAGES.md` v1.2 and README: images named after their use, never a work item; review pictures stay out; renaming with git mv. ecd1108.
+- 2026-12-16 W034 (VertexSkeleton W026): demos as panels (`fcn_Templates_demoPanels`, control strip L3), figure menu M2 (`fcn_Templates_demoMenu`), drawn icons (`fcn_Templates_demoIcon`), six demos, six explanation files with pictures, DemoScripts rules rewritten; T003 passed (Sean on screen, 04:47 "Works great"). Commits 885aea5 to ecd1108.
 - 2026-12-16 W033: the kit's receipt says Done (Kit main b092a1c); checked in the installed skills 00:20: `matlab-ivsg-style/SKILL.md` line 7 "v1.5 on 2026-12-14" and line 33 "In new code"; `repo-migration/SKILL.md` line 33 "Template v1.5 and later". Receipt added to `seen.txt`.
 - 2026-12-14 W031: README "Installation" step 4 says the demo shows a menu of demos (it said "plots the example path"). Checked against the demo code: the menu (`fcn_DebugTools_menuManageSelections`), numbers for demos, q to quit. Committed locally; goes to main with the next code work (L008).
 - 2026-12-14 W029, W030: release Templates_2026_12_14 (template v1.5), merged by Sean as ff30f5c (PR #17) and released; tag seen on origin 1:17 PM. W029 (VertexSkeleton W028): bootstrap v1.5, folder check before the install, no pause under -batch, an old DebugTools folder without the installer skipped; VertexSkeleton's receipt says Done. W030: function template v1.1, plot handles.

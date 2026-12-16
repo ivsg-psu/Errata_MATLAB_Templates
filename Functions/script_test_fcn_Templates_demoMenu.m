@@ -7,6 +7,9 @@
 %
 % 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - first write of the code (Templates W034)
+% - each section makes its own test demos (fcn_INTERNAL_testSetup): the
+%   % release check runs every section as a separate test, sharing
+%   % nothing, so a setup section's variables were missing there
 
 % TO-DO:
 %
@@ -17,53 +20,9 @@
 %% Set up the workspace
 close all
 
-% For automatic testing only: two tiny demo scripts in a temporary folder,
-% each adding its letter and the option number it was given
-% (demoMenuChoice) to the base-workspace list demoTestRecord, and a third
-% that stops with an error. They print nothing.
-testFolder = fullfile(tempdir, 'test_fcn_Templates_demoMenu');
-if ~isfolder(testFolder)
-    mkdir(testFolder);
-end
-testDemoText = ['if ~exist(''demoTestRecord'',''var''), demoTestRecord = {}; end\n' ...
-    'demoTestRecord{end+1} = [''%s'' demoMenuChoice];\n' ...
-    'clear demoMenuChoice\n'];
-testDemoFiles = {'script_demo_TestMenu_alpha', 'script_demo_TestMenu_beta'};
-testLetters = {'A', 'B'};
-for ith_file = 1:2
-    fileID = fopen(fullfile(testFolder, [testDemoFiles{ith_file} '.m']), 'w');
-    fprintf(fileID, testDemoText, testLetters{ith_file});
-    fclose(fileID);
-end
-fileID = fopen(fullfile(testFolder, 'script_demo_TestMenu_broken.m'), 'w');
-fprintf(fileID, 'clear demoMenuChoice\nerror(''This test demo always stops here.'');\n');
-fclose(fileID);
-% A demo that looks at the menu while it runs: its own mark, the status,
-% the Close button, and how many blink timers exist
-fileID = fopen(fullfile(testFolder, 'script_demo_TestMenu_peek.m'), 'w');
-fprintf(fileID, ['clear demoMenuChoice\n' ...
-    'demoTestPeek = {get(findall(groot,''Tag'',''demoMenu_mark1''),''UserData''), ' ...
-    'get(findall(groot,''Tag'',''demoMenu_status''),''String''), ' ...
-    'get(findall(groot,''Tag'',''demoMenu_close''),''Enable''), ' ...
-    'numel(timerfindall(''Name'',''demoMenu_blink''))};\n']);
-fclose(fileID);
-% A demo that records the menu session's speed, then sets it to 3x, as a
-% reader pressing "faster" in a panel demo would
-fileID = fopen(fullfile(testFolder, 'script_demo_TestMenu_speed.m'), 'w');
-fprintf(fileID, ['clear demoMenuChoice\n' ...
-    'if ~exist(''demoTestSpeeds'',''var''), demoTestSpeeds = []; end\n' ...
-    'demoTestSpeeds(end+1) = getappdata(groot,''demoPanelsSessionSpeed'');\n' ...
-    'setappdata(groot,''demoPanelsSessionSpeed'',3);\n']);
-fclose(fileID);
-addpath(testFolder);
-rehash;
-testDemoList = {
-    'script_demo_TestMenu_alpha', 'The first test demo',  'about 1 s';
-    'script_demo_TestMenu_beta',  'The second test demo', 'about 1 s'};
-memoryFile = fullfile(testFolder, 'answersSoFar_test.mat');
-if isfile(memoryFile)
-    delete(memoryFile);
-end
+% For automatic testing only: each section makes its own test demos and
+% list (fcn_INTERNAL_testSetup, at the end), because a release check runs
+% every section of this script as a separate test, sharing nothing
 
 %% Code demos start here
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -93,6 +52,7 @@ fprintf(1,'Figure: 1XXXXXX: DEMO cases\n');
 figNum = 10001;
 titleString = sprintf('DEMO case: A menu of two demos; run the second, then close');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 % For automatic testing only: start with no record of demos run
 evalin('base', 'clear demoTestRecord');
@@ -134,6 +94,7 @@ fprintf(1,'Figure: 2XXXXXX: TEST cases\n');
 figNum = 20001;
 titleString = sprintf('TEST case: The menu''s buttons, marks and help line');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 menuResult = fcn_Templates_demoMenu(testDemoList, MenuTitle='Test demos', WaitForChoice=false, FigNum=figNum);
 menuFigure = menuResult.MenuFigure;
@@ -177,6 +138,7 @@ assert(isequal(get(menuFigure,'Number'),figNum));
 figNum = 20002;
 titleString = sprintf('TEST case: Enter leads through every demo, then closes the menu');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 evalin('base', 'clear demoTestRecord');
 % Three Enters: demo 1, demo 2, then (all shown) close
@@ -193,6 +155,7 @@ assert(~ishghandle(menuResult.MenuFigure));
 figNum = 20003;
 titleString = sprintf('TEST case: Start over clears the marks; Play all runs every demo not yet shown');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 evalin('base', 'clear demoTestRecord');
 evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''1|s|a|q'');');
@@ -206,6 +169,10 @@ assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_beta','script_demo_Te
 figNum = 20004;
 titleString = sprintf('TEST case: The memory file keeps the shown marks between runs');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
+if isfile(memoryFile)
+    delete(memoryFile); % for automatic testing only: start with no memory
+end
 
 evalc('fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''2'');');
 savedMemory = load(memoryFile, 'shownScripts');
@@ -250,6 +217,7 @@ assert(~ishghandle(menuFigure));
 figNum = 20005;
 titleString = sprintf('TEST case: The keyboard does what the buttons do');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 menuResult = fcn_Templates_demoMenu(testDemoList, WaitForChoice=false, FigNum=figNum);
 menuFigure = menuResult.MenuFigure;
@@ -275,6 +243,7 @@ assert(isequal(get(menuFigure,'Number'),figNum));
 figNum = 20006;
 titleString = sprintf('TEST case: A demo that stops with an error does not stop the menu');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 evalin('base', 'clear demoTestRecord');
 brokenList = [{'script_demo_TestMenu_broken', 'A demo that stops', 'about 1 s'}; testDemoList];
@@ -288,6 +257,7 @@ assert(isequal(evalin('base','demoTestRecord'), {'A2'}));
 figNum = 20007;
 titleString = sprintf('TEST case: While a demo runs, its run arrow blinks and the rest waits');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 evalin('base', 'clear demoTestPeek');
 peekList = [{'script_demo_TestMenu_peek', 'A demo that looks at the menu', 'about 1 s'}; testDemoList];
@@ -306,6 +276,7 @@ evalin('base', 'clear demoTestPeek');
 figNum = 20008;
 titleString = sprintf('TEST case: The speed set in one demo carries to the next from the menu');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 evalin('base', 'clear demoTestSpeeds');
 speedList = {'script_demo_TestMenu_speed', 'A demo that sets the speed', 'about 1 s'};
@@ -322,6 +293,7 @@ evalin('base', 'clear demoTestSpeeds');
 figNum = 20009;
 titleString = sprintf('TEST case: Wrong inputs and choices are errors');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+[testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup(); %#ok<ASGLU> for automatic testing only (the same line in every section)
 
 badCases = {
     {{'only one column'}},                         'Templates:demoMenu:badList';
@@ -369,6 +341,7 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 % empty FigNum means "the figure with this Tag"
 figNum = 80001;
 fprintf(1,'Figure: %.0f: FAST mode, empty figNum\n',figNum);
+testDemoList = fcn_INTERNAL_testSetup(); % for automatic testing only
 
 menuResult = fcn_Templates_demoMenu(testDemoList, FigureTag='test_demoMenu_fast', WaitForChoice=false, FigNum=[]);
 assert(strcmp(get(menuResult.MenuFigure,'Tag'),'test_demoMenu_fast'));
@@ -377,6 +350,7 @@ close(menuResult.MenuFigure);
 %% Basic fast mode - NO FIGURE, FAST MODE
 figNum = 80002;
 fprintf(1,'Figure: %.0f: FAST mode, figNum=-1\n',figNum);
+testDemoList = fcn_INTERNAL_testSetup(); %#ok<NASGU> for automatic testing only (used inside the evalc text)
 
 % FigNum=-1 skips the input checks; the menu still works
 evalin('base', 'clear demoTestRecord');
@@ -386,6 +360,7 @@ assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_alpha'}));
 %% Compare speeds of normal mode and fast mode
 figNum = 80003;
 fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
+testDemoList = fcn_INTERNAL_testSetup(); % for automatic testing only
 
 Niterations = 5;
 
@@ -450,6 +425,7 @@ end
 
 % For automatic testing only: take the temporary folder off the path, and
 % the record out of the base workspace
+[~, ~, testFolder] = fcn_INTERNAL_testSetup();
 rmpath(testFolder);
 evalin('base', 'clear demoTestRecord');
 
@@ -477,3 +453,57 @@ if isempty(controlCallback)
 end
 controlCallback(controlHandle, []);
 end % Ends fcn_INTERNAL_press
+
+%% fcn_INTERNAL_testSetup
+function [testDemoList, testDemoFiles, testFolder, memoryFile] = fcn_INTERNAL_testSetup()
+% For automatic testing only: tiny demo scripts in a temporary folder, put
+% on the path; made once, and found again by every later section (a
+% release check runs each section as a separate test). Two add their
+% letter and the option number they were given (demoMenuChoice) to the
+% base-workspace list demoTestRecord; one stops with an error; one looks
+% at the menu while it runs (its mark, the status, the Close button, the
+% blink timers); one records the menu session's speed, then sets 3x. They
+% print nothing.
+testFolder = fullfile(tempdir, 'test_fcn_Templates_demoMenu');
+testDemoFiles = {'script_demo_TestMenu_alpha', 'script_demo_TestMenu_beta'};
+testDemoList = {
+    'script_demo_TestMenu_alpha', 'The first test demo',  'about 1 s';
+    'script_demo_TestMenu_beta',  'The second test demo', 'about 1 s'};
+memoryFile = fullfile(testFolder, 'answersSoFar_test.mat');
+if ~isfolder(testFolder)
+    mkdir(testFolder);
+end
+testDemoText = ['if ~exist(''demoTestRecord'',''var''), demoTestRecord = {}; end\n' ...
+    'demoTestRecord{end+1} = [''%s'' demoMenuChoice];\n' ...
+    'clear demoMenuChoice\n'];
+testLetters = {'A', 'B'};
+for ith_file = 1:2
+    fcn_INTERNAL_writeDemo(testFolder, testDemoFiles{ith_file}, sprintf(testDemoText, testLetters{ith_file}));
+end
+fcn_INTERNAL_writeDemo(testFolder, 'script_demo_TestMenu_broken', sprintf('clear demoMenuChoice\nerror(''This test demo always stops here.'');\n'));
+fcn_INTERNAL_writeDemo(testFolder, 'script_demo_TestMenu_peek', sprintf(['clear demoMenuChoice\n' ...
+    'demoTestPeek = {get(findall(groot,''Tag'',''demoMenu_mark1''),''UserData''), ' ...
+    'get(findall(groot,''Tag'',''demoMenu_status''),''String''), ' ...
+    'get(findall(groot,''Tag'',''demoMenu_close''),''Enable''), ' ...
+    'numel(timerfindall(''Name'',''demoMenu_blink''))};\n']));
+fcn_INTERNAL_writeDemo(testFolder, 'script_demo_TestMenu_speed', sprintf(['clear demoMenuChoice\n' ...
+    'if ~exist(''demoTestSpeeds'',''var''), demoTestSpeeds = []; end\n' ...
+    'demoTestSpeeds(end+1) = getappdata(groot,''demoPanelsSessionSpeed'');\n' ...
+    'setappdata(groot,''demoPanelsSessionSpeed'',3);\n']));
+if ~contains(path, testFolder)
+    addpath(testFolder);
+end
+rehash;
+end % Ends fcn_INTERNAL_testSetup
+
+%% fcn_INTERNAL_writeDemo
+function fcn_INTERNAL_writeDemo(testFolder, scriptName, scriptText)
+% Writes one test demo script, unless it is already there as written
+scriptFile = fullfile(testFolder, [scriptName '.m']);
+if isfile(scriptFile) && strcmp(fileread(scriptFile), scriptText)
+    return
+end
+fileID = fopen(scriptFile, 'w');
+fprintf(fileID, '%s', scriptText);
+fclose(fileID);
+end % Ends fcn_INTERNAL_writeDemo

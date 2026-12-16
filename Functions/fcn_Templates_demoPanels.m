@@ -161,7 +161,7 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 % REVISION HISTORY:
 %
 % 2026_12_14 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - wrote the code in VertexSkeleton as fcn_VSkel_demoPanels: back and
+% - wrote the code in VertexSkeleton, as its demoPanels function: back and
 %   % forward buttons, play and pause, a panel and step count, slower and
 %   % faster buttons, and tiles (VertexSkeleton W024, W025)
 %
