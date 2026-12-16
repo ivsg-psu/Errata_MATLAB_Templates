@@ -103,7 +103,7 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 % This function was written on 2026_12_16 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: function v1.1 (2026-12-14)
+% IVSG template: function v1.2 (2026-12-16)
 
 % REVISION HISTORY:
 %

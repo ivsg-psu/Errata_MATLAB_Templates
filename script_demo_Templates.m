@@ -9,13 +9,15 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.7 (2026-12-16)
-% IVSG template release: v1.5 (2026-12-14)
+% IVSG template release: v1.6 (2026-12-16)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
 % first), function/test-script pairs in the Functions folder, demo scripts
 % in the DemoScripts folder, run from this script's menu, and the standard
-% install of dependencies into the Utilities folder.
+% install of dependencies into the Utilities folder (this repo lists none,
+% so it installs nothing; a repo with libraries: Documents/
+% Documentation_Templates_Dependencies.md).
 %
 % To start a new repo from this template, see README.md, "Starting a new
 % repo". In short: copy the repo, replace "Templates" with the new repo's
@@ -50,19 +52,10 @@
 %   % Templates_2026_12_14
 %
 % 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Release in progress (main demo v1.7, demo script v2.0, new functions
-%   % fcn_Templates_demoPanels and fcn_Templates_demoMenu; Templates W034,
-%   % from VertexSkeleton's request W026; D023, D024):
-%   % * The demo menu is a figure, in this repo's own code
-%   %   % (fcn_Templates_demoMenu), no longer fcn_DebugTools_menuManageSelections
-%   %   % in the Command Window. Click a demo or type its number; Enter
-%   %   % runs the next demo not yet shown; "Play all", "Start over",
-%   %   % "Close". Tests give it answers in advance with
-%   %   % MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES (it was
-%   %   % MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES).
-%   % * Every demo in DemoScripts plays as panels through
-%   %   % fcn_Templates_demoPanels: buttons to step back and forward, pause,
-%   %   % change speed and close; demoStartPanel opens a demo at a panel.
+% - Template v1.6 (bootstrap v1.6, main demo v1.7, demo script v2.0,
+%   % function v1.2): demos as panels with a figure menu, no DebugTools
+%   % when dependencies.json is empty; see README.md, "Release notes",
+%   % release Templates_2026_12_16
 
 % TO-DO:
 %
@@ -155,8 +148,13 @@ end
 
 
 %% Check if repo is ready for release
-% Slow: runs every test script in the repo. Use before a release only.
+% Slow: runs every test script in the repo. Use before a release only. It
+% needs DebugTools, which a repo with an empty dependency list does not
+% install: it is installed here first, only for this check.
 if 1==0
+	if ~exist('fcn_DebugTools_testRepoForRelease','file')
+		fcn_INTERNAL_installLibraries({}, {});
+	end
 	figNum = 999999;
 	repoShortName = ['_' repoSettings.RepoShortName '_'];
 	fcn_DebugTools_testRepoForRelease(repoShortName, (figNum));
@@ -240,7 +238,7 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-%% IVSG BOOTSTRAP v1.5 (2026-12-14) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.6 (2026-12-16) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copy this block verbatim from Errata_MATLAB_Templates. Do not edit it:
 % everything a repo changes is in "Settings for this repo (EDIT HERE)" at
 % the top of this file. A newer version of this block is copied over the
@@ -359,35 +357,18 @@ fcn_INTERNAL_checkWorkingPath(pwd);
 %% Install dependencies
 % The repos this repo needs are listed in dependencies.json at its root.
 % Only direct dependencies are listed there: each library lists its own,
-% and the installer installs those too. DebugTools is always installed
-% first and is never listed.
+% and the installer installs those too. DebugTools is never listed: when
+% the list is not empty, the installer installs DebugTools first, then the
+% list. When the list is empty ([]), nothing is installed at all, and the
+% repo runs on its own folders and MATLAB (bootstrap v1.6).
 [dependencyURLs, dependencySubfolders, dependencyNames] = fcn_INTERNAL_readDependencyList(fullfile(pwd,'dependencies.json'));
-fprintf(1,'This %s repo needs (dependencies.json): %s\n', repoSettings.RepoShortName, ...
-	strjoin([{'DebugTools'}, dependencyNames], ', '));
-
-% Check if prior installs exist
-[flag_previousDebugFound, func_handle_autoInstallReposDebug] = fcn_INTERNAL_checkForPriorDebugInstall;
-[flag_previousAutoinstallFound, func_handle_autoInstallReposAutoinstall] = fcn_INTERNAL_checkForAutoinstall;
-
-if ~flag_previousDebugFound && ~flag_previousAutoinstallFound
-	error('Installers are missing. Irrecoverable error!');
+if isempty(dependencyNames)
+	fprintf(1,'This %s repo needs no libraries (dependencies.json is empty): nothing to install.\n', repoSettings.RepoShortName);
 else
-	% Decide which autoInstaller to use, defaulting to the most recent
-	% one
-	if flag_previousDebugFound
-		func_handle_autoInstallRepos = func_handle_autoInstallReposDebug;
-	else
-		func_handle_autoInstallRepos = func_handle_autoInstallReposAutoinstall;
-	end
+	fprintf(1,'This %s repo needs (dependencies.json): %s\n', repoSettings.RepoShortName, ...
+		strjoin([{'DebugTools'}, dependencyNames], ', '));
+	fcn_INTERNAL_installLibraries(dependencyURLs, dependencySubfolders);
 end
-
-% Clear prior global variable flags
-clear global FLAG_*
-
-% Call the function to do the install. Offline (or near GitHub's hourly
-% limit), the installer itself uses the newest installed release of each
-% library, and stops with one error listing any that are missing.
-func_handle_autoInstallRepos(dependencyURLs, dependencySubfolders, (0), (-1));
 
 %% Class repos only: create the Submissions and StudentWork folders
 % Done before the path is set, so that Submissions exists when it is added
@@ -408,7 +389,18 @@ for ith_folder = 1:length(this_project_folders)
 	thisFolder = this_project_folders{ith_folder};
 	fprintf(1,'\t\tAdding subfolder: %s\n',thisFolder);
 end
-fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
+if exist('fcn_DebugTools_addSubdirectoriesToPath','file')
+	fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
+else
+	% No DebugTools (an empty dependency list): MATLAB's own addpath, each
+	% folder with its subfolders
+	for ith_folder = 1:length(this_project_folders)
+		thisFolder = fullfile(pwd, this_project_folders{ith_folder});
+		if exist(thisFolder,'dir')
+			addpath(genpath(thisFolder));
+		end
+	end
+end
 
 % Take off the path any folders that could hide this repo's functions
 % (other repos' library copies, older releases, same-named functions).
@@ -418,6 +410,7 @@ fcn_DebugTools_addSubdirectoriesToPath(pwd,this_project_folders)
 % offline computer may still have a DebugTools older than 2026_12_12,
 % which stops with an error on Report before doing anything: then the call
 % is made without it. Any other error simply happens again in that call.
+% With no DebugTools (an empty dependency list) this step is skipped.
 if exist('fcn_DebugTools_cleanPath','file')
 	try
 		fcn_DebugTools_cleanPath(RepoRoot=pwd, Report="oneLine");
@@ -448,16 +441,58 @@ if ~strcmpi(thisVersion,expectedRelease)
 	warning("off","backtrace");
 	if thisVersionYear<expectedYear
 		warning('Expected MATLAB release %s, but found older release %s instead.',expectedRelease,thisVersion);
-		fcn_DebugTools_cprintf('*red','Many errors may be introduced by using an older MATLAB version.\n Users of out-of-date versions are far more likely to face additional challenges in running this code.\n');
+		fcn_INTERNAL_printRed('Many errors may be introduced by using an older MATLAB version.\n Users of out-of-date versions are far more likely to face additional challenges in running this code.\n');
 	else
 		warning('Expected MATLAB release %s, but found release %s instead.',expectedRelease,thisVersion);
-		fcn_DebugTools_cprintf('*red','Other versions have not been tested yet but should work.\nPlease report any code discrepancies so that the code can remain up-to-date!\n');
+		fcn_INTERNAL_printRed('Other versions have not been tested yet but should work.\nPlease report any code discrepancies so that the code can remain up-to-date!\n');
 	end
 	warning(saved);
 	fcn_INTERNAL_waitForKey;
 end
 
 end % Ends fcn_INTERNAL_setupWorkspace
+
+%% fcn_INTERNAL_installLibraries
+function fcn_INTERNAL_installLibraries(dependencyURLs, dependencySubfolders)
+% Installs DebugTools, then the listed libraries, with the newest installer
+% to hand: the one in the newest Utilities/DebugTools_* release that has
+% it, else the copy in Installer/. With empty lists it installs DebugTools
+% alone (the release check uses this, as it needs DebugTools).
+[flag_previousDebugFound, func_handle_autoInstallReposDebug] = fcn_INTERNAL_checkForPriorDebugInstall;
+[flag_previousAutoinstallFound, func_handle_autoInstallReposAutoinstall] = fcn_INTERNAL_checkForAutoinstall;
+
+if ~flag_previousDebugFound && ~flag_previousAutoinstallFound
+	error('Installers are missing. Irrecoverable error!');
+else
+	% Decide which autoInstaller to use, defaulting to the most recent
+	% one
+	if flag_previousDebugFound
+		func_handle_autoInstallRepos = func_handle_autoInstallReposDebug;
+	else
+		func_handle_autoInstallRepos = func_handle_autoInstallReposAutoinstall;
+	end
+end
+
+% Clear prior global variable flags
+clear global FLAG_*
+
+% Call the function to do the install. Offline (or near GitHub's hourly
+% limit), the installer itself uses the newest installed release of each
+% library, and stops with one error listing any that are missing.
+func_handle_autoInstallRepos(dependencyURLs, dependencySubfolders, (0), (-1));
+end % Ends fcn_INTERNAL_installLibraries
+
+%% fcn_INTERNAL_printRed
+function fcn_INTERNAL_printRed(messageText)
+% Prints a warning's explanation in red with DebugTools' cprintf when it
+% is installed; else in plain text (an empty dependency list installs no
+% DebugTools)
+if exist('fcn_DebugTools_cprintf','file')
+	fcn_DebugTools_cprintf('*red', messageText);
+else
+	fprintf(1, messageText);
+end
+end % Ends fcn_INTERNAL_printRed
 
 %% fcn_INTERNAL_checkWorkingPath
 function fcn_INTERNAL_checkWorkingPath(thisPath)
@@ -538,4 +573,4 @@ for ith_repo = 1:length(dependencyList)
 end
 end % Ends fcn_INTERNAL_readDependencyList
 
-%% IVSG BOOTSTRAP v1.5 (2026-12-14) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.6 (2026-12-16) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
