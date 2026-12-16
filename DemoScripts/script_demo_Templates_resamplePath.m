@@ -7,15 +7,20 @@
 % this repo's folders on the path), then either choose this demo from its
 % menu, or type:
 %       script_demo_Templates_resamplePath
+% To open it at a chosen panel (as an explanation file may ask), set
+% demoStartPanel first:
+%       demoStartPanel = 3; script_demo_Templates_resamplePath
 %
-% It shows its work in one figure, whose title narrates each step; it
-% prints nothing to the Command Window. The last step waits for a key
-% press in the figure, or for the figure to be closed.
+% It shows its work as panels in one figure, played by
+% fcn_Templates_demoPanels: the text at the top narrates each panel, and
+% the buttons along the bottom go back and forward, pause, and change
+% speed. It prints nothing to the Command Window. It ends when the reader
+% presses Close (or q, or Escape) or closes the figure.
 %
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v1.0 (2026-12-06)
+% IVSG template: demo script v2.0 (2026-12-16)
 
 % REVISION HISTORY:
 %
@@ -27,6 +32,14 @@
 % - A key press or click at the end closes the figure, and the last line
 %   % of the title says so (PlotRoad's request W019; under matlab -batch
 %   % or a hidden figure, unchanged)
+%
+% 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Demo script v2.0: the demo is a list of panels played by
+%   % fcn_Templates_demoPanels (VertexSkeleton's request W026, Templates
+%   % W034): results are computed first, then each panel redraws the
+%   % scene from scratch up to its step; demoStartPanel opens it at a
+%   % chosen panel. The helper functions openDemoFigure, narrate and
+%   % waitForUser are gone.
 
 % TO-DO:
 %
@@ -35,18 +48,19 @@
 
 
 %% Settings for this demo
-secondsPerStep = 2; % at least 2 s per step, so each step can be read
+secondsPerStep = 2; % how long each step shows while playing
 spacing = 2;        % the even spacing wanted along the path
 
 %% Check that this repo is set up
 % Demo scripts use the repo's functions, so the path must be set first.
-if ~exist('fcn_Templates_calculatePathLength','file')
+if ~exist('fcn_Templates_calculatePathLength','file') || ~exist('fcn_Templates_demoPanels','file')
 	error('Run script_demo_Templates first, from the repo root: it puts this repo''s folders on the path.');
 end
 
-%% The goal, in the figure's title
+%% The goal, and the panel to start at
 % The menu sets demoMenuChoice just before it runs this script, so the
-% figure carries the option's number.
+% figure carries the option's number. A reader (or an explanation file)
+% may set demoStartPanel to open the demo at that panel.
 if exist('demoMenuChoice','var')
 	demoLabel = sprintf('Demo %s', demoMenuChoice);
 	clear demoMenuChoice
@@ -54,71 +68,60 @@ else
 	demoLabel = 'Demo';
 end
 goalText = sprintf('%s: resample a path to evenly spaced points', demoLabel);
-
-demoFigure = fcn_INTERNAL_openDemoFigure('script_demo_Templates_resamplePath', goalText);
-demoAxes = axes(demoFigure);
-hold(demoAxes,'on');
-grid(demoAxes,'on');
-axis(demoAxes,'equal');
-xlim(demoAxes,[-1 11]);
-ylim(demoAxes,[-2 8]);
-xlabel(demoAxes,'x');
-ylabel(demoAxes,'y');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Goal: replace the path''s points with points every %.0f units along it', spacing)}, secondsPerStep);
-
-%% Setup: a path whose points are unevenly spaced
-pathXY = [0 0; 4 0; 4 3; 8 6];
-plot(demoAxes, pathXY(:,1), pathXY(:,2), 'b-o', 'LineWidth', 1.5, 'MarkerFaceColor', 'b', ...
-	'DisplayName', 'The path''s own points');
-legend(demoAxes, 'Location', 'northwest');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Setup: a path of %.0f points, with segments of different lengths', size(pathXY,1))}, secondsPerStep);
-
-%% Step 1: the distance along the path at each of its points
-[totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY);
-for ith_point = 1:size(pathXY,1)
-	text(demoAxes, pathXY(ith_point,1)+0.3, pathXY(ith_point,2)-0.6, ...
-		sprintf('s = %.0f', cumulativeDistance(ith_point)), 'Color', 'b');
+if exist('demoStartPanel','var')
+	startPanel = demoStartPanel;
+	clear demoStartPanel
+else
+	startPanel = 1;
 end
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 1: s, the distance along the path, at each point (%s): %.1f in all', ...
-	mat2str(cumulativeDistance'), totalLength)}, secondsPerStep);
 
-%% Step 2: the distances wanted, and the new points there
-% interp1 finds x and y at each wanted s, between the path's own points.
+%% The work: every result the panels show, computed first
+% A path whose points are unevenly spaced
+pathXY = [0 0; 4 0; 4 3; 8 6];
+
+% The distance along the path at each of its points
+[totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY);
+
+% The distances wanted, and the new points there: interp1 finds x and y
+% at each wanted s, between the path's own points
 wantedDistance = (0:spacing:totalLength)';
 newXY = [interp1(cumulativeDistance, pathXY(:,1), wantedDistance), ...
 	interp1(cumulativeDistance, pathXY(:,2), wantedDistance)];
-plot(demoAxes, newXY(:,1), newXY(:,2), 'o', 'MarkerSize', 9, 'MarkerFaceColor', [0.2 0.7 0.3], ...
-	'MarkerEdgeColor', 'k', 'DisplayName', sprintf('New points, every %.0f along the path', spacing));
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 2: new points at s = %s, found by interpolating x and y in s', mat2str(wantedDistance'))}, secondsPerStep);
 
-%% Step 3: check, by measuring the new path
+% Check, by measuring the new path
 [newTotalLength, newCumulativeDistance] = fcn_Templates_calculatePathLength(newXY);
 straightGaps = diff(newCumulativeDistance);
-for ith_gap = 1:numel(straightGaps)
-	if abs(straightGaps(ith_gap) - spacing) > 1e-9
-		middleXY = mean(newXY(ith_gap:ith_gap+1,:),1);
-		plot(demoAxes, newXY(ith_gap:ith_gap+1,1), newXY(ith_gap:ith_gap+1,2), 'r-', 'LineWidth', 2.5, ...
-			'HandleVisibility', 'off');
-		text(demoAxes, middleXY(1)+0.35, middleXY(2), sprintf('%.2f', straightGaps(ith_gap)), ...
-			'Color', 'r', 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
-	end
-end
-plot(demoAxes, NaN, NaN, 'r-', 'LineWidth', 2.5, 'DisplayName', 'A straight gap shorter than the spacing');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 3: check: joined by straight lines, the new points make a path %.2f long, not %.1f', ...
-	newTotalLength, totalLength)}, secondsPerStep);
 
-%% Summary, then wait for the user
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Summary: %.0f new points, every %.0f units along the %.1f-long path.', ...
+% What the drawing function needs, in one structure
+sceneData.PathXY = pathXY;
+sceneData.CumulativeDistance = cumulativeDistance;
+sceneData.NewXY = newXY;
+sceneData.StraightGaps = straightGaps;
+sceneData.Spacing = spacing;
+
+%% The panels: one per step of the story
+% Each panel's drawing function draws the whole scene up to that panel
+% (its "stage"), from scratch, so any panel can be shown again.
+drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sceneData, stage);
+panels = [ ...
+	fcn_INTERNAL_makePanel({sprintf('Goal: replace the path''s points with points every %.0f units along it', spacing)}, ...
+	1, secondsPerStep, drawStage(1)); ...
+	fcn_INTERNAL_makePanel({sprintf('Setup: a path of %.0f points, with segments of different lengths', size(pathXY,1))}, ...
+	1, secondsPerStep, drawStage(2)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 1: s, the distance along the path, at each point (%s): %.1f in all', ...
+	mat2str(cumulativeDistance'), totalLength)}, 1, secondsPerStep, drawStage(3)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 2: new points at s = %s, found by interpolating x and y in s', mat2str(wantedDistance'))}, ...
+	1, secondsPerStep, drawStage(4)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 3: check: joined by straight lines, the new points make a path %.2f long, not %.1f', ...
+	newTotalLength, totalLength)}, 1, secondsPerStep, drawStage(5)); ...
+	fcn_INTERNAL_makePanel({sprintf('Summary: %.0f new points, every %.0f units along the %.1f-long path.', ...
 	size(newXY,1), spacing, totalLength); ...
 	'Notice: the spacing is even along the path; where it turns a corner, the straight gap (red) is shorter.'; ...
-	'Press any key or click in this figure to end the demo and close the figure.'}, 0);
-fcn_INTERNAL_waitForUser(demoFigure);
+	['Press the ' char(215) ' button (or q) to end the demo; the arrow keys step back and forward through it.']}, ...
+	1, secondsPerStep, drawStage(5))];
+
+%% Play the panels
+fcn_Templates_demoPanels(panels, Goal=goalText, FigureTag='script_demo_Templates_resamplePath', StartPanel=startPanel);
 
 
 %% Functions follow
@@ -133,49 +136,68 @@ fcn_INTERNAL_waitForUser(demoFigure);
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%% fcn_INTERNAL_openDemoFigure
-function demoFigure = fcn_INTERNAL_openDemoFigure(figureTag, figureName)
-% One figure per demo: reuse this demo's figure if it is still open
-demoFigure = findobj(groot, 'Type', 'figure', 'Tag', figureTag);
-if isempty(demoFigure)
-	demoFigure = figure('Tag', figureTag);
-else
-	demoFigure = demoFigure(1);
-	clf(demoFigure);
-	if strcmp(demoFigure.Visible, 'on')
-		figure(demoFigure); % bring it to the front
+%% fcn_INTERNAL_makePanel
+function panel = fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)
+% One panel, with the fields fcn_Templates_demoPanels reads
+panel.Lines = lines;
+panel.Nsteps = numSteps;
+panel.Seconds = secondsPerStep;
+panel.DrawFcn = drawFunction;
+end % Ends fcn_INTERNAL_makePanel
+
+%% fcn_INTERNAL_drawScene
+function stepLines = fcn_INTERNAL_drawScene(demoAxes, sceneData, stage)
+% Draws the scene up to a stage (1 the goal, 2 the path, 3 the s values,
+% 4 the new points, 5 the straight gaps shorter than the spacing) into
+% cleared axes.
+stepLines = {};
+pathXY = sceneData.PathXY;
+newXY = sceneData.NewXY;
+grid(demoAxes,'on');
+axis(demoAxes,'equal');
+xlim(demoAxes,[-1 11]);
+ylim(demoAxes,[-2 8]);
+xlabel(demoAxes,'x');
+ylabel(demoAxes,'y');
+
+% Stage 2: the path's own points
+if stage >= 2
+	plot(demoAxes, pathXY(:,1), pathXY(:,2), 'b-o', 'LineWidth', 1.5, 'MarkerFaceColor', 'b', ...
+		'DisplayName', 'The path''s own points');
+end
+
+% Stage 3: s at each of the path's points
+if stage >= 3
+	for ith_point = 1:size(pathXY,1)
+		text(demoAxes, pathXY(ith_point,1)+0.3, pathXY(ith_point,2)-0.6, ...
+			sprintf('s = %.0f', sceneData.CumulativeDistance(ith_point)), 'Color', 'b');
 	end
 end
-set(demoFigure, 'Name', figureName, 'NumberTitle', 'off');
-end % Ends fcn_INTERNAL_openDemoFigure
 
-%% fcn_INTERNAL_narrate
-function fcn_INTERNAL_narrate(demoAxes, goalText, stepLines, secondsToShow)
-% The title narrates: the goal on top, then this step's lines. Then a
-% pause, so the step can be read before the next one changes the figure.
-title(demoAxes, [{goalText}; stepLines(:)], 'Interpreter', 'none');
-drawnow;
-pause(secondsToShow);
-end % Ends fcn_INTERNAL_narrate
+% Stage 5 (drawn before the new points, so they stay on top): each
+% straight gap between new points that is shorter than the spacing
+if stage >= 5
+	for ith_gap = 1:numel(sceneData.StraightGaps)
+		if abs(sceneData.StraightGaps(ith_gap) - sceneData.Spacing) > 1e-9
+			middleXY = mean(newXY(ith_gap:ith_gap+1,:),1);
+			plot(demoAxes, newXY(ith_gap:ith_gap+1,1), newXY(ith_gap:ith_gap+1,2), 'r-', 'LineWidth', 2.5, ...
+				'HandleVisibility', 'off');
+			text(demoAxes, middleXY(1)+0.35, middleXY(2), sprintf('%.2f', sceneData.StraightGaps(ith_gap)), ...
+				'Color', 'r', 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
+		end
+	end
+end
 
-%% fcn_INTERNAL_waitForUser
-function fcn_INTERNAL_waitForUser(demoFigure)
-% Keeps the result on screen until a key press in the figure, a click, or
-% the figure is closed; a key press or click then closes the figure, so
-% the demo ends cleanly. With no one to press a key (matlab -batch, or a
-% hidden figure), waits 5 s instead and leaves the figure open, so a test
-% can check it.
-if batchStartupOptionUsed || strcmp(demoFigure.Visible, 'off')
-	pause(5);
-	return
+% Stage 4: the new points, evenly spaced along the path
+if stage >= 4
+	plot(demoAxes, newXY(:,1), newXY(:,2), 'o', 'MarkerSize', 9, 'MarkerFaceColor', [0.2 0.7 0.3], ...
+		'MarkerEdgeColor', 'k', 'DisplayName', sprintf('New points, every %.0f along the path', sceneData.Spacing));
 end
-set(groot, 'CurrentFigure', demoFigure); % waitforbuttonpress watches this figure
-try
-	waitforbuttonpress;
-catch
-	% The figure was closed: that also ends the demo
+if stage >= 5
+	plot(demoAxes, NaN, NaN, 'r-', 'LineWidth', 2.5, 'DisplayName', 'A straight gap shorter than the spacing');
 end
-if ishghandle(demoFigure)
-	close(demoFigure); % a key press or click ends the demo and closes its figure
+
+if stage >= 2
+	legend(demoAxes); % fcn_Templates_demoPanels places it under the plot, centered (Sean, T003, Q057 A)
 end
-end % Ends fcn_INTERNAL_waitForUser
+end % Ends fcn_INTERNAL_drawScene

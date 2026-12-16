@@ -118,3 +118,67 @@ Affects: W029 (written, untested, waits on DebugTools' release).
 Release v1.5 holds W029 (bootstrap v1.5) and W030 (plot handles in the function template); W031 (README install step) was not chosen and stays Low in the queue. ← Q024 (W030 selected)
 Why: Sean, 12:56 PM: "since we're going to have to do a new release on templates anyway, let's go ahead and pull up a to-do list to see what should be included in that new release."
 Affects: W029, W030, W031; README "Release notes" (v1.5, in progress).
+
+## D022 · 2026-12-16 00:03 ET · Sean Brennan
+"A: Approve read-only": Claude may read VertexSkeleton's scratch copies of its demo navigator and its test (one folder, read only), added to `CLAUDE.local.md`. ← Q025 (A)
+Why: to compare the navigator with Templates' demo design (REQ_VertexSkeleton_W026).
+Affects: W034.
+
+## D023 · 2026-12-16 00:03-00:10 ET · Sean Brennan
+Templates takes VertexSkeleton's panel navigator itself, not through DebugTools. Sean, Q026: "(B) and we are going to deprecate DebugTools behavior of distributing template out. It makes more sense for Template to have this behavior. If helper functions for the demo toolset correspond to a small but self-contained code set, let's put that into its own repo, for example DemoHelper. We can make that decision and, if needed, to that transfer after we fix up template menu system first, to work through any detail-level edits or fixes." Details: the navigator lives in `Functions/` with its test script (Q028 A); a copy in another repo is renamed `fcn_<Repo>_demoPanels` (Q029 A); all six demos move to panels (Q030 A); a "Close" button plus q/Escape ends a demo (Q031 A); no minimum seconds per step (Q032 C); one `Documentation_<Repo>_DemoExplanation_<topic>.md` required for every demo (Q034 B); `demoStartPanel` supported (Q035 A). ← Q026 (B), Q028-Q032, Q034, Q035
+Why: one look and controls for every repo's demos; hidden testing; panel counts an explanation can cite.
+Affects: W034; DemoScripts design file sections 3-5; main demo v1.7, demo script v2.0.
+
+## D024 · 2026-12-16 00:10-00:17 ET · Sean Brennan
+The demo menu becomes a figure menu in Templates' own code, replacing the Command Window menu (Q037 A). Sean, Q033: "(B) with no dependence on DebugTools if possible. See as well VertexSkeleton's function input/output testing that uses MATLAB's native testing. This is so much faster than DebugTool calls that plan now is to deprecate DebugTools input checking also. So, when building out this menu system, goal is to eventually and quickly remove dependency on DebugTools install. We'll still keep the JSON file describing THIS repos dependencies, which if not empty, requires us to install DebugTools auto-installer. But I think Templates may be able to run without dependencies, as demonstration examples are very simple cases - and simpler cases can be made easily that do not require, for example, Path install." The input-check pattern is the navigator's (arguments block plus gated checks; Q036 A). In a second batch: bootstrap v1.6 installs DebugTools only when `dependencies.json` is not empty (Q038 A), with plain-MATLAB fallbacks for its DebugTools helpers when DebugTools is absent (Q040 A); the function template's input checks move to the native pattern (Q039: input checks only; the release check stays on DebugTools). ← Q033 (B), Q036-Q040
+Why: native checks are much faster; Templates' simple examples need no libraries.
+Affects: W034 (menu), W036 (batch 2), W037 (request to DebugTools).
+
+## D025 · 2026-12-16 00:03 ET · Sean Brennan
+"A: Take it after W026": VDClass's image-naming request goes in tonight, after the demo panels. ← Q027 (A)
+Affects: W035; `Images/README_IMAGES.md`, README.
+
+## D026 · 2026-12-16 00:17 ET · Sean Brennan
+Goals G1 and G2 approved as drafted (Q041 A); batch 1 on `claude/2026-12-16-demo-panels`, stacked on `claude/2026-12-14-records` (Q042 A); DebugTools told now (Q043 A, REQ_Templates_W037). ← Q041 (A), Q042 (A), Q043 (A)
+Affects: work queue cards; W037.
+
+## D027 · 2026-12-16 01:46-02:10 ET · Sean Brennan
+The demo navigator's control strip is layout L3 (mockups in the chat, 01:47-02:05): a shaded strip under a separator line, so plots never meet the controls; a status line centered at its top with room above and below; a progress bar (light grey, darker up to the current step, a dark tick between panels, a dot per step, black for steps played and the current one, a clear box on the current step's dot; a click jumps to the nearest step, Q049 A); the step/play trio centered, the panel buttons set apart from it; a small "- 1.0x +" row under Play, close to the strip's bottom; a bold cross at the bottom right. Symbols are icons drawn by the code (Q046 A), in Sean's order and meaning (his table, 01:27), words on hover; step symbols plainly smaller than panel symbols; thin pause bars. "Panel" stays the word (01:28). ← Q044 (B), Q045 (A with progress bar), Q046 (A), Q047 (S2 + played part dark + played steps black, clear box), Q048, Q049 (A), Q050, Q051 (A)
+Why: readers of any language; one consistent place for each control; plots and subplots can never collide with buttons.
+Affects: W034; fcn_Templates_demoPanels.
+
+## D028 · 2026-12-16 02:10-02:20 ET · Sean Brennan
+The demo menu is layout M2: title only (option MenuTitle, default "<RepoShortName> demos"); rows left-justified, "Demo <n>: <title> (<about how long>)", so the numbers read as names, not a required order; a green check (done) or grey "?" (not yet) at each row's left; done rows dark grey with no bold outline; the bold blue outline only for the next choice or the demo running; the running demo gets a blinking green run arrow; under a line, icon buttons: play all (a triangle, "1 -> N", always the whole range, Q053 A), start over (the circle-arrow symbol), and a bold cross at the bottom right; a bold status line, then the instructions on the lines below it. ← Q052 (changes), Q053 (A), Q054 (A)
+Affects: W034; fcn_Templates_demoMenu.
+
+## D029 · 2026-12-16 04:24-04:47 ET · Sean Brennan
+Demo behaviour after Sean's on-screen review (T003 passed): the playing speed carries between all demos run from one menu session, back to 1.0x when the menu closes (Q056 A); the plot box is centered and fixed, and a demo's legend sits under it in centered rows (Q057 A; first "move the legend outside the axes", 04:24; then "the plot jumps after the first legend is added", 04:39; then centered, 04:40). ← Q056 (A), Q057 (A)
+Affects: W034; fcn_Templates_demoPanels, fcn_Templates_demoMenu, the six demos.
+
+## D030 · 2026-12-16 04:53-05:01 ET · Sean Brennan
+The rest runs unattended tonight, then one merge and one release in the morning. Sean, 04:53: "Let's clear out all the remaining items in Unattended mode if possible ... After all this, we'll merge and release." Card #1: rewrite the DemoScripts rules and write all six explanation files (Q059 A). W036: both parts, bootstrap v1.6 and function template v1.2 (Q060 A), with Sean's note: "please keep a documented copy of how the Installer and script_demo file would need to be if libraries are needed. The template, now that it has no installed dependents, is no longer a great example. And so either a good example has to be kept and pointed to, or the documentation has to be exceptionally clear." So: a dependencies document with a pointer to Laps, plus a hidden test of a copy with dependencies.json = [DebugTools] (Q063 A). The release check installs DebugTools on demand inside its if 1==0 block (Q061 A). One merge, one release Templates_2026_12_16 (Q062 A), versions: template release v1.6, bootstrap v1.6, main demo v1.7, demo script v2.0, function template v1.2, new functions at v1.2 (Q064 A). Unanswered choices: Claude takes the recommended option, records it as Claude's, and stages a question (Q065 A). Messages: VertexSkeleton a note now (Sean: "I'm doing a test where it is running in another organizational account right now, and it is unclear if the message will be received. This is a good test."), receipts Done after the release, a kit request for its two template skills, a DebugTools note (Q066). ← Q059 (A), Q060 (A + note), Q061 (A), Q062 (A), Q063 (A), Q064 (A), Q065 (A), Q066 (all four)
+Affects: W034, W035, W036, W037; a new kit request; README "Release notes".
+
+## D031 · 2026-12-16 05:05-05:30 ET · Claude (unattended, Q065 A: Sean may reverse any of these)
+Choices made in the unattended run with no answer from Sean:
+1. The menu's play-all button shows its triangle as text ("▶ 1 → 6"), not a drawn icon: a MATLAB pushbutton cannot reliably show a picture and text together. Staged as Q067.
+2. The explanation files' pictures are each demo's last panel, drawn from the demo's own drawing function into a fresh 6 x 4 inch figure at 300 dpi, legend under the plot (the buttons cannot be drawn in hidden runs).
+3. The worked example of a repo with libraries lists DebugTools itself (as Sean's Q063 A said); it works (installed once), but the start-up line names it twice, so the document says real repos never list it.
+4. The release check was run by Claude (all checks PASSED), so Sean's morning steps are only the merge and the release. To pass it: the menu test's sections each make their own test demos (the check runs each section as a separate test), and the code no longer names VertexSkeleton's original function as text (the check read it as a missing dependency).
+Affects: W036, W040; script_test_fcn_Templates_demoMenu.m; Q067.
+
+## D032 · 2026-12-16 12:38-13:01 ET · Sean Brennan asked; Claude chose the design (Sean may reverse at T004)
+Sean, 12:38: "they have a demonstration that is animating something continuously in time. So the notion of steps is very unclear. During the animation process, there are definitely step locations that make sense to jump to and start the simulation from. [...] On the playback panel, where the slider is, at each of these vertical bar points, we can have that be a clickable location. But otherwise, in this second section, the animation plays smoothly. [...] The goal of this test is to show that there is an example that allows users to have continuous animations in time and yet still click into the animations for the user to either label or to jump to specific locations. [...] please go ahead and build it end to end."
+Claude's design choices:
+1. A continuous animation stays one panel with one step per frame (play, pause, speed and step buttons unchanged); the frames worth jumping to are a new optional panel field, `Marks`, drawn as blue ticks on the progress bar. A click within 8 pixels of a tick lands exactly on it, paused.
+2. The progress bar draws no dot per step when they would sit closer than 5 pixels apart, so a long animation's bar is one smooth bar.
+3. While playing, drawing time counts toward a step's Seconds (measured: the 181-frame animation took 37 s for 9 s of Seconds before this and the next point, 11 s after).
+4. No legend in an animation's frames: building one costs about 60 ms (hidden run), several times the rest of a frame. A cache of the legend's placement was tried and reverted: it saved only about 11 ms, since any first read of a new legend builds it.
+5. The example signal changes amplitude only where the wave crosses zero (whole half-cycles per segment; segment 3 at 0.75 Hz rather than 0.6), after two amplitude-ramp attempts left visible kinks.
+6. The step buttons still move one frame in an animation (not mark to mark).
+Affects: W041; fcn_Templates_demoPanels.m (Marks, pacing), its test (TEST 20014); DemoScripts/script_demo_Templates_slidingWindow.m; Documentation_Templates_DemoScripts.md rule 10; T004.
+T004 passed 13:05 (Sean: "T004 passes"; 13:06 "Looks great! very well done, Claude."): the design stands as above.
+
+## D033 · 2026-12-16 13:06 ET · Sean Brennan
+"Let's merge and release now. Then please prep for shutdown / handoff" (said while Q068 was staged: VDCore's request W133, a bootstrap warning for cloud-synced folders). Read as Q068 A: Templates_2026_12_16 is released as it stands (W034-W036, W041); bootstrap v1.7 (W042) goes in the next release.
+Affects: W040, W042; receipt to VDCore W133.

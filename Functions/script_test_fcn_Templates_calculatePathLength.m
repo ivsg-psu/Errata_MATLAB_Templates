@@ -24,6 +24,10 @@
 %   % (matlab -batch), MATLAB sometimes makes an earlier figure current, so
 %   % the gcf check failed at random. The sgtitle call names the figure
 %   % too, so the title cannot land in another one (the kit's request W079)
+%
+% 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - TEST 20005: wrong inputs are errors with their own IDs (function
+%   % template v1.2 checks inputs with MATLAB's own functions; W036)
 
 % TO-DO:
 %
@@ -219,6 +223,37 @@ catch
     didError = true;
 end
 assert(didError);
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
+
+%% TEST case: Wrong inputs are errors, each with its own ID
+figNum = 20005;
+titleString = sprintf('TEST case: Wrong inputs are errors, each with its own ID');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); close(figNum);
+
+% The function checks its inputs with MATLAB's own functions (function
+% template v1.2), so it needs no library, and each error has an ID a
+% test can check
+badCases = {
+    {[1 2]},                              'Templates:calculatePathLength:badPath';   % one point only
+    {[1 2 3 4; 5 6 7 8]},                 'Templates:calculatePathLength:badPath';   % four columns
+    {'abc'},                              'Templates:calculatePathLength:badPath';   % not numbers
+    {[0 0; NaN 1]},                       'Templates:calculatePathLength:badPath';   % a NaN
+    {[0 0; 1 1], 'IsClosed', 'yes'},      'Templates:calculatePathLength:badOption'; % not true or false
+    {[0 0; 1 1], 'IsClosed', [true true]},'Templates:calculatePathLength:badOption'};% not one value
+for ith_case = 1:size(badCases,1)
+    flag_errored = false;
+    try
+        fcn_Templates_calculatePathLength(badCases{ith_case,1}{:});
+    catch ME
+        flag_errored = true;
+        assert(strcmp(ME.identifier, badCases{ith_case,2}), 'case %.0f: error ID %s', ith_case, ME.identifier);
+    end
+    assert(flag_errored, 'case %.0f did not error', ith_case);
+end
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');

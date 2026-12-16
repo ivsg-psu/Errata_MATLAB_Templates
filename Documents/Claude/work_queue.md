@@ -1,48 +1,123 @@
 # Work queue: Templates   (updated 2026-12-14)
-Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
+Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
+## Goals
+- **G1 Every IVSG MATLAB repo can copy a current, working template from here (bootstrap, demo menu and demos, function and test templates), with as few dependencies as possible.** Done when: the latest Templates release passes its own tests and other repos move to it without fixes of their own.
+- **G2 Requests from other repos get a receipt and, when taken, land in a Templates release.** Done when: no request in Templates' mailbox is without a receipt, and every Taken one has Done.
+
+## Names
+- **Bootstrap**: the install block at the end of every repo's demo script (IVSG BOOTSTRAP vX.Y).
+- **The kit**: Claude_BrennanStarterKit, the rules and skills every Claude session uses; its mailbox is `_Kit`.
+- **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
+
 ## Priorities
-*Open items only, highest first; redrawn after each finished item. Finished items move to "Done" below.*
-- **High:**
-  - [ ] W029 (Sean light) BUILT and tested 2026-12-14 1:10 PM, with DebugTools_2026_12_14 (its installer now works in a folder with minus signs, so the minus-sign check became a warning before the install, not an error). Waits on Sean's merge (MRG004) and release Templates_2026_12_14, then the receipt's `Done:`. From VertexSkeleton (REQ_VertexSkeleton_W028, taken 2026-12-14 12:48 PM; its bug B024, found on an outside computer): bootstrap v1.5. (1) Run the space and minus-sign path checks before the install call, and stop with the clear message without `pause` (which fails under -batch); a plain clone of an `ivsg-psu-...` repo lands in a folder with minus signs. (2) Use a found `Utilities/DebugTools_*` folder only if it holds `fcn_DebugTools_autoInstallRepos.m`, else fall back to `Installer/`. Both confirmed by reading bootstrap v1.4 — done when: tests with no network pass (including both faults), demo and first run pass, released, and the receipt has `Done:` naming the release.
-- **Medium:**
-  - [ ] W030 (Sean light: goes out with W029 in release Templates_2026_12_14; D021) BUILT and tested 2026-12-14 about 1:00 PM: function template v1.1, every plotting call given `axesHandle` or `figHandle`; `claudeRun_testFunctionTemplateV11` ALL TESTS PASSED (static check of 10 calls; plot lands in the named figure; the test script runs). Committed; README note uncommitted, goes in with W029. Note: DebugTools_2026_12_12b came out meanwhile (a document removed, its W054); it is not the minus-sign fix W029 waits on. Was: the function template's plot uses no handles (`fcn_Templates_calculatePathLength.m` lines 187-209: `figure(figNum); clf; hold on; plot(...); title(...)`). In hidden runs MATLAB can make another figure current, and then these calls draw into the wrong figure (the kit's W079 finding). Keep the figure and axes handles and pass them to every plotting call; function template v1.1 — done when: the test script passes and the README table lists function v1.1.
-- **Low:**
-  - [ ] W031 (Unattended) Not chosen for release v1.5 (Q024, D021): README "Installation" step 4 says the demo "plots the example path"; since v1.4 it opens a menu of demos instead. Rewrite the step — done when: README matches what the demo does.
-  - [ ] W033 (Blocked, on release v1.5) After the release: one request to the kit, so skills `matlab-ivsg-style` and `repo-migration` describe template v1.5 (bootstrap v1.5; they still say v1.4) — done when: the kit's receipt says Done.
-- **Someday:** (none)
+*As of: 2026-12-16 13:07*
 
-## Now
-*What Claude is actively doing; at most two items, each with what "done" looks like.*
-- W029, W030 wait on Sean's merge (MRG004) and release Templates_2026_12_14.
+### #1 Templates_2026_12_16 (template v1.6) is released
+*Tonight's work is built, tested hidden and committed on `claude/2026-12-16-demo-panels`: demos as panels with the figure menu (W034, approved on screen, T003), the image rule (W035), bootstrap v1.6 and function template v1.2 (W036), release notes in the README. Left: Sean's merge and release.*
+- **Status:** Now
+- **Goal:** G1
+- **What:** merge the branch into main; publish the GitHub release Templates_2026_12_16 with the notes Claude prepared (handoff and the morning message).
+- **Why:** other repos copy the template from releases; another repo is waiting on the demo navigator and menu (Sean, 01:07).
+- **How:** the merge request (pull request) from `claude/2026-12-16-demo-panels`; then "Draft a new release" on GitHub with the release-notes box.
+- **Then:** Claude writes Done on the receipts to VertexSkeleton (W026) and VDClass (W108), and checks for the kit's and DebugTools' receipts.
+- **Next by:** Sean
+- **Next:** open the pull request (link in the handoff), look at Files changed, Squash and merge; then publish the release with the notes box.
+- **Sean's part:** Light: merge and release, about 10 min.
+- **Duration:** Claude 10 min after the release, Sean 10 min
+- **Can start:** now
+- **As of:** 2026-12-16 05:19
+- **ID:** W040
 
-## Next
-*Ordered. Format: `W### [P1|P2|P3] Title — done when: … — links: Q/D/B IDs`*
-- (none)
+### #2 The bootstrap warns about cloud-synced folders and names the folder it runs from
+*VDCore's request W133 (its priority 1): students lost exam time to repos inside OneDrive and similar folders, and to running an old copy's demo. Taken 13:06. A bootstrap change, so a new bootstrap version with its own tests; warn, don't stop (VDCore's caution, its D220).*
+- **Status:** Next
+- **Goal:** G2
+- **What:** bootstrap v1.7: before installing, warn when the repo's folder is inside a synced folder (naming the service and the fix); print the folder the demo runs from, and say so when MATLAB's current folder differs.
+- **Why:** any IVSG repo can hit both problems; the fix belongs in the one block every repo copies.
+- **How:** start from VDCore's `fcn_VDCore_checkRepoLocation` design (folder names of sync services, the OneDrive environment variables), as local code in the bootstrap block; a test that needs no network; an end-to-end demo run; a first run from an empty folder (CLAUDE.md conventions).
+- **Then:** a template release; Done receipt to VDCore with a Check line.
+- **Next by:** Claude
+- **Next:** after Templates_2026_12_16 is released, start a new `claude/` branch from origin/main and build bootstrap v1.7 (Q068 A: the next release).
+- **Sean's part:** Light: a look at the warning text.
+- **Duration:** Claude about 1.5 h
+- **Can start:** after the release
+- **As of:** 2026-12-16 13:06
+- **ID:** W042
+
+### #3 DebugTools knows Templates took the navigator, and Sean's deprecation plan
+*Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
+- **Status:** Blocked
+- **Goal:** request to DebugTools (G2)
+- **What:** DebugTools' receipt, Taken or Declined.
+- **Why:** VertexSkeleton offered DebugTools the same navigator; without word, DebugTools may build it twice.
+- **How:** the receipt arrives in Templates' mailbox; the start-up hook lists it.
+- **Then:** Claude notes it here and closes the card.
+- **Next by:** DebugTools
+- **Next:** DebugTools reads and answers the request.
+- **Sean's part:** Unattended: none.
+- **Duration:** Claude 5 min
+- **Can start:** when DebugTools answers
+- **Waits on:** DebugTools' receipt
+- **As of:** 2026-12-16 00:20
+- **ID:** W037
+
+### #4 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
+*Request REQ_Templates_W039 sent to DebugTools 05:18 (Q066): an empty list installs nothing, fallbacks without DebugTools, the release check installs it on demand.*
+- **Status:** Blocked
+- **Goal:** request to DebugTools (G2)
+- **What:** DebugTools' receipt, Taken or Declined, and any way its installer or release check would behave differently in a repo with no Utilities/.
+- **Why:** DebugTools plans its deprecations (W037) and should know which of its functions the template still calls.
+- **How:** the receipt arrives in Templates' mailbox.
+- **Then:** Claude notes it and closes the card.
+- **Next by:** DebugTools
+- **Next:** DebugTools reads and answers the request.
+- **Sean's part:** Unattended: none.
+- **Duration:** Claude 5 min
+- **Can start:** when DebugTools answers
+- **Waits on:** DebugTools' receipt
+- **As of:** 2026-12-16 05:19
+- **ID:** W039
+
+### #5 The kit's two template skills describe template v1.6
+*Request REQ_Templates_W038 sent to the kit 05:18 (Q066): skills `matlab-ivsg-style` and `repo-migration` should describe v1.6 (panels, figure menu, no DebugTools for [], native checks, image naming).*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** the kit's skills say v1.6.
+- **Why:** sessions in other repos follow those skills; an old description leads them to copy an old template.
+- **How:** the kit's receipt, then its Check line found in the installed skills.
+- **Then:** Claude closes the card.
+- **Next by:** _Kit
+- **Next:** the kit answers with Done and a Check line.
+- **Sean's part:** Unattended: none (the kit's own session may ask Sean).
+- **Duration:** Claude 5 min
+- **Can start:** when the kit answers
+- **Waits on:** the kit's receipt; best after Sean publishes the release
+- **As of:** 2026-12-16 05:19
+- **ID:** W038
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none open. Q021 A: D018. Q022 A: D019. Both 2026-12-12.)
+- Q067 (staged unattended, Q065 A; Claude's choice D031, for Sean to keep or reverse): the menu's play-all button shows its triangle as text, "▶ 1 → 6", not a drawn icon, because a MATLAB pushbutton cannot reliably show a picture and text together. (A) Keep it as text (it looked right in Sean's 03:48 screenshot). (B) Draw the triangle and the "1 → N" into one picture.
+- (Q068 answered 2026-12-16 13:06 by Sean's "Let's merge and release now": option A, bootstrap v1.7 (W042) goes in the next release; D033.)
+- (Q044-Q066 answered 2026-12-16 01:47-05:01: D027-D030. Q025-Q043 answered 00:03-00:17: D022-D026.)
+- (Q021 A: D018. Q022 A: D019. Both 2026-12-12.)
 - (Q020 answered 2026-12-11 02:41, "A: Release v1.4 now": D017, W025.)
 - (Q019 answered 2026-12-10 22:33, "Close W006": D016.)
 - (Q018, re-send W011 to DebugTools' mailbox?, became moot 2026-12-08 04:31: DebugTools_2026_12_07b already carries W011, checked by hand, which is what its option A said would happen. Closed by Claude under L006; Sean may reopen.)
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- (none: T001, T002 passed 2026-12-08 04:40)
-
-## Blocked
-- (none)
+- (T004 passed 2026-12-16 13:05, Sean: "T004 passes": demo 7, the continuous animation and its marks, on screen.)
+- (T003 passed 2026-12-16 04:21 after its rounds of changes: Sean 04:00 "Demo menu overall ran well. That was only issue seen on that run"; 04:21, the strip with room above Play: "Much better." Results go to the DemoScripts design file's Change log.)
+- (T001, T002 passed 2026-12-08 04:40)
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
 - 
-
-## Parked / Someday
-- (none; W006 and W007, parked at 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -54,9 +129,23 @@ Next IDs: Q025 · S001 · W034 · D021 · T003 · B001 · L009 · R001
 - L006 (Sean Brennan, 2026-12-08 04:26) "Merge complete. For remainder of night, Sean is offline and when working offline, please put changes into one merge. Feel free to have as many commits as needed. Also, avoid permission issues if you can, and avoid questions - use your judgement." → proposed layer: global ("The user away": one branch, one merge request for all offline work; many commits fine; no questions, decide and record). Applied tonight: branch `claude/2026-12-08-night`.
 - L007 (Sean Brennan, 2026-12-10 22:48) "ASIDE: If running nothing, please finish out idle tasks such as these. If Sean approval is needed, please stage a question - this flags me to come back. If the agent status appears blank, Sean assumes all tasks are completed, there's no blocked tasks, no questions. In other words, please try to keep running unattended - Sean has tons of compute time allocated across agents, and task completion is more important than cautious confirmation for each small item. (Plus, the other agents get locked up also when you don't check/respond to mail)" → proposed layer: global ("When idle, keep working on the queue" and "The user away": take mailbox requests at once, work the queue unattended, stage a clickable question only where Sean must decide; never end a turn with "Running: nothing" while open items remain). Applied here from 22:48.
 - L008 (Sean Brennan, 2026-12-11 02:49) "Please only select merges for large changes. These are all just documentation and no significant updates." Said about MRG002 (release notes, comment-only demo history, records) and MRG001 (template text and small demo changes). Claude broke L002 here: it treated "release preparation" as significant work because it led to a release. The test is the size of the code change, not what the change is for: documentation, comments, records, version lines and the installer's self-update are never a reason to ask for a merge; they wait on their branch for the next real code work. → proposed layer: skill (`git-workflow` §1 "Merge or just commit?": add "documentation and release notes count as records"; and the kit's PostToolUse merge-request checklist, which fires on every push: have it say "only if code work"). Applied here from 02:49: MRG002 withdrawn.
+- L009 (Sean Brennan, 2026-12-16 01:46) "For next rounds, please re-show the button profiles (fast) before updating the demo (slow), until button profiles are final. The button profiles need edits, not the demos." Then (02:10) the same for the main menu: "Let's do mock-ups of this also, to lock in styling before actual use." → proposed layer: skill (`matlab-ivsg-style` or a GUI-design note): for any user-facing layout, show a mockup and get it approved before changing code or rerunning slow demos. Applied here from 01:46 (mockups L1-L3, M1-M2).
+- L010 (Sean Brennan, 2026-12-16 03:46) "It's unclear what function Sean is supposed to call to check at this point." and "Mentioning the specific subfunction in the chat was confusing." Said after Claude's 3:43 AM report named the helper fcn_Templates_demoIcon among the changes, and Sean tried running it. → proposed layer: global ("Questions from Claude" / T-steps): a request to check something gives the one command to run and what to look at; helper functions are not named in a check request unless the user is to run them. Applied here from 03:46.
+- L011 (Sean Brennan, 2026-12-16 04:31) "Please use MATLAB for time test, it's fine" and (04:32) "Use of MATLAB avoids permission requests". Said after the PowerShell clock command (`Get-Date`, pre-approved by the kit) began asking for permission in this session. → proposed layer: global ("Time"): where the MATLAB MCP tool is available, read the clock with `fprintf('%s\n', char(datetime('now','Format','yyyy_MM_dd_HHmm  h:mm a')));` in the shared MATLAB (creates no variable); PowerShell `Get-Date` stays the fallback. Applied here from 04:32.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
+## Item notes
+- W033 (Blocked, on the kit) Waiting on _Kit: REQ_Templates_W033 (sent 2026-12-14 1:18 PM): skills `matlab-ivsg-style` and `repo-migration` should describe template v1.5 — done when: the kit's receipt says Done and its Check line is found in the installed skills.
+- (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
+
 ## Done (last two weeks)
+- 2026-12-16 W041 (Sean 12:38): a continuous animation a reader can jump into: the navigator's `Marks` field (ticks on the progress bar, a click lands on one), drawing time counted toward Seconds, demo 7 `script_demo_Templates_slidingWindow` with its explanation file (D032). Tests hidden all passed; T004 passed on screen 13:05. 7a385b9.
+- 2026-12-16 W036 (unattended, D030): bootstrap v1.6 (an empty dependencies.json installs nothing; fallbacks without DebugTools; the release check installs it on demand), function template v1.2 (native input checks with error IDs), `Documents/Documentation_Templates_Dependencies.md` (how a repo with libraries installs them, tested example). Tests: `claudeRun_testBootstrapV16`, `claudeRun_testFunctionTemplateV11`, `claudeRun_testDemoScriptsTemplates` all passed. b7a3c48.
+- 2026-12-16 W035 (VDClass W108): `Images/README_IMAGES.md` v1.2 and README: images named after their use, never a work item; review pictures stay out; renaming with git mv. ecd1108.
+- 2026-12-16 W034 (VertexSkeleton W026): demos as panels (`fcn_Templates_demoPanels`, control strip L3), figure menu M2 (`fcn_Templates_demoMenu`), drawn icons (`fcn_Templates_demoIcon`), six demos, six explanation files with pictures, DemoScripts rules rewritten; T003 passed (Sean on screen, 04:47 "Works great"). Commits 885aea5 to ecd1108.
+- 2026-12-16 W033: the kit's receipt says Done (Kit main b092a1c); checked in the installed skills 00:20: `matlab-ivsg-style/SKILL.md` line 7 "v1.5 on 2026-12-14" and line 33 "In new code"; `repo-migration/SKILL.md` line 33 "Template v1.5 and later". Receipt added to `seen.txt`.
+- 2026-12-14 W031: README "Installation" step 4 says the demo shows a menu of demos (it said "plots the example path"). Checked against the demo code: the menu (`fcn_DebugTools_menuManageSelections`), numbers for demos, q to quit. Committed locally; goes to main with the next code work (L008).
+- 2026-12-14 W029, W030: release Templates_2026_12_14 (template v1.5), merged by Sean as ff30f5c (PR #17) and released; tag seen on origin 1:17 PM. W029 (VertexSkeleton W028): bootstrap v1.5, folder check before the install, no pause under -batch, an old DebugTools folder without the installer skipped; VertexSkeleton's receipt says Done. W030: function template v1.1, plot handles.
 - 2026-12-14 W032 (records): `CLAUDE.md` names bootstrap v1.5's tests and the installer copy from DebugTools_2026_12_14.
 - 2026-12-14 Tests for W029 and W030, with DebugTools_2026_12_14: `claudeRun_testBootstrapV15` (new, no network: the folder check comes before the install, the only `pause` is in `fcn_INTERNAL_waitForKey`, 5 folder names give the expected warnings with no error and no wait under -batch, an old DebugTools folder without the installer is skipped) ALL TESTS PASSED; `claudeRun_firstRunMinusFolderTemplates` (new: a copy in a folder named with minus signs, with an empty `DebugTools_v2023_01_18`, pause left on) PASSED: warning before the install, old folder skipped, no pause, demo ran; `claudeRun_testBootstrapV13`, `V14`, `claudeRun_testFunctionTemplateV11` ALL TESTS PASSED; `claudeRun_firstRunTemplates` PASSED; `claudeRun_testDemoScriptsTemplates` all cases passed, Code Analyzer 0 messages on 9 files; `claudeRun_releaseCheckTemplates` ran to the end, every check PASSED. Not tested: a person's key press after a warning outside -batch (unchanged behavior).
 - 2026-12-12 W025, W026, W027, W028: first GitHub release, Templates_2026_12_12 (template v1.4; D017), merged by Sean as ce829c3 (PR #16) and released; tag seen on origin 05:43. All three receipts say Done.

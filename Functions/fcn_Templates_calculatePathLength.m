@@ -36,7 +36,7 @@ function [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(p
 %
 % DEPENDENCIES:
 %
-%      fcn_DebugTools_checkInputsToFunctions
+%      (none outside base MATLAB)
 %
 % EXAMPLES:
 %
@@ -47,7 +47,7 @@ function [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(p
 % This function was written on 2026_11_29 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: function v1.1 (2026-12-14)
+% IVSG template: function v1.2 (2026-12-16)
 
 % REVISION HISTORY:
 %
@@ -65,6 +65,14 @@ function [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(p
 %   % and in hidden runs (matlab -batch) MATLAB can make another figure
 %   % current (found by the kit and MapGenClassLibrary). No change to the
 %   % results.
+%
+% 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Function template v1.2: the input checks are written out with
+%   % MATLAB's own functions (isnumeric, size, ...), each error with its
+%   % own ID (Templates:calculatePathLength:badPath, ...:badOption), in
+%   % place of fcn_DebugTools_checkInputsToFunctions: much faster, and the
+%   % function needs no library (Sean, Q033, Q039; Templates W036). No
+%   % change to the results.
 
 % TO-DO:
 %
@@ -132,12 +140,21 @@ if 0==flag_max_speed
         % The number of inputs and the option names are checked by the
         % arguments block above
 
-        % Check the pathXY input: 2D or 3D points, at least 2 of them
-        fcn_DebugTools_checkInputsToFunctions(pathXY, 'path2or3D');
+        % Check the pathXY input: 2D or 3D points, at least 2 of them. The
+        % checks are MATLAB's own, written out here: much faster than a
+        % general checking function, and no library is needed (function
+        % template v1.2; Sean, Q033)
+        if ~isnumeric(pathXY) || ~ismatrix(pathXY) || ~any(size(pathXY,2)==[2 3]) || size(pathXY,1)<2
+            error('Templates:calculatePathLength:badPath', ...
+                'pathXY must be an N x 2 or N x 3 matrix of points, with N of at least 2.');
+        end
+        if any(~isfinite(pathXY(:)))
+            error('Templates:calculatePathLength:badPath', 'pathXY must hold only finite numbers (no NaN or Inf).');
+        end
 
         % Check the IsClosed option
         if ~(islogical(options.IsClosed) || isnumeric(options.IsClosed)) || ~isscalar(options.IsClosed)
-            error('The IsClosed option must be true or false.');
+            error('Templates:calculatePathLength:badOption', 'The IsClosed option must be true or false.');
         end
     end
 end

@@ -1,13 +1,13 @@
 # Design: the DemoScripts folder
 
-*Where a repo's demo scripts live, why, and how a demo shows its work. Written so other repos (and, later, a kit skill) can follow it. Layout from `Documentation_Templates_template.md`.*
+*Where a repo's demo scripts live, why, how a demo shows its work, how the menu runs them, and how each demo is explained. Written so other repos (and, later, a kit skill) can follow it. Layout from `Documentation_Templates_template.md`.*
 
-**Status:** BUILT in template v1.4 (released in Templates_2026_12_12), 2026-12-06, Sean Brennan (drafted with Claude). The menu that runs the demos is described in section 5 (W010, 2026-12-08).
+**Status:** BUILT. The folder came in template v1.4 (released in Templates_2026_12_12), 2026-12-06, Sean Brennan (drafted with Claude). Template v1.6 (2026-12-16, release Templates_2026_12_16) changed how a demo shows its work: every demo plays as panels through `fcn_Templates_demoPanels`, chosen from a figure menu, `fcn_Templates_demoMenu`, and has an explanation file (W034, from VertexSkeleton's request W026; D023, D024, D027-D030).
 
 ## Review now
 
-- Section 3, how a demo shows its work (Sean's rules of 2026-12-06 12:41), and the two examples that follow it (section 4).
-- Nothing waiting: T001 and T002 passed (2026-12-08 04:40).
+- Nothing waiting: T003 passed (2026-12-16 04:21-04:47; results in the Change log).
+- This file was rewritten unattended on 2026-12-16 (D030) to match the code Sean approved on screen; sections 3 to 6 are new.
 
 ## 1. What it is for
 
@@ -24,86 +24,99 @@ So demo scripts go in their own folder, `DemoScripts/`, beside `Functions/` (Sea
 2. **On the path:** `'DemoScripts'` is listed in the demo's `repoSettings.ProjectFolders` (EDIT HERE), so its scripts can be run by name.
 3. **Names:** `script_demo_<Repo>_<topic>.m`, where `<topic>` is lowerCamelCase and says what the demo shows (`script_demo_Templates_measurePath`). The short name `<Repo>` keeps names unique when several repos are on the path.
 4. **What is in one:** one demo, on one topic, that a person can read top to bottom. Each script:
-   - starts with a header: its name, what it shows, how to run it, the written-by line, and the line `% IVSG template: demo script v1.0 (YYYY-MM-DD)`;
+   - starts with a header: its name, what it shows, how to run it (by name, and with `demoStartPanel`), the written-by line, and the line `% IVSG template: demo script v2.0 (YYYY-MM-DD)`;
    - has a REVISION HISTORY and a TO-DO, like every template file;
-   - checks first that the repo is set up (one of the repo's functions is on the path), and if not, stops with an error that says to run `script_demo_<Repo>` first;
+   - checks first that the repo is set up (the repo's function and `fcn_<Repo>_demoPanels` are on the path), and if not, stops with an error that says to run `script_demo_<Repo>` first;
    - uses only the repo's functions and its installed libraries; it installs nothing and changes no path;
-   - is split into `%%` sections, one per step of section 3, each with a short comment;
-   - may end with local functions (`fcn_INTERNAL_...`, after `%% Functions follow`) for its figure: the examples have three (section 4).
-5. **Not tested like a function:** a demo script has no test-script pair. Whatever it shows that must stay correct is tested in the functions' own test scripts.
+   - is in four `%%` sections, in this order: settings; the goal and the panel to start at; **the work** (every result the panels show, computed first); **the panels** (one per step of the story), then one line that plays them;
+   - ends with local functions (`fcn_INTERNAL_...`, after `%% Functions follow`): `fcn_INTERNAL_makePanel` and `fcn_INTERNAL_drawScene` in every example, and others its figure needs (section 4).
+5. **Not tested like a function:** a demo script has no test-script pair. Whatever it shows that must stay correct is tested in the functions' own test scripts; Claude's hidden test plays every demo and steps through every panel (section 7).
 6. **Runs on its own or from the menu:** after the main demo has run once, each script can be typed by name. It also runs from the main demo's menu (section 5).
-7. **What does not go here:** functions (even small helpers: those go in `Functions/` with their tests), test scripts, and the main demo itself.
+7. **Explained in its own file:** every demo has `Documents/Documentation_<Repo>_DemoExplanation_<topic>.md` (section 6).
+8. **What does not go here:** functions (even small helpers: those go in `Functions/` with their tests), test scripts, and the main demo itself.
 
 ## 3. How a demo shows its work
 
-Standard practice for every demo (Sean Brennan, 2026-12-06 12:41). The two examples in section 4 follow it.
+Standard practice for every demo. Sean's rules of 2026-12-06 12:41 still hold (the goal first, one figure that narrates, little in the Command Window); since template v1.6 the figure is a list of panels played by `fcn_Templates_demoPanels` (D023, D027-D029).
 
-1. **The run command is echoed, and stays on screen.** After a demo, the user sees the one command that runs it outside the menu, for example:
-   ```
-   The previous demonstration can be run outside the menu via the following command:
-       script_demo_Templates_measurePath
-   ```
-   It stays until the user presses a key or Enter, so the user knows which script ran. It points to the script; it does not repeat the script's details. A short sequence of commands that the demo is about may be echoed too.
-2. **Little in the Command Window.** At most a third to half a page is shown after a demo. Apart from rule 1, a demo prints little or nothing: the user's attention belongs on the figure.
-3. **One figure per demo, which narrates.** The figure's activity narrates the key steps of the script.
-   - One figure only, preferably with no subplots, and never more than three or four.
-   - Its name says the menu option (number or character) and what the demo shows: `Demo 1: measure a path, then close it into a loop`. The menu tells the demo its option (the variable `demoMenuChoice`); run on its own, the demo is named `Demo: ...`.
-   - The title area (`title`, or `sgtitle` with subplots) is the main place for the narration text.
-   - Running the demo again reuses its figure rather than opening another.
+1. **One figure, a list of panels.** A panel is one step of the story: the goal, the setup, each step, the summary. A panel may have several steps of its own (an animation's frames; a step per segment). Each panel's drawing function draws the whole scene **up to that panel, from scratch**, so the reader can step back and forward and any panel can be shown again. In the examples, one function, `fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex)`, draws every stage; each panel passes its stage.
+2. **The results come first.** The script computes every result before it builds the panels, so the panels only draw, the results stay in the base workspace afterward, and a slow step happens once, before the figure (it says so first if it takes more than about 2 seconds; rule 8).
+3. **The figure's layout is the navigator's** (layout L3, D027), the same in every repo:
+   - at the top, the goal in bold with "Panel 3 of 6, step 1 of 3", then the panel's narration lines;
+   - in the middle, the plot, its box centered and fixed, so it never moves between panels; a demo calls `legend(demoAxes)` and the navigator puts the legend under the plot, centered, in as few rows as fit (D029);
+   - at the bottom, under a dark line, a shaded control strip: a status line; a progress bar (a dot per step, a tick between panels, darker up to the current step, a clear box on it; a click jumps to that step); centered under the plot, back one step, Play / Pause (framed, the main button), forward one step, with back one panel and forward one panel set apart; under Play, small slower and faster buttons beside the speed (1.0x); Close (a bold cross) at the bottom right. Icons are drawn by `fcn_Templates_demoIcon`, the same on every computer; hovering over a button shows its words. Keys do the same: arrows step and change panel, space plays or pauses, minus and plus change speed, q or Escape closes.
+   - The figure is named for the menu option (`Demo 1: ...`; run on its own, `Demo: ...`), and a rerun reuses it.
 4. **The order of the narration:**
-   1. **The goal**, stated clearly at the top of the title area. It stays there for the whole demo.
-   2. **The setup and assumptions**, where there are any.
-   3. **Each step**, with a visible change in the figure, and the aspects that matter labeled in a legend, text boxes, or both. The plot updates with the narration, so the user can tie each change to its words.
-   4. **A summary**, which restates the goal and tells the user what to notice.
-5. **Pace:** at least 2 seconds per step, so the user can read and take in each one (`secondsPerStep` at the top of each example).
-6. **The end:** the final figure stays as long as the user wants. A key press or a click in the figure ends the demo and closes the figure; closing the figure also ends it. The summary's last line says so: "Press any key or click in this figure to end the demo and close the figure." (Sean, 2026-12-10, via PlotRoad's request W019.) Where no one is at the keyboard (`matlab -batch`, or a hidden figure), a pause of at least 5 seconds, and the figure stays open so a test can check it.
-7. **Long steps say so** (Sean, 2026-12-07, via the kit's request W018: "Tests or demos that hang the workspace for more than 2 seconds should have some type of waitbar, warning message, popup, or similar message"). Before a step that may take more than about 2 seconds, the demo says what it is doing and about how long, in the figure's narration (or one printed line, where the step comes before the figure); a long loop shows its progress. A waitbar is made with `'Visible','off'` when `usejava('desktop')` is false (`matlab -batch`, Claude's MATLAB), because a waitbar pops up even where other figures are hidden; dialogs (`uiprogressdlg`, `uialert`) are never used there. The worked example is the speed comparison in `Functions/script_test_fcn_Templates_calculatePathLength.m`. The menu also says about how long each demo takes (section 5).
+   1. **The goal**, in the bold top line for the whole demo, and as the first panel's narration ("Goal: ...").
+   2. **The setup and assumptions**, where there are any, as the second panel.
+   3. **Each step**, with a visible change in the plot, labeled in the legend, text boxes or both. Narration lines that belong to one step of a panel come from the drawing function (its `stepLines`).
+   4. **A summary**, which restates the result and tells the reader what to notice. Its last line says how to end: "Press the × button (or q) to end the demo; the arrow keys step back and forward through it."
+5. **Pace:** each panel says how long a step shows (`secondsPerStep`, 2 s in the examples; an animation's frames may be shorter: smoothSignal's are 0.25 s). There is no minimum (Q032 C): the reader can slow down, pause or step.
+6. **The end:** the demo plays through once and waits on its last panel until the reader closes it. Under `matlab -batch` or with a hidden figure it plays through once without pausing and returns, leaving the figure open for a test.
+7. **Start anywhere:** a reader, or an explanation file, sets `demoStartPanel` before running the script; the script passes it on and clears it.
+8. **Long steps say so** (Sean, 2026-12-07, via the kit's request W018). Before a step that may take more than about 2 seconds, the demo says what it is doing and about how long (one printed line, since the work comes before the figure); a long loop shows its progress. A waitbar is made with `'Visible','off'` when `usejava('desktop')` is false; dialogs are never used there. The menu says about how long each demo takes (section 5).
+9. **Speed carries over:** a speed set in one demo carries to the next demo run from the same menu; a demo run on its own starts at 1.0x (D029).
+10. **Continuous animations** (something moving smoothly in time, a simulation played back; W041, D032). The animation is one panel with one step per frame, so play, pause, speed and the step buttons work as everywhere else. The frames worth jumping to (an event, a change) go in the panel's `Marks` field: each shows as a blue tick on the progress bar, and a click within 8 pixels of one lands exactly on it, paused. When the steps would sit closer than 5 pixels on the bar, the bar shows no dot per step, just a smooth bar. Keep each frame quick: while playing, the navigator counts drawing time toward `Seconds`, so a frame that draws in less than `Seconds` keeps the pace. **Draw no legend in an animation's frames**: building one costs about 60 ms (hidden run), several times the rest of a frame; label things in the plot and give the legend in a still panel before it. Example: `script_demo_Templates_slidingWindow`.
 
 ## 4. The examples in this repo
 
-| Script | Shows | Steps |
-|---|---|---|
-| `DemoScripts/script_demo_Templates_measurePath.m` | the length of a path, then the same path closed into a loop | goal; setup (4 points); each segment's length in turn; the distance along the path, `s`, at each point; the closing segment (`IsClosed=true`); summary |
-| `DemoScripts/script_demo_Templates_fastMode.m` | fast mode (`FigNum=-1`) gives the same answer, in less time | goal; setup (one path, 1000 calls each way); the same answer both ways; time per call with checks on (a bar); time per call in fast mode (a second bar); summary |
-| `DemoScripts/script_demo_Templates_findHalfway.m` | the point halfway along a path, by distance | goal; setup (4 points, segments of different lengths); `s` at each point; half the total, and the segment it falls in (highlighted); the point, by going the rest of the way along that segment (a star); a check, measuring both halves (two colors); summary |
-| `DemoScripts/script_demo_Templates_resamplePath.m` | resampling a path to points evenly spaced along it | goal; setup (4 unevenly spaced points); `s` at each point; new points every 2 units of `s`, by interpolating x and y in `s`; a check: the straight gap across a corner is shorter (red); summary |
-| `DemoScripts/script_demo_Templates_smoothSignal.m` | smoothing a noisy signal with a moving average | goal; setup (the true signal, dashed); noisy measurements; one window of 7 points and its average (shaded, a star); the moving average; the RMS error before and after (a text box); summary |
-| `DemoScripts/script_demo_Templates_closestPoint.m` | the point on a path closest to a given point | goal; setup (the path and the point Q); each segment's closest point and its distance, one segment per step (dotted); the nearest of them (red, a star); how far along the path it is (green); summary |
+| Script | Shows | Panels (steps) | Explanation |
+|---|---|---|---|
+| `script_demo_Templates_measurePath.m` | the length of a path, then the same path closed into a loop | goal; setup; each segment's length (3 steps); s at each point; the closing segment; summary | `Documentation_Templates_DemoExplanation_measurePath.md` |
+| `script_demo_Templates_fastMode.m` | fast mode (`FigNum=-1`) gives the same answer, in less time | goal; setup; same answer; time with checks on; time in fast mode; summary | `..._DemoExplanation_fastMode.md` |
+| `script_demo_Templates_findHalfway.m` | the point halfway along a path, by distance | goal; setup; s at each point; the segment holding half; the point; a check of both halves; summary | `..._DemoExplanation_findHalfway.md` |
+| `script_demo_Templates_resamplePath.m` | resampling a path to points evenly spaced along it | goal; setup; s at each point; the new points; the shorter straight gaps; summary | `..._DemoExplanation_resamplePath.md` |
+| `script_demo_Templates_smoothSignal.m` | smoothing a noisy signal with a moving average | goal; setup; measurements; one window; the window sliding (an animation, 21 frames); the error; summary | `..._DemoExplanation_smoothSignal.md` |
+| `script_demo_Templates_closestPoint.m` | the point on a path closest to a given point | goal; setup; each segment's closest point (3 steps); the nearest; its distance along the path; summary | `..._DemoExplanation_closestPoint.md` |
+| `script_demo_Templates_slidingWindow.m` | a continuous animation a reader can jump into (rule 10) | setup: the whole signal; a window sliding along it (181 frames, 4 marks); summary: amplitude and frequency over time | `..._DemoExplanation_slidingWindow.md` |
 
-Both call the function without `FigNum`, so the function draws no figure of its own: the demo's one figure does the showing. Their three local functions, copied as they are into a new demo:
-- `fcn_INTERNAL_openDemoFigure(figureTag, figureName)`: opens the demo's figure, or clears and reuses it if open.
-- `fcn_INTERNAL_narrate(demoAxes, goalText, stepLines, secondsToShow)`: puts the goal and this step's lines in the title, then pauses.
-- `fcn_INTERNAL_waitForUser(demoFigure)`: waits for a key press, click or close, then closes the figure; under `matlab -batch` or with a hidden figure, waits 5 s and leaves the figure open.
+The local functions every example has, copied as they are into a new demo:
+- `fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)`: one panel, with the fields the navigator reads (`Lines`, `Nsteps`, `Seconds`, `DrawFcn`). A demo with marks adds a fifth input, `markSteps`, for the optional `Marks` field (slidingWindow).
+- `fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex)`: the demo's own drawing, up to a stage, into cleared axes; returns `stepLines`.
+- In the path demos, `fcn_INTERNAL_labelPoints(demoAxes, pathXY)`: point names outside each corner, so no name sits on the path line.
 
 ## 5. The demo menu
 
-The main demo, `script_demo_<Repo>.m`, ends with a menu of the demo scripts, in the Command Window, as in VDClass's `script_demo_VD`. It is run by `fcn_DebugTools_menuManageSelections` (DebugTools 2026_12_07b or later for items 5 and 6).
+The main demo, `script_demo_<Repo>.m`, ends with a menu of the demo scripts, in its own figure, made by `fcn_Templates_demoMenu` (this repo's own code, no DebugTools; layout M2, D024, D028).
 
 1. **One list, in one place:** the EDIT HERE cell array `demoList`, one row per demo: the script's name (in `DemoScripts/`), its title, and about how long it takes (`'about 15 s'`). A new demo is one new row; nothing else changes. A second EDIT HERE line, `flagShowDemoMenu = true;`, set to `false`, skips the menu (to only install).
-2. **What the user sees:** one numbered line per demo, `<title> (<about how long>)`, then `s` (start over) and `q` (quit). The user types a number and presses Enter. A demo already shown is marked "shown".
-3. **What choosing a demo does** (the line's `FunctionSubmission`, built from `demoList`):
-   1. sets `demoMenuChoice` in the base workspace to the option's character, so the demo names its figure `Demo <n>: ...` (section 3, rule 3);
-   2. runs the script in the base workspace, so its results stay there afterward;
-   3. marks the line "shown";
-   4. echoes the one command that runs the demo outside the menu, and waits for a key (section 3, rule 1).
-   The text passes through `sprintf` inside the menu, so it holds no `%` or `\`.
-4. **`s` and `q`:** `s` clears the "shown" marks; `q` leaves the menu.
-5. **Nothing is submitted:** every line has `IsSubmit = false`, so no choice asks "Do you really want to submit this?" (before DebugTools 2026_12_07b, `s` always did; Templates W011). Enter alone runs the first demo not yet shown, which leads the user through every demo (Sean, T002); once every demo has been shown, Enter picks `q` (`IsDefaultWhenDone = true` on that line).
-6. **No one at the keyboard:** under `matlab -batch` the menu is skipped with one line saying so, unless a test lists the answers first: `setenv('MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES','3|q')` runs demo 3, then quits. With scripted answers the menu does not clear the screen or wait, and does not read or write its memory file. The test clears the list afterward: `setenv('MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES','')`.
-7. **Memory:** the menu keeps the "shown" marks between runs in `Data/answersSoFar_<Repo>_demo.mat`, which `.gitignore` keeps out of git (`Data/answersSoFar_*.mat`).
-8. **Tested by** (Claude's hidden test, `Project_Templates\scratch\claudeRun_testDemoScriptsTemplates.m`): each menu line's exact text run as the menu runs it (case 3); the real menu driven by scripted answers, `s|3|q` (no "really submit?", demo 3 runs and echoes its command) and every demo then Enter (Enter quits), leaving the memory file as it was (case 5).
+2. **What the reader sees:** the title, `<RepoShortName> demos`; one row per demo, left-justified, "Demo <n>: <title> (<about how long>)", so the numbers read as names, not an order the demos must follow; at each row's left, a green check once shown or a grey "?" before. Done rows are dark grey. A bold blue outline marks the next demo, or the one running, which also gets a blinking green run arrow. Under a dark line: play all (a triangle and "1 → N", always the whole list; it skips demos already shown), start over (the circle-arrow icon), and Close (a bold cross) at the bottom right. Then a bold status line, and the instructions on the lines below it.
+3. **What choosing a demo does:** sets `demoMenuChoice` in the base workspace to the demo's number (the demo names its figure `Demo <n>: ...`); runs the script in the base workspace, so its results stay there; marks it shown; prints the one command that runs it outside the menu. The menu runs each demo from its own waiting loop, never inside a button's callback, so a demo that waits for its figure never runs inside the menu's callback. A demo that stops with an error prints the error, and the menu goes on.
+4. **Keys:** a demo's number runs it; Enter runs the next demo not yet shown (once all are shown, Enter closes the menu); a plays all not yet shown; s starts over; q or Escape closes. Enter again and again leads the reader through every demo (Sean, T002).
+5. **No one at the keyboard:** under `matlab -batch` the menu is skipped with one line saying so, unless a test lists the answers first: `setenv('MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES','3|q')` runs demo 3, then closes (`''` between two bars is Enter). Answers given that way never read or write the memory file. The test clears the list afterward.
+6. **Memory:** the menu keeps the shown marks between runs in `Data/answersSoFar_<Repo>_demo.mat` (by script name), which `.gitignore` keeps out of git (`Data/answersSoFar_*.mat`). A file left by the old DebugTools menu is read as no marks, with no warning, and rewritten at the first change.
 
-To copy the menu into another repo: copy the section "The demo menu" of `script_demo_Templates.m` as it is, then change only `demoList` and the `AssignmentString` (`'<Repo>_demo'`).
+To copy the menu into another repo: copy `fcn_Templates_demoMenu.m`, `fcn_Templates_demoPanels.m` and `fcn_Templates_demoIcon.m` with their test scripts into `Functions/`, renamed `fcn_<Repo>_...` (with their error IDs and debug flags renamed too, so copies in two repos never shadow each other; Q029 A), and the section "The demo menu" of `script_demo_Templates.m`; then change only `demoList`.
 
-## 6. Plan
+## 6. The explanation file of a demo
 
-1. ~~W010: decide the details of the menu and write section 5, after DebugTools' answer to W011.~~ Done 2026-12-08 (section 5); Sean tried it (T002 passed, 04:40).
-2. Then a kit skill (or a section of skill `matlab-ivsg-style`) made from this file.
-3. If many repos copy the three local functions of section 4, move them into DebugTools as functions with tests.
+Every demo has one (Sean, Q034 B): `Documents/Documentation_<Repo>_DemoExplanation_<topic>.md`, where `<topic>` is the demo's own topic (`measurePath`). It is written for a reader who has just watched the demo, or is about to, and cites its panels by number, as the figure shows them ("Panel 3 of 6").
+
+1. **The title:** `# Demo: <what it shows>`, then one line: the script and the function(s) it shows.
+2. **How to run it:** the one command, and how to open it at a panel (`demoStartPanel = 3; script_demo_<Repo>_<topic>`).
+3. **Panel by panel:** a table, one row per panel: its number, what it shows, and what to notice.
+4. **The idea:** the method in plain words, with the few lines of code that do it (the call to the repo's function as a student would type it).
+5. **One picture:** the demo's last panel (its summary), from `Images/`, named after its use: `DemoExplanation_<topic>_lastPanel.png` (VDClass's rule, W035), linked as `../Images/DemoExplanation_<topic>_lastPanel.png`. Made by Claude's hidden test from the plot only (the buttons are not drawn in hidden runs), 6 x 4 inches at 300 dpi (the kit's rule for pictures in documents).
+6. **Try this:** one or two changes a reader can make to the script to see something new.
+7. **Where it is tested:** the function's test script.
+
+## 7. How Claude checks the demos (hidden)
+
+Run with `matlab -batch "<script>" -noFigureWindows -sd "<Project_Templates>\scratch"`:
+- `claudeRun_testPanelDemosTemplates`: every demo prints nothing, opens one figure, plays to its last panel, ends on the summary and closing line, keeps point labels off the path line, redraws every step going backwards and from scratch in a fresh figure, keeps the plot box fixed at every step, clears `demoStartPanel`, reuses its figure; Code Analyzer 0 messages.
+- `claudeRun_testDemoScriptsTemplates`: the main demo; the figure menu driven by answers given in advance (every demo by number; start over, a demo, then Enter through the rest and Enter closes); the memory file left alone; no call to the DebugTools menu.
+- `claudeRun_testDemoPanelsTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoIconTemplates`: the three functions' own test scripts, with only `Functions/` on the path.
+
+## 8. Plan
+
+1. ~~W010: the menu (section 5).~~ Done 2026-12-08; replaced by the figure menu in v1.6.
+2. ~~W034: panels, the figure menu, explanation files.~~ Done 2026-12-16 (release Templates_2026_12_16).
+3. A kit skill (or a section of skill `matlab-ivsg-style`) made from this file: requested from the kit with the v1.6 release (D030).
+4. If the demo helpers grow into a small self-contained set, move them to their own repo (for example DemoHelper; Sean, Q026), installed through `dependencies.json`.
 
 ## Tests for the user
 
-(none open: T001 and T002 passed 2026-12-08 04:40; see the Change log)
+(none open: T003 passed 2026-12-16; see the Change log)
 
 ## Open questions
 
@@ -120,8 +133,17 @@ To copy the menu into another repo: copy the section "The demo menu" of `script_
   - T001 (try the demos from the menu; judge pacing and narration; checks: one figure per demo named "Demo <n>: ...", narrating title, at least 2 s per step, only the run command echoed). Earlier notes: demo 3, 2026-12-06 12:50, "demo works. Very simple and clear also."; demos 4 to 6, 13:53, "This example looks great!". Result: "T001: pass - looks fine, good examples". (Its item D, "s asks really submit?", was fixed by W011 and retested as T002.)
   - T002 (the menu's `s` and Enter: `s` with no demo shown; then demo 3; then Enter alone). Result: "T002: s -work well. Good for a demo (encourages user to go through everything)": `s` asks nothing, and Enter running the first demo not yet shown suits a demo menu, so it stays as DebugTools' default.
 - 2026-12-10 22:51, Claude (W024, from PlotRoad's request W019; Sean's choice there, PlotRoad Q016): rule 6 of section 3 changed: a key press or click at the end now closes the figure, and the closing line says so. All six examples' `fcn_INTERNAL_waitForUser` changed to match; hidden runs unchanged.
+- 2026-12-16 00:03-05:01, Sean Brennan (W034, from VertexSkeleton's request W026; D022-D030): every demo plays as panels through `fcn_Templates_demoPanels` (from VertexSkeleton's navigator); a figure menu, `fcn_Templates_demoMenu`, in this repo's own code replaces `fcn_DebugTools_menuManageSelections`; drawn icons, `fcn_Templates_demoIcon`; an explanation file per demo. The layouts were fixed by mockups first (L009): control strip L3 (D027) and menu M2 (D028). T003, Sean's on-screen review, in rounds:
+  - 01:20 Play/Pause too plain: framed with a thick border. 01:27 standard media symbols in Sean's order, words on hover ("Many users are non-native English speakers"); 01:30 step symbols plainly smaller than panel symbols.
+  - 01:46-02:20 mockups: the strip (status line, progress bar, the trio centered, panel buttons set apart, speed row under Play, Close bottom right) and the menu (rows "Demo <n>:", checks and "?", the run arrow, icon buttons, status then instructions).
+  - 03:58 "Progress bar squeezed too close to the play/advance buttons": the strip went from 150 to 170 pixels. 04:00 "Demo menu overall ran well."
+  - 04:24 legends moved outside the axes; the speed carries between menu demos (Q056 A). 04:39-04:40 the plot jumped when the first legend appeared, and sat off to the left: the plot box is now centered and fixed, the legend under it (Q057 A). 04:47 "Works great."
+  - Result: T003 passed.
+- 2026-12-16, Claude (unattended, D030): this file rewritten to match the approved code: sections 2 to 7 updated or new (the explanation file, section 6; Claude's hidden checks, section 7).
+- 2026-12-16 12:38, Sean Brennan (W041, D032): another repo has a demo that animates continuously in time, where steps mean little but some moments are worth jumping to. Asked for an exemplar: a sine wave whose amplitude and frequency change at a few moments, a window sliding smoothly along it, the changes clickable on the progress bar, then amplitude and frequency against time. Claude added the panel field `Marks` to the navigator (blue ticks; a click near one lands on it; no per-step dots when they would crowd), counted drawing time toward `Seconds`, and wrote `script_demo_Templates_slidingWindow` with its explanation file. Rule 10 of section 3 is new. Measured on the way (hidden): a frame with a legend took about 95 ms to draw, without one about 45 ms; the 181-frame animation played in 11 s against 9 s of `Seconds` (it took 37 s before).
 
 ## Sources
 
 - VDClass, `script_demo_VD.m`, section "The demo menu" (read 2026-12-06).
-- DebugTools, `fcn_DebugTools_menuManageSelections.m` (DebugTools_2026_12_05; its header re-read in DebugTools_2026_12_07b on 2026-12-08 for `IsSubmit`, `IsDefaultWhenDone` and `MATLABFLAG_DEBUGTOOLS_MENU_RESPONSES`).
+- DebugTools, `fcn_DebugTools_menuManageSelections.m` (DebugTools_2026_12_05 and 2026_12_07b), for the menu of template v1.4 and v1.5.
+- VertexSkeleton, `fcn_VSkel_demoPanels.m` and its test script (copies in its scratch folder, read 2026-12-16 00:03 with Sean's approval, D022), the start of `fcn_Templates_demoPanels`.

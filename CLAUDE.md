@@ -26,19 +26,20 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-- Demo: `script_demo_Templates` from the repo root (first run downloads DebugTools into `Utilities/`). Claude runs it hidden: `matlab -batch "claudeRun_demoTemplates" -sd "<Project_Templates>\scratch"`; a first run from an empty `Utilities`: `claudeRun_firstRunTemplates` (same folder).
-- Tests: `script_test_fcn_Templates_calculatePathLength` (the only function). Demo, demo scripts and every menu entry, hidden: `claudeRun_testDemoScriptsTemplates` in `<Project_Templates>\scratch` (the menu itself is skipped under `-batch`). Bootstrap's own functions (no network): `claudeRun_testBootstrapV13`, `claudeRun_testBootstrapV14`, `claudeRun_testBootstrapV15` in `<Project_Templates>\scratch`. A first run in a folder with minus signs and an old DebugTools folder: `claudeRun_firstRunMinusFolderTemplates` (network). The function template's plot handles: `claudeRun_testFunctionTemplateV11`.
+- Demo: `script_demo_Templates` from the repo root (since bootstrap v1.6 it installs nothing: `dependencies.json` is `[]`; it opens the figure menu). Claude runs it hidden: `matlab -batch "claudeRun_demoTemplates" -sd "<Project_Templates>\scratch"`; a first run from an empty `Utilities`: `claudeRun_firstRunTemplates` (same folder).
+- Tests: each function's `script_test_fcn_Templates_<verbNoun>` (calculatePathLength, demoPanels, demoMenu, demoIcon). Hidden, in `<Project_Templates>\scratch`: `claudeRun_testDemoScriptsTemplates` (the main demo, the figure menu driven by `MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES`); `claudeRun_testPanelDemosTemplates` (every demo, every step); `claudeRun_testDemoPanelsTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoIconTemplates` (the three demo helpers, Functions only on the path); `claudeRun_testBootstrapV16` (bootstrap v1.6: a copy with `[]` and no Installer installs nothing; a copy listing a library installs it, network); `claudeRun_testFunctionTemplateV11` (the example function and its test); `claudeRun_demoPicturesTemplates` (redraws the explanation files' pictures in `Images/`). Older bootstrap tests (`...V13` to `...V15`) check strings of their own versions and no longer apply.
 - Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
 - `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_14, copied in by the installer on 2026-12-14). Never edited here; the installer also copies itself in at each install.
 - `DemoScripts/`: demo scripts (`script_demo_Templates_<topic>.m`), run by the demo's menu; no test pairs. Purpose and rules: `Documents/Documentation_Templates_DemoScripts.md`.
-- `dependencies.json` (root): the repo's direct dependencies; `[]` here (read since bootstrap v1.3).
+- `dependencies.json` (root): the repo's direct dependencies; `[]` here, so since bootstrap v1.6 nothing is installed and there is no `Utilities/` (the release check installs DebugTools on demand). A repo with libraries: `Documents/Documentation_Templates_Dependencies.md`.
+- `Functions/fcn_Templates_demoPanels.m`, `_demoMenu.m`, `_demoIcon.m`: the demo navigator, menu and icons (template v1.6); copied into other repos renamed `fcn_<Repo>_...`. Rules: `Documents/Documentation_Templates_DemoScripts.md`; one `Documentation_Templates_DemoExplanation_<topic>.md` per demo.
 - `Documents/ExampleTemplatePowerpoint.pptx`, `Documents/Documentation_Templates_template.md`: templates for slides and design docs.
 - `Images/`: README images (`README_IMAGES.md` only for now).
 
 ## Single sources ("one list in one place")
-- The IVSG BOOTSTRAP block: `script_demo_Templates.m`, from its BEGIN line to its END line (now v1.4). Every repo copies it verbatim; it is changed only here, as a new version, with the version in its BEGIN/END lines, the demo's history and README "Release notes".
+- The IVSG BOOTSTRAP block: `script_demo_Templates.m`, from its BEGIN line to its END line (now v1.6). Every repo copies it verbatim; it is changed only here, as a new version, with the version in its BEGIN/END lines, the demo's history and README "Release notes".
 - A repo's own settings: the demo's two "EDIT HERE" sections. Its dependencies: `dependencies.json`.
 - Template versions: the `IVSG template: <kind> vX.Y (date)` line in each template file.
 

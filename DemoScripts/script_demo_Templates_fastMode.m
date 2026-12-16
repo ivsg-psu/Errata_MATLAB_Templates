@@ -7,15 +7,20 @@
 % this repo's folders on the path), then either choose this demo from its
 % menu, or type:
 %       script_demo_Templates_fastMode
+% To open it at a chosen panel (as an explanation file may ask), set
+% demoStartPanel first:
+%       demoStartPanel = 3; script_demo_Templates_fastMode
 %
-% It shows its work in one figure, whose title narrates each step; it
-% prints nothing to the Command Window. The last step waits for a key
-% press in the figure, or for the figure to be closed.
+% It shows its work as panels in one figure, played by
+% fcn_Templates_demoPanels: the text at the top narrates each panel, and
+% the buttons along the bottom go back and forward, pause, and change
+% speed. It prints nothing to the Command Window. It ends when the reader
+% presses Close (or q, or Escape) or closes the figure.
 %
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v1.0 (2026-12-06)
+% IVSG template: demo script v2.0 (2026-12-16)
 
 % REVISION HISTORY:
 %
@@ -34,6 +39,14 @@
 % - A key press or click at the end closes the figure, and the last line
 %   % of the title says so (PlotRoad's request W019; under matlab -batch
 %   % or a hidden figure, unchanged)
+%
+% 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Demo script v2.0: the demo is a list of panels played by
+%   % fcn_Templates_demoPanels (VertexSkeleton's request W026, Templates
+%   % W034): the timing is done first, then each panel redraws the scene
+%   % from scratch up to its step; demoStartPanel opens it at a chosen
+%   % panel. The helper functions openDemoFigure, narrate and waitForUser
+%   % are gone.
 
 % TO-DO:
 %
@@ -42,18 +55,19 @@
 
 
 %% Settings for this demo
-secondsPerStep = 2; % at least 2 s per step, so each step can be read
+secondsPerStep = 2; % how long each step shows while playing
 numRepeats = 1000;  % calls timed each way
 
 %% Check that this repo is set up
 % Demo scripts use the repo's functions, so the path must be set first.
-if ~exist('fcn_Templates_calculatePathLength','file')
+if ~exist('fcn_Templates_calculatePathLength','file') || ~exist('fcn_Templates_demoPanels','file')
 	error('Run script_demo_Templates first, from the repo root: it puts this repo''s folders on the path.');
 end
 
-%% The goal, in the figure's title
+%% The goal, and the panel to start at
 % The menu sets demoMenuChoice just before it runs this script, so the
-% figure carries the option's number.
+% figure carries the option's number. A reader (or an explanation file)
+% may set demoStartPanel to open the demo at that panel.
 if exist('demoMenuChoice','var')
 	demoLabel = sprintf('Demo %s', demoMenuChoice);
 	clear demoMenuChoice
@@ -61,64 +75,60 @@ else
 	demoLabel = 'Demo';
 end
 goalText = sprintf('%s: fast mode (FigNum=-1) gives the same answer, in less time', demoLabel);
+if exist('demoStartPanel','var')
+	startPanel = demoStartPanel;
+	clear demoStartPanel
+else
+	startPanel = 1;
+end
 
-demoFigure = fcn_INTERNAL_openDemoFigure('script_demo_Templates_fastMode', goalText);
-demoAxes = axes(demoFigure);
-hold(demoAxes,'on');
-grid(demoAxes,'on');
-xlim(demoAxes,[0.4 2.6]);
-xticks(demoAxes,[1 2]);
-xticklabels(demoAxes,{'Input checks on', 'Fast mode (FigNum=-1)'});
-ylabel(demoAxes,'Time per call (microseconds)');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{'Goal: show that FigNum=-1 skips input checks and plotting, and what that saves'}, secondsPerStep);
-
-%% Setup: one path, timed many times each way
+%% The work: the same answer both ways, then each way timed
+% (2000 calls in all take well under 2 seconds)
 pathXY = [0 0; 3 4; 3 8; 0 8];
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Setup: one %.0f-point path; each way is timed over %.0f calls', size(pathXY,1), numRepeats)}, secondsPerStep);
-
-%% Step 1: the same answer both ways
 totalLength = fcn_Templates_calculatePathLength(pathXY);
 totalLengthFast = fcn_Templates_calculatePathLength(pathXY, FigNum=-1);
-text(demoAxes, 0.02, 0.97, sprintf('Same answer both ways: %.1f', totalLengthFast), ...
-	'Units', 'normalized', 'VerticalAlignment', 'top', 'HorizontalAlignment', 'left', ...
-	'BackgroundColor', 'w', 'EdgeColor', 'k');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 1: checks on gives %.1f, fast mode gives %.1f: the same length', totalLength, totalLengthFast)}, secondsPerStep);
 
-%% Step 2: time with input checks on
 tic;
 for ith_repeat = 1:numRepeats
 	fcn_Templates_calculatePathLength(pathXY);
 end
 microsecondsChecked = toc/numRepeats*1e6;
-bar(demoAxes, 1, microsecondsChecked, 0.5, 'FaceColor', [0.2 0.4 0.8], 'DisplayName', 'Input checks on');
-text(demoAxes, 1, microsecondsChecked, sprintf('%.1f', microsecondsChecked), ...
-	'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'center');
-ylim(demoAxes, [0 1.3*microsecondsChecked]);
-legend(demoAxes, 'Location', 'northeast');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 2: with input checks on, one call takes %.1f microseconds', microsecondsChecked)}, secondsPerStep);
 
-%% Step 3: time in fast mode
 tic;
 for ith_repeat = 1:numRepeats
 	fcn_Templates_calculatePathLength(pathXY, FigNum=-1);
 end
 microsecondsFast = toc/numRepeats*1e6;
-bar(demoAxes, 2, microsecondsFast, 0.5, 'FaceColor', [0.2 0.7 0.3], 'DisplayName', 'Fast mode (FigNum=-1)');
-text(demoAxes, 2, microsecondsFast, sprintf('%.1f', microsecondsFast), ...
-	'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'center');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 3: in fast mode, one call takes %.1f microseconds', microsecondsFast)}, secondsPerStep);
 
-%% Summary, then wait for the user
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Summary: fast mode was %.0f times faster here, with the same answer.', microsecondsChecked/microsecondsFast); ...
+% What the drawing function needs, in one structure
+sceneData.NumPoints = size(pathXY,1);
+sceneData.NumRepeats = numRepeats;
+sceneData.TotalLengthFast = totalLengthFast;
+sceneData.MicrosecondsChecked = microsecondsChecked;
+sceneData.MicrosecondsFast = microsecondsFast;
+
+%% The panels: one per step of the story
+% Each panel's drawing function draws the whole scene up to that panel
+% (its "stage"), from scratch, so any panel can be shown again.
+drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sceneData, stage);
+panels = [ ...
+	fcn_INTERNAL_makePanel({'Goal: show that FigNum=-1 skips input checks and plotting, and what that saves'}, ...
+	1, secondsPerStep, drawStage(1)); ...
+	fcn_INTERNAL_makePanel({sprintf('Setup: one %.0f-point path; each way is timed over %.0f calls', size(pathXY,1), numRepeats)}, ...
+	1, secondsPerStep, drawStage(2)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 1: checks on gives %.1f, fast mode gives %.1f: the same length', totalLength, totalLengthFast)}, ...
+	1, secondsPerStep, drawStage(3)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 2: with input checks on, one call takes %.1f microseconds', microsecondsChecked)}, ...
+	1, secondsPerStep, drawStage(4)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 3: in fast mode, one call takes %.1f microseconds', microsecondsFast)}, ...
+	1, secondsPerStep, drawStage(5)); ...
+	fcn_INTERNAL_makePanel({sprintf('Summary: fast mode was %.0f times faster here, with the same answer.', microsecondsChecked/microsecondsFast); ...
 	'Notice: use FigNum=-1 inside loops, once the inputs are known to be good.'; ...
-	'Press any key or click in this figure to end the demo and close the figure.'}, 0);
-fcn_INTERNAL_waitForUser(demoFigure);
+	['Press the ' char(215) ' button (or q) to end the demo; the arrow keys step back and forward through it.']}, ...
+	1, secondsPerStep, drawStage(5))];
+
+%% Play the panels
+fcn_Templates_demoPanels(panels, Goal=goalText, FigureTag='script_demo_Templates_fastMode', StartPanel=startPanel);
 
 
 %% Functions follow
@@ -133,49 +143,58 @@ fcn_INTERNAL_waitForUser(demoFigure);
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%% fcn_INTERNAL_openDemoFigure
-function demoFigure = fcn_INTERNAL_openDemoFigure(figureTag, figureName)
-% One figure per demo: reuse this demo's figure if it is still open
-demoFigure = findobj(groot, 'Type', 'figure', 'Tag', figureTag);
-if isempty(demoFigure)
-	demoFigure = figure('Tag', figureTag);
-else
-	demoFigure = demoFigure(1);
-	clf(demoFigure);
-	if strcmp(demoFigure.Visible, 'on')
-		figure(demoFigure); % bring it to the front
-	end
-end
-set(demoFigure, 'Name', figureName, 'NumberTitle', 'off');
-end % Ends fcn_INTERNAL_openDemoFigure
+%% fcn_INTERNAL_makePanel
+function panel = fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)
+% One panel, with the fields fcn_Templates_demoPanels reads
+panel.Lines = lines;
+panel.Nsteps = numSteps;
+panel.Seconds = secondsPerStep;
+panel.DrawFcn = drawFunction;
+end % Ends fcn_INTERNAL_makePanel
 
-%% fcn_INTERNAL_narrate
-function fcn_INTERNAL_narrate(demoAxes, goalText, stepLines, secondsToShow)
-% The title narrates: the goal on top, then this step's lines. Then a
-% pause, so the step can be read before the next one changes the figure.
-title(demoAxes, [{goalText}; stepLines(:)], 'Interpreter', 'none');
-drawnow;
-pause(secondsToShow);
-end % Ends fcn_INTERNAL_narrate
+%% fcn_INTERNAL_drawScene
+function stepLines = fcn_INTERNAL_drawScene(demoAxes, sceneData, stage)
+% Draws the scene up to a stage (1 the empty chart, 2 the setup, 3 the
+% same answer both ways, 4 the bar for checks on, 5 the bar for fast
+% mode) into cleared axes.
+stepLines = {};
+grid(demoAxes,'on');
+xlim(demoAxes,[0.4 2.6]);
+xticks(demoAxes,[1 2]);
+xticklabels(demoAxes,{'Input checks on', 'Fast mode (FigNum=-1)'});
+ylabel(demoAxes,'Time per call (microseconds)');
+ylim(demoAxes, [0 1.3*sceneData.MicrosecondsChecked]);
 
-%% fcn_INTERNAL_waitForUser
-function fcn_INTERNAL_waitForUser(demoFigure)
-% Keeps the result on screen until a key press in the figure, a click, or
-% the figure is closed; a key press or click then closes the figure, so
-% the demo ends cleanly. With no one to press a key (matlab -batch, or a
-% hidden figure), waits 5 s instead and leaves the figure open, so a test
-% can check it.
-if batchStartupOptionUsed || strcmp(demoFigure.Visible, 'off')
-	pause(5);
-	return
+% Stage 2: the setup, in a box at the top right
+if stage >= 2
+	text(demoAxes, 0.98, 0.97, {sprintf('Path: %.0f points', sceneData.NumPoints); ...
+		sprintf('%.0f calls each way', sceneData.NumRepeats)}, ...
+		'Units', 'normalized', 'VerticalAlignment', 'top', 'HorizontalAlignment', 'right', ...
+		'BackgroundColor', 'w', 'EdgeColor', [0.5 0.5 0.5]);
 end
-set(groot, 'CurrentFigure', demoFigure); % waitforbuttonpress watches this figure
-try
-	waitforbuttonpress;
-catch
-	% The figure was closed: that also ends the demo
+
+% Stage 3: the same answer both ways
+if stage >= 3
+	text(demoAxes, 0.02, 0.97, sprintf('Same answer both ways: %.1f', sceneData.TotalLengthFast), ...
+		'Units', 'normalized', 'VerticalAlignment', 'top', 'HorizontalAlignment', 'left', ...
+		'BackgroundColor', 'w', 'EdgeColor', 'k');
 end
-if ishghandle(demoFigure)
-	close(demoFigure); % a key press or click ends the demo and closes its figure
+
+% Stage 4: time per call with input checks on
+if stage >= 4
+	bar(demoAxes, 1, sceneData.MicrosecondsChecked, 0.5, 'FaceColor', [0.2 0.4 0.8], 'DisplayName', 'Input checks on');
+	text(demoAxes, 1, sceneData.MicrosecondsChecked, sprintf('%.1f', sceneData.MicrosecondsChecked), ...
+		'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'center');
 end
-end % Ends fcn_INTERNAL_waitForUser
+
+% Stage 5: time per call in fast mode
+if stage >= 5
+	bar(demoAxes, 2, sceneData.MicrosecondsFast, 0.5, 'FaceColor', [0.2 0.7 0.3], 'DisplayName', 'Fast mode (FigNum=-1)');
+	text(demoAxes, 2, sceneData.MicrosecondsFast, sprintf('%.1f', sceneData.MicrosecondsFast), ...
+		'VerticalAlignment', 'bottom', 'HorizontalAlignment', 'center');
+end
+
+if stage >= 4
+	legend(demoAxes); % fcn_Templates_demoPanels places it under the plot, centered (Sean, T003, Q057 A)
+end
+end % Ends fcn_INTERNAL_drawScene
