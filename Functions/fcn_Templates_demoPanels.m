@@ -78,6 +78,21 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %                    shown again. Put each tile on "hold on" before
 %                    plotting into it: a plot into axes without hold
 %                    resets them, Tag included, and the tile then stays.
+%         Marks    - (optional field) the steps of this panel worth jumping
+%                    to, as step numbers (for example the frames of a
+%                    continuous animation where something changes). Each
+%                    shows on the progress bar as a blue tick with a small
+%                    triangle above it, and a click within 8 pixels of one
+%                    lands exactly on it. [] or a missing field for none.
+%                    A panel whose steps sit closer than 5 pixels apart on
+%                    the bar shows no dot per step, so a long animation's
+%                    bar reads as one smooth bar.
+%                    While playing, the time spent drawing a step counts
+%                    toward its Seconds. For a smooth animation keep each
+%                    frame quick: a legend costs about 60 ms to build
+%                    (measured, hidden), so an animation's frames are
+%                    best drawn without one (label things in the plot,
+%                    and give the legend in a still panel before it).
 %
 %     (OPTIONAL INPUTS, given as Name=Value pairs)
 %
@@ -201,6 +216,14 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %   % 'none', so MATLAB does not move the plot): the plot no longer jumps
 %   % when the first legend appears, and stays centered (Sean, T003, 04:39;
 %   % Q057 A)
+% - An optional Marks field per panel: steps worth jumping to, shown as
+%   % blue ticks on the progress bar; a click near one lands on it. The
+%   % per-step dots are left out when closer than 5 pixels apart, so a
+%   % continuous animation's bar is one smooth bar (Sean, 2026-12-16
+%   % 12:38, the continuous-animation example; Templates W041)
+% - While playing, the time spent drawing a step counts toward its
+%   % Seconds, so an animation keeps its pace as long as drawing is
+%   % quicker than Seconds (W041)
 
 % TO-DO:
 %
@@ -291,6 +314,11 @@ if 0==flag_max_speed
             if ~isa(thisPanel.DrawFcn,'function_handle')
                 error('Templates:demoPanels:badPanels','panels(%.0f).DrawFcn must be a function handle.', ith_panel);
             end
+            if isfield(thisPanel,'Marks') && ~isempty(thisPanel.Marks)
+                if ~isnumeric(thisPanel.Marks) || any(thisPanel.Marks<1) || any(thisPanel.Marks>thisPanel.Nsteps) || any(thisPanel.Marks~=round(thisPanel.Marks))
+                    error('Templates:demoPanels:badPanels','panels(%.0f).Marks must be step numbers from 1 to %.0f (its Nsteps).', ith_panel, thisPanel.Nsteps);
+                end
+            end
         end
 
         % Check the options
@@ -373,6 +401,7 @@ if isequal(options.PlaySpeed, 1) && isappdata(groot, 'demoPanelsSessionSpeed')
     state.PlaySpeed = getappdata(groot, 'demoPanelsSessionSpeed');
 end
 state.ChangeCount = 0; % goes up whenever a button moves the reader
+state.RenderedAt = []; % when the step shown was drawn (tic), set by fcn_INTERNAL_render
 setappdata(demoFigure, 'demoPanelsState', state);
 set(demoFigure, 'WindowKeyPressFcn', @(figureHandle, keyEvent) fcn_INTERNAL_keyPressed(figureHandle, keyEvent));
 set(demoFigure, 'SizeChangedFcn', @(figureHandle, ~) fcn_INTERNAL_layout(figureHandle));
@@ -387,8 +416,15 @@ while ishghandle(demoFigure)
     if state.IsPlaying
         % Show this step for its time, then move on, unless a button
         % moved the reader meanwhile (then the button has drawn already)
+        % The time spent drawing this step counts toward its time, so a
+        % fast animation keeps its pace (Seconds is then the time from
+        % one frame to the next, as long as drawing takes less)
         countBefore = state.ChangeCount;
-        pause(fcn_INTERNAL_secondsOf(state.Panels(state.Panel), state.Step)/state.PlaySpeed);
+        secondsLeft = fcn_INTERNAL_secondsOf(state.Panels(state.Panel), state.Step)/state.PlaySpeed;
+        if isfield(state, 'RenderedAt') && ~isempty(state.RenderedAt)
+            secondsLeft = secondsLeft - toc(state.RenderedAt);
+        end
+        pause(max(secondsLeft, 0));
         if ~ishghandle(demoFigure)
             break
         end
@@ -646,16 +682,32 @@ for ith_tick = 1:numel(panelEnds)
     end
     line(progressAxes, panelEnds(ith_tick)*[1 1], [0.08 0.92], 'Color', tickColor, 'LineWidth', 2, 'PickableParts', 'none');
 end
-stepCenters = (1:numStepsTotal) - 0.5;
-isPlayed = (1:numStepsTotal) <= currentStep;
-line(progressAxes, stepCenters(isPlayed), 0.5*ones(1,sum(isPlayed)), 'LineStyle', 'none', 'Marker', 'o', ...
-    'MarkerSize', 4, 'MarkerFaceColor', [0 0 0], 'MarkerEdgeColor', [0 0 0], 'PickableParts', 'none');
-if any(~isPlayed)
-    line(progressAxes, stepCenters(~isPlayed), 0.5*ones(1,sum(~isPlayed)), 'LineStyle', 'none', 'Marker', 'o', ...
-        'MarkerSize', 4, 'MarkerFaceColor', midGrey, 'MarkerEdgeColor', midGrey, 'PickableParts', 'none');
+% A dot per step, unless the steps sit closer than 5 pixels apart (a long
+% animation): then the bar's darker part alone shows how far it has played
+axesPixels = getpixelposition(progressAxes);
+pixelsPerStep = axesPixels(3)/numStepsTotal;
+if pixelsPerStep >= 5
+    stepCenters = (1:numStepsTotal) - 0.5;
+    isPlayed = (1:numStepsTotal) <= currentStep;
+    line(progressAxes, stepCenters(isPlayed), 0.5*ones(1,sum(isPlayed)), 'LineStyle', 'none', 'Marker', 'o', ...
+        'MarkerSize', 4, 'MarkerFaceColor', [0 0 0], 'MarkerEdgeColor', [0 0 0], 'PickableParts', 'none');
+    if any(~isPlayed)
+        line(progressAxes, stepCenters(~isPlayed), 0.5*ones(1,sum(~isPlayed)), 'LineStyle', 'none', 'Marker', 'o', ...
+            'MarkerSize', 4, 'MarkerFaceColor', midGrey, 'MarkerEdgeColor', midGrey, 'PickableParts', 'none');
+    end
+end
+% The marks (a panel's Marks field): a blue tick through the bar with a
+% small triangle above it, at each step worth jumping to. A click near one
+% lands on it (fcn_INTERNAL_jumpToStep).
+markSteps = fcn_INTERNAL_markSteps(state.Panels);
+markBlue = [0.05 0.27 0.49];
+for ith_mark = 1:numel(markSteps)
+    line(progressAxes, (markSteps(ith_mark)-0.5)*[1 1], [0.05 0.95], 'Color', markBlue, 'LineWidth', 2, ...
+        'Tag', 'demoPanels_progressMark', 'PickableParts', 'none', 'Clipping', 'off');
+    line(progressAxes, markSteps(ith_mark)-0.5, 1.12, 'LineStyle', 'none', 'Marker', 'v', 'MarkerSize', 5, ...
+        'MarkerFaceColor', markBlue, 'MarkerEdgeColor', markBlue, 'PickableParts', 'none', 'Clipping', 'off');
 end
 % The marker: a clear box, 16 pixels square, on the current step's dot
-axesPixels = getpixelposition(progressAxes);
 boxHalfWidth = 8*numStepsTotal/max(axesPixels(3),1);
 rectangle(progressAxes, 'Position', [currentStep-0.5-boxHalfWidth 0.03 2*boxHalfWidth 0.94], ...
     'FaceColor', 'none', 'EdgeColor', darkGrey, 'LineWidth', 1.5, 'Tag', 'demoPanels_progressMarker', 'PickableParts', 'none');
@@ -673,10 +725,21 @@ end % Ends fcn_INTERNAL_progressClicked
 %% fcn_INTERNAL_jumpToStep
 function fcn_INTERNAL_jumpToStep(demoFigure, clickedX)
 % Moves to the step nearest x on the progress bar, pausing, as a step
-% button does
+% button does. A click within 8 pixels of a mark lands exactly on the
+% mark, so a reader can hit one in a long animation without aiming for a
+% single frame.
 state = getappdata(demoFigure, 'demoPanelsState');
 stepCounts = [state.Panels.Nsteps];
 stepNumber = min(max(ceil(clickedX), 1), sum(stepCounts));
+markSteps = fcn_INTERNAL_markSteps(state.Panels);
+if ~isempty(markSteps)
+    axesPixels = getpixelposition(state.ProgressAxes);
+    snapDistance = 8*sum(stepCounts)/max(axesPixels(3),1); % 8 pixels, in steps
+    [nearestDistance, nearestMark] = min(abs((markSteps - 0.5) - clickedX));
+    if nearestDistance <= snapDistance
+        stepNumber = markSteps(nearestMark);
+    end
+end
 panelEnds = cumsum(stepCounts);
 state.Panel = find(stepNumber <= panelEnds, 1, 'first');
 state.Step = stepNumber - (panelEnds(state.Panel) - stepCounts(state.Panel));
@@ -686,6 +749,22 @@ setappdata(demoFigure, 'demoPanelsState', state);
 fcn_INTERNAL_render(demoFigure);
 uiresume(demoFigure);
 end % Ends fcn_INTERNAL_jumpToStep
+
+%% fcn_INTERNAL_markSteps
+function markSteps = fcn_INTERNAL_markSteps(panels)
+% Every panel's Marks, counted as steps of the whole demo (step k of the
+% whole demo sits at x = k - 0.5 on the progress bar), in order
+markSteps = zeros(1,0);
+if ~isfield(panels, 'Marks')
+    return
+end
+stepsBefore = 0;
+for ith_panel = 1:numel(panels)
+    thesePanelMarks = panels(ith_panel).Marks;
+    markSteps = [markSteps, stepsBefore + thesePanelMarks(:)']; %#ok<AGROW>
+    stepsBefore = stepsBefore + panels(ith_panel).Nsteps;
+end
+end % Ends fcn_INTERNAL_markSteps
 
 %% fcn_INTERNAL_act
 function fcn_INTERNAL_act(demoFigure, action)
@@ -839,6 +918,8 @@ function fcn_INTERNAL_render(demoFigure)
 % axes, calls the panel's drawing function, then writes the goal, the
 % narration and the label, and sets the Play button's text
 state = getappdata(demoFigure, 'demoPanelsState');
+state.RenderedAt = tic; % the playing loop counts the drawing time toward the step's time
+setappdata(demoFigure, 'demoPanelsState', state);
 demoAxes = state.Axes;
 % Tiles an earlier step made go, and the main axes come back
 delete(findall(demoFigure, 'Type', 'axes', 'Tag', 'demoPanels_tile'));

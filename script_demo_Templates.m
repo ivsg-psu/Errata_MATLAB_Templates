@@ -55,7 +55,8 @@
 % - Template v1.6 (bootstrap v1.6, main demo v1.7, demo script v2.0,
 %   % function v1.2): demos as panels with a figure menu, no DebugTools
 %   % when dependencies.json is empty; see README.md, "Release notes",
-%   % release Templates_2026_12_16
+%   % release Templates_2026_12_16; demo 7, a continuous animation with
+%   % marks to jump to (W041)
 
 % TO-DO:
 %
@@ -203,6 +204,7 @@ demoList = {
 	'script_demo_Templates_resamplePath', 'Resample a path to evenly spaced points',  'about 10 s';
 	'script_demo_Templates_smoothSignal', 'Smooth a noisy signal with a moving average', 'about 15 s';
 	'script_demo_Templates_closestPoint', 'Find the point on a path closest to a given point', 'about 15 s';
+	'script_demo_Templates_slidingWindow', 'Slide along a changing sine wave, and jump to its changes', 'about 20 s';
 	};
 
 if flagShowDemoMenu

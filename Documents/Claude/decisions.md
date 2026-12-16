@@ -166,3 +166,14 @@ Choices made in the unattended run with no answer from Sean:
 3. The worked example of a repo with libraries lists DebugTools itself (as Sean's Q063 A said); it works (installed once), but the start-up line names it twice, so the document says real repos never list it.
 4. The release check was run by Claude (all checks PASSED), so Sean's morning steps are only the merge and the release. To pass it: the menu test's sections each make their own test demos (the check runs each section as a separate test), and the code no longer names VertexSkeleton's original function as text (the check read it as a missing dependency).
 Affects: W036, W040; script_test_fcn_Templates_demoMenu.m; Q067.
+
+## D032 · 2026-12-16 12:38-13:01 ET · Sean Brennan asked; Claude chose the design (Sean may reverse at T004)
+Sean, 12:38: "they have a demonstration that is animating something continuously in time. So the notion of steps is very unclear. During the animation process, there are definitely step locations that make sense to jump to and start the simulation from. [...] On the playback panel, where the slider is, at each of these vertical bar points, we can have that be a clickable location. But otherwise, in this second section, the animation plays smoothly. [...] The goal of this test is to show that there is an example that allows users to have continuous animations in time and yet still click into the animations for the user to either label or to jump to specific locations. [...] please go ahead and build it end to end."
+Claude's design choices:
+1. A continuous animation stays one panel with one step per frame (play, pause, speed and step buttons unchanged); the frames worth jumping to are a new optional panel field, `Marks`, drawn as blue ticks on the progress bar. A click within 8 pixels of a tick lands exactly on it, paused.
+2. The progress bar draws no dot per step when they would sit closer than 5 pixels apart, so a long animation's bar is one smooth bar.
+3. While playing, drawing time counts toward a step's Seconds (measured: the 181-frame animation took 37 s for 9 s of Seconds before this and the next point, 11 s after).
+4. No legend in an animation's frames: building one costs about 60 ms (hidden run), several times the rest of a frame. A cache of the legend's placement was tried and reverted: it saved only about 11 ms, since any first read of a new legend builds it.
+5. The example signal changes amplitude only where the wave crosses zero (whole half-cycles per segment; segment 3 at 0.75 Hz rather than 0.6), after two amplitude-ramp attempts left visible kinks.
+6. The step buttons still move one frame in an animation (not mark to mark).
+Affects: W041; fcn_Templates_demoPanels.m (Marks, pacing), its test (TEST 20014); DemoScripts/script_demo_Templates_slidingWindow.m; Documentation_Templates_DemoScripts.md rule 10; T004.

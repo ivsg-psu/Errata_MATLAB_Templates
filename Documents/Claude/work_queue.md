@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-14)
-Next IDs: Q068 · S001 · W041 · D032 · T004 · B001 · L012 · R001
+Next IDs: Q068 · S001 · W042 · D033 · T005 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,9 +12,25 @@ Next IDs: Q068 · S001 · W041 · D032 · T004 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-16 05:19*
+*As of: 2026-12-16 13:01*
 
-### #1 Templates_2026_12_16 (template v1.6) is released
+### #1 The template shows a continuous animation a reader can jump into
+*Sean asked 12:38 for an exemplar (another repo animates continuously in time). Built and tested hidden on `claude/2026-12-16-demo-panels`: the navigator's optional `Marks` field (blue ticks on the progress bar; a click near one lands on it), drawing time counted toward Seconds, and `script_demo_Templates_slidingWindow` (menu option 7) with its explanation file and three pictures (D032). Left: Sean's look on screen (T004), then it goes out in the same merge and release as #2.*
+- **Status:** Now
+- **Goal:** G1
+- **What:** Sean runs demo 7 on screen and judges the slide's smoothness and the marks.
+- **Why:** hidden runs measure timing (the animation: 11 s for 9 s of Seconds) but cannot show how smooth it looks, nor whether the ticks are easy to see and hit.
+- **How:** T004 (Tests to run, below).
+- **Then:** fixes if any; then #2's merge and release carry it.
+- **Next by:** Sean
+- **Next:** run T004.
+- **Sean's part:** Light: about 3 min.
+- **Duration:** Sean 3 min
+- **Can start:** now
+- **As of:** 2026-12-16 13:01
+- **ID:** W041
+
+### #2 Templates_2026_12_16 (template v1.6) is released
 *Tonight's work is built, tested hidden and committed on `claude/2026-12-16-demo-panels`: demos as panels with the figure menu (W034, approved on screen, T003), the image rule (W035), bootstrap v1.6 and function template v1.2 (W036), release notes in the README. Left: Sean's merge and release.*
 - **Status:** Now
 - **Goal:** G1
@@ -30,7 +46,7 @@ Next IDs: Q068 · S001 · W041 · D032 · T004 · B001 · L012 · R001
 - **As of:** 2026-12-16 05:19
 - **ID:** W040
 
-### #2 DebugTools knows Templates took the navigator, and Sean's deprecation plan
+### #3 DebugTools knows Templates took the navigator, and Sean's deprecation plan
 *Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
@@ -47,7 +63,7 @@ Next IDs: Q068 · S001 · W041 · D032 · T004 · B001 · L012 · R001
 - **As of:** 2026-12-16 00:20
 - **ID:** W037
 
-### #3 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
+### #4 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
 *Request REQ_Templates_W039 sent to DebugTools 05:18 (Q066): an empty list installs nothing, fallbacks without DebugTools, the release check installs it on demand.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
@@ -64,7 +80,7 @@ Next IDs: Q068 · S001 · W041 · D032 · T004 · B001 · L012 · R001
 - **As of:** 2026-12-16 05:19
 - **ID:** W039
 
-### #4 The kit's two template skills describe template v1.6
+### #5 The kit's two template skills describe template v1.6
 *Request REQ_Templates_W038 sent to the kit 05:18 (Q066): skills `matlab-ivsg-style` and `repo-migration` should describe v1.6 (panels, figure menu, no DebugTools for [], native checks, image naming).*
 - **Status:** Blocked
 - **Goal:** G1
@@ -94,6 +110,7 @@ Next IDs: Q068 · S001 · W041 · D032 · T004 · B001 · L012 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
+- T004 (W041, 2026-12-16 13:01): the continuous-animation demo on screen. Setup, in MATLAB from the repo root: `script_demo_Templates`, then choose demo 7 ("Slide along a changing sine wave..."). Judge: (a) does the window slide smoothly, at a pace that reads well at 1.0x; (b) are the four blue ticks on the progress bar easy to see and to click, and does a click land with the change in the middle; (c) does Play go on smoothly from a tick. Answer pass, or what to change.
 - (T003 passed 2026-12-16 04:21 after its rounds of changes: Sean 04:00 "Demo menu overall ran well. That was only issue seen on that run"; 04:21, the strip with room above Play: "Much better." Results go to the DemoScripts design file's Change log.)
 - (T001, T002 passed 2026-12-08 04:40)
 

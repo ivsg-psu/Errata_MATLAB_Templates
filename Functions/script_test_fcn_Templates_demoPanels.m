@@ -18,6 +18,8 @@
 % - the buttons show standard symbols, in Sean's order, with hover text;
 %   % the speed shows between slower and faster (TEST 20001, 20003, 20008;
 %   % Sean, T003)
+% - TEST 20014: marks on the progress bar in a long animation, and a click
+%   % near one lands on it (Templates W041)
 
 % TO-DO:
 %
@@ -555,6 +557,49 @@ legendBox = get(findobj(demoFigure, 'Type', 'legend'), 'Position');
 assert(legendBox(2) + legendBox(4) < boxWithLegend(2), 'the legend is not below the plot box');
 assert(abs(legendBox(1) + legendBox(3)/2 - 0.5) < 0.01, 'the legend is not centered');
 assert(strcmp(get(findobj(demoFigure, 'Type', 'legend'), 'Orientation'), 'horizontal'));
+
+% Make sure plot opened up
+assert(~isempty(findobj(demoFigure,'Type','axes')));
+
+%% TEST case: Marks in a long animation show on the bar, and a click near one lands on it
+figNum = 20014;
+titleString = sprintf('TEST case: Marks in a long animation show on the bar, and a click near one lands on it');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+% Panel 1 is one still step; panel 2 a 200-frame animation with marks at
+% frames 40, 100 and 160 (steps 41, 101 and 161 of the whole demo)
+panels = struct('Lines', {{'A still'}, {'A long animation'}}, 'Nsteps', {1, 200}, 'Seconds', {0.5, 0.02}, ...
+    'DrawFcn', {@(axesHandle, stepIndex) fcn_INTERNAL_drawSquare(axesHandle, 0), ...
+    @(axesHandle, stepIndex) fcn_INTERNAL_drawSquare(axesHandle, 0.002*stepIndex)}, ...
+    'Marks', {[], [40 100 160]});
+demoFigure = fcn_Templates_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+progressAxes = findall(demoFigure,'Tag','demoPanels_progress');
+% Three marks, at x = step - 0.5
+markLines = findall(progressAxes,'Tag','demoPanels_progressMark');
+markXs = sort(arrayfun(@(markLine) markLine.XData(1), markLines));
+assert(isequal(markXs(:)', [40.5 100.5 160.5]), 'the marks are not at their steps');
+% 201 steps on a bar a few hundred pixels wide: no dot per step
+assert(isempty(findall(progressAxes,'Type','line','Marker','o')), 'a long animation still shows a dot per step');
+% A click 2 steps (a few pixels) from the middle mark lands exactly on it,
+% paused
+clickFcn = get(progressAxes,'ButtonDownFcn');
+clickFcn(progressAxes, struct('IntersectionPoint', [102.4 0.5 0]));
+assert(isequal(fcn_INTERNAL_where(demoFigure), [2 100]), 'a click near a mark did not land on it');
+state = getappdata(demoFigure, 'demoPanelsState');
+assert(~state.IsPlaying);
+% A click far from every mark goes to the step under it, as before
+clickFcn(progressAxes, struct('IntersectionPoint', [130.2 0.5 0]));
+assert(isequal(fcn_INTERNAL_where(demoFigure), [2 130]), 'a click away from the marks did not go to the step under it');
+% Marks outside a panel's steps are an error
+badPanels = panels;
+badPanels(2).Marks = [0 300];
+errorID = '';
+try
+    fcn_Templates_demoPanels(badPanels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+catch thisError
+    errorID = thisError.identifier;
+end
+assert(strcmp(errorID, 'Templates:demoPanels:badPanels'), 'marks outside the steps were not an error');
 
 % Make sure plot opened up
 assert(~isempty(findobj(demoFigure,'Type','axes')));

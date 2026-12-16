@@ -56,6 +56,7 @@ Standard practice for every demo. Sean's rules of 2026-12-06 12:41 still hold (t
 7. **Start anywhere:** a reader, or an explanation file, sets `demoStartPanel` before running the script; the script passes it on and clears it.
 8. **Long steps say so** (Sean, 2026-12-07, via the kit's request W018). Before a step that may take more than about 2 seconds, the demo says what it is doing and about how long (one printed line, since the work comes before the figure); a long loop shows its progress. A waitbar is made with `'Visible','off'` when `usejava('desktop')` is false; dialogs are never used there. The menu says about how long each demo takes (section 5).
 9. **Speed carries over:** a speed set in one demo carries to the next demo run from the same menu; a demo run on its own starts at 1.0x (D029).
+10. **Continuous animations** (something moving smoothly in time, a simulation played back; W041, D032). The animation is one panel with one step per frame, so play, pause, speed and the step buttons work as everywhere else. The frames worth jumping to (an event, a change) go in the panel's `Marks` field: each shows as a blue tick on the progress bar, and a click within 8 pixels of one lands exactly on it, paused. When the steps would sit closer than 5 pixels on the bar, the bar shows no dot per step, just a smooth bar. Keep each frame quick: while playing, the navigator counts drawing time toward `Seconds`, so a frame that draws in less than `Seconds` keeps the pace. **Draw no legend in an animation's frames**: building one costs about 60 ms (hidden run), several times the rest of a frame; label things in the plot and give the legend in a still panel before it. Example: `script_demo_Templates_slidingWindow`.
 
 ## 4. The examples in this repo
 
@@ -67,9 +68,10 @@ Standard practice for every demo. Sean's rules of 2026-12-06 12:41 still hold (t
 | `script_demo_Templates_resamplePath.m` | resampling a path to points evenly spaced along it | goal; setup; s at each point; the new points; the shorter straight gaps; summary | `..._DemoExplanation_resamplePath.md` |
 | `script_demo_Templates_smoothSignal.m` | smoothing a noisy signal with a moving average | goal; setup; measurements; one window; the window sliding (an animation, 21 frames); the error; summary | `..._DemoExplanation_smoothSignal.md` |
 | `script_demo_Templates_closestPoint.m` | the point on a path closest to a given point | goal; setup; each segment's closest point (3 steps); the nearest; its distance along the path; summary | `..._DemoExplanation_closestPoint.md` |
+| `script_demo_Templates_slidingWindow.m` | a continuous animation a reader can jump into (rule 10) | setup: the whole signal; a window sliding along it (181 frames, 4 marks); summary: amplitude and frequency over time | `..._DemoExplanation_slidingWindow.md` |
 
 The local functions every example has, copied as they are into a new demo:
-- `fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)`: one panel, with the fields the navigator reads (`Lines`, `Nsteps`, `Seconds`, `DrawFcn`).
+- `fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)`: one panel, with the fields the navigator reads (`Lines`, `Nsteps`, `Seconds`, `DrawFcn`). A demo with marks adds a fifth input, `markSteps`, for the optional `Marks` field (slidingWindow).
 - `fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex)`: the demo's own drawing, up to a stage, into cleared axes; returns `stepLines`.
 - In the path demos, `fcn_INTERNAL_labelPoints(demoAxes, pathXY)`: point names outside each corner, so no name sits on the path line.
 
@@ -138,6 +140,7 @@ Run with `matlab -batch "<script>" -noFigureWindows -sd "<Project_Templates>\scr
   - 04:24 legends moved outside the axes; the speed carries between menu demos (Q056 A). 04:39-04:40 the plot jumped when the first legend appeared, and sat off to the left: the plot box is now centered and fixed, the legend under it (Q057 A). 04:47 "Works great."
   - Result: T003 passed.
 - 2026-12-16, Claude (unattended, D030): this file rewritten to match the approved code: sections 2 to 7 updated or new (the explanation file, section 6; Claude's hidden checks, section 7).
+- 2026-12-16 12:38, Sean Brennan (W041, D032): another repo has a demo that animates continuously in time, where steps mean little but some moments are worth jumping to. Asked for an exemplar: a sine wave whose amplitude and frequency change at a few moments, a window sliding smoothly along it, the changes clickable on the progress bar, then amplitude and frequency against time. Claude added the panel field `Marks` to the navigator (blue ticks; a click near one lands on it; no per-step dots when they would crowd), counted drawing time toward `Seconds`, and wrote `script_demo_Templates_slidingWindow` with its explanation file. Rule 10 of section 3 is new. Measured on the way (hidden): a frame with a legend took about 95 ms to draw, without one about 45 ms; the 181-frame animation played in 11 s against 9 s of `Seconds` (it took 37 s before).
 
 ## Sources
 
