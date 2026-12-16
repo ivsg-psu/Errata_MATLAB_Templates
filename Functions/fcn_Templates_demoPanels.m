@@ -16,11 +16,14 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 % so copies in two repos never shadow each other on the path.
 %
 % The demo starts playing: it moves on by itself, showing each step for
-% the time the panel asks for. The buttons, left to right:
-%  |<< panel| |< step| |slower| |Play / Pause| |faster| |step >| |panel >>| |Close|
-% Any click on an arrow pauses the playing; Play goes on from where the
-% reader is. Slower and faster change the playing speed (x0.25 to x4,
-% shown beside the buttons) without pausing. Close (or the q or Escape
+% the time the panel asks for. The buttons, left to right, show standard
+% media symbols (hovering over one shows its words):
+%   back one panel, back one step, Play / Pause (framed, the main
+%   button), forward one step, forward one panel, slower, the speed
+%   (1.0x), faster, Close
+% Any click on a step or panel button pauses the playing; Play goes on
+% from where the reader is. Slower and faster change the playing speed
+% (0.25x to 4x, shown between them) without pausing. Close (or the q or Escape
 % key) closes the figure and ends the demo. The keyboard does the rest
 % too: left and right arrows step, up and down arrows (or page up and
 % page down) change panel, the space bar plays or pauses, minus and plus
@@ -108,6 +111,7 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %      'demoPanels_previousPanel', 'demoPanels_previousStep',
 %      'demoPanels_slower', 'demoPanels_play', 'demoPanels_faster',
 %      'demoPanels_nextStep', 'demoPanels_nextPanel', 'demoPanels_close',
+%      the speed between slower and faster the Tag 'demoPanels_speed',
 %      the panel-and-step text beside them the Tag 'demoPanels_label',
 %      and the two text boxes at the top (annotations, found with
 %      findall) the Tags 'demoPanels_goal' and 'demoPanels_narration', so
@@ -156,6 +160,14 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 % - Play / Pause, the main button, sits in a frame with a thick dark-blue
 %   % border, is slightly taller, and has bold text (Sean, T003, 01:20:
 %   % "This is the main button in the demo, but that is not clear")
+% - The buttons show standard media symbols, in the order Sean set (back
+%   % one panel, back one step, Play / Pause, forward one step, forward
+%   % one panel, slower, the speed, faster, Close), with their words in
+%   % the hover text, for readers whose first language is not English
+%   % (Sean, T003, 01:27). The speed shows between slower and faster
+%   % ("1.0x"), no longer in the label. The step buttons' symbols are
+%   % plainly smaller than the panel buttons' (9 and 16 point; Sean,
+%   % T003, 01:30).
 
 % TO-DO:
 %
@@ -388,23 +400,40 @@ end % Ends main function
 
 %% fcn_INTERNAL_makeControls
 function fcn_INTERNAL_makeControls(demoFigure)
-% The eight buttons and the panel-and-step label, along the bottom of the
-% figure (normalized units, so they follow the figure's size). The two
-% speed buttons, either side of Play, are narrower.
+% The eight buttons, the speed between slower and faster, and the
+% panel-and-step label, along the bottom of the figure (normalized units,
+% so they follow the figure's size). The buttons show standard media
+% symbols, so readers of any language know them; hovering over a button
+% shows its words (Sean, T003). The symbols are built from basic shapes
+% that every common font has (the media characters such as U+23EE are
+% missing from many), given as character codes so this file stays plain
+% text.
+% The last column is each symbol's font size: the step buttons' triangles
+% are plainly smaller than the panel buttons' (Sean, T003), by font size,
+% which works in every font.
+symbols = fcn_INTERNAL_symbols;
 buttonSpecs = {
-    'demoPanels_previousPanel', '<< panel', 'Go to the previous panel (up arrow)',          'previousPanel', 0.085;
-    'demoPanels_previousStep',  '< step',   'Go back one step (left arrow)',                'previousStep',  0.085;
-    'demoPanels_slower',        'slower',   'Play slower (minus key)',                      'slower',        0.06;
-    'demoPanels_play',          'Pause',    'Play or pause (space bar)',                    'play',          0.085;
-    'demoPanels_faster',        'faster',   'Play faster (plus key)',                       'faster',        0.06;
-    'demoPanels_nextStep',      'step >',   'Go forward one step (right arrow)',            'nextStep',      0.085;
-    'demoPanels_nextPanel',     'panel >>', 'Go to the next panel (down arrow)',            'nextPanel',     0.085;
-    'demoPanels_close',         'Close',    'Close the figure and end the demo (q or Escape)', 'close',      0.07};
+    'demoPanels_previousPanel', symbols.PreviousPanel, 'Back one panel (up arrow)',         'previousPanel', 0.06,  16;
+    'demoPanels_previousStep',  symbols.PreviousStep,  'Back one step (left arrow)',        'previousStep',  0.06,   9;
+    'demoPanels_play',          symbols.Pause,         'Pause (space bar)',                 'play',          0.075, 14;
+    'demoPanels_nextStep',      symbols.NextStep,      'Forward one step (right arrow)',    'nextStep',      0.06,   9;
+    'demoPanels_nextPanel',     symbols.NextPanel,     'Forward one panel (down arrow)',    'nextPanel',     0.06,  16;
+    'demoPanels_slower',        symbols.Slower,        'Play slower (minus key)',           'slower',        0.045, 13;
+    'demoPanels_speed',         '1.0x',                'Playing speed',                     'speedText',     0.06,  11;
+    'demoPanels_faster',        symbols.Faster,        'Play faster (plus key)',            'faster',        0.045, 13;
+    'demoPanels_close',         symbols.Close,         'Close: end the demo (q or Escape)', 'close',         0.05,  13};
 buttonLeft = 0.02;
 for ith_button = 1:size(buttonSpecs,1)
     thisAction = buttonSpecs{ith_button,4};
     buttonWidth = buttonSpecs{ith_button,5};
-    if strcmp(thisAction, 'play')
+    if strcmp(thisAction, 'speedText')
+        % The speed, between slower and faster (not a button)
+        uicontrol(demoFigure, 'Style', 'text', 'Units', 'normalized', ...
+            'Position', [buttonLeft 0.018 buttonWidth 0.04], ...
+            'String', buttonSpecs{ith_button,2}, 'Tag', buttonSpecs{ith_button,1}, ...
+            'TooltipString', buttonSpecs{ith_button,3}, 'FontSize', buttonSpecs{ith_button,6}, ...
+            'HorizontalAlignment', 'center', 'BackgroundColor', get(demoFigure,'Color'));
+    elseif strcmp(thisAction, 'play')
         % Play / Pause is the main button: it sits in a frame with a thick
         % dark-blue border (a pushbutton has no border width of its own),
         % slightly taller than the others, with bold text
@@ -415,13 +444,13 @@ for ith_button = 1:size(buttonSpecs,1)
         uicontrol(playFrame, 'Style', 'pushbutton', 'Units', 'normalized', ...
             'Position', [0 0 1 1], ...
             'String', buttonSpecs{ith_button,2}, 'Tag', buttonSpecs{ith_button,1}, ...
-            'TooltipString', buttonSpecs{ith_button,3}, 'FontSize', 11, 'FontWeight', 'bold', ...
+            'TooltipString', buttonSpecs{ith_button,3}, 'FontSize', buttonSpecs{ith_button,6}, 'FontWeight', 'bold', ...
             'Callback', @(buttonHandle, ~) fcn_INTERNAL_act(ancestor(buttonHandle,'figure'), thisAction));
     else
         uicontrol(demoFigure, 'Style', 'pushbutton', 'Units', 'normalized', ...
             'Position', [buttonLeft 0.015 buttonWidth 0.05], ...
             'String', buttonSpecs{ith_button,2}, 'Tag', buttonSpecs{ith_button,1}, ...
-            'TooltipString', buttonSpecs{ith_button,3}, 'FontSize', 10, ...
+            'TooltipString', buttonSpecs{ith_button,3}, 'FontSize', buttonSpecs{ith_button,6}, ...
             'Callback', @(buttonHandle, ~) fcn_INTERNAL_act(ancestor(buttonHandle,'figure'), thisAction));
     end
     buttonLeft = buttonLeft + buttonWidth + 0.008;
@@ -440,6 +469,25 @@ annotation(demoFigure, 'textbox', [0.01 0.80 0.98 0.135], 'String', '', 'Tag', '
     'FontSize', 10.5, 'EdgeColor', 'none', 'Interpreter', 'none', ...
     'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FitBoxToText', 'off');
 end % Ends fcn_INTERNAL_makeControls
+
+%% fcn_INTERNAL_symbols
+function symbols = fcn_INTERNAL_symbols
+% The buttons' symbols, from character codes: 9654 is a right-pointing
+% triangle, 9664 a left-pointing one, 9646 a filled vertical bar, 8722 a
+% minus sign, 215 a multiplication cross. A plain bar '|' beside a
+% triangle makes the step and panel symbols.
+rightTriangle = char(9654);
+leftTriangle = char(9664);
+symbols.PreviousPanel = ['|' leftTriangle];      % bar, then left triangle: back to a major boundary
+symbols.PreviousStep = [leftTriangle '|'];       % left triangle, then bar: back one frame
+symbols.Play = rightTriangle;                    % right triangle: play (shown while paused)
+symbols.Pause = [char(9646) char(9646)];         % two bars: pause (shown while playing)
+symbols.NextStep = ['|' rightTriangle];          % bar, then right triangle: forward one frame
+symbols.NextPanel = [rightTriangle '|'];         % right triangle, then bar: forward to a major boundary
+symbols.Slower = char(8722);                     % minus sign
+symbols.Faster = '+';                            % plus sign
+symbols.Close = char(215);                       % cross
+end % Ends fcn_INTERNAL_symbols
 
 %% fcn_INTERNAL_act
 function fcn_INTERNAL_act(demoFigure, action)
@@ -615,17 +663,25 @@ end % Ends fcn_INTERNAL_render
 
 %% fcn_INTERNAL_updateControls
 function fcn_INTERNAL_updateControls(demoFigure)
-% The label gives the panel and step; the Play button says what a click
-% will do
+% The label gives the panel and step; the speed shows between slower and
+% faster; the Play button shows what a click will do (two bars while
+% playing, a triangle while paused), and its hover text says it in words
 state = getappdata(demoFigure, 'demoPanelsState');
+symbols = fcn_INTERNAL_symbols;
 labelHandle = findobj(demoFigure, 'Tag', 'demoPanels_label');
 playHandle = findobj(demoFigure, 'Tag', 'demoPanels_play');
-countText = sprintf('Panel %.0f of %.0f, step %.0f of %.0f, speed x%.2g', state.Panel, numel(state.Panels), state.Step, state.Panels(state.Panel).Nsteps, state.PlaySpeed);
+speedHandle = findobj(demoFigure, 'Tag', 'demoPanels_speed');
+countText = sprintf('Panel %.0f of %.0f, step %.0f of %.0f', state.Panel, numel(state.Panels), state.Step, state.Panels(state.Panel).Nsteps);
+if abs(state.PlaySpeed - round(state.PlaySpeed)) < 1E-9
+    set(speedHandle, 'String', sprintf('%.1fx', state.PlaySpeed)); % 1.0x, 2.0x
+else
+    set(speedHandle, 'String', sprintf('%.2gx', state.PlaySpeed)); % 0.25x, 0.33x, 1.5x
+end
 if state.IsPlaying
-    set(playHandle, 'String', 'Pause');
+    set(playHandle, 'String', symbols.Pause, 'TooltipString', 'Pause (space bar)');
     set(labelHandle, 'String', [countText '  (playing)']);
 else
-    set(playHandle, 'String', 'Play');
+    set(playHandle, 'String', symbols.Play, 'TooltipString', 'Play (space bar)');
     set(labelHandle, 'String', [countText '  (paused)']);
 end
 end % Ends fcn_INTERNAL_updateControls

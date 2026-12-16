@@ -15,6 +15,9 @@
 %   % the q and Escape keys, close the figure (Templates Q031)
 % - TEST 20001 checks Play / Pause is framed with a thick border and bold
 %   % (Sean, T003)
+% - the buttons show standard symbols, in Sean's order, with hover text;
+%   % the speed shows between slower and faster (TEST 20001, 20003, 20008;
+%   % Sean, T003)
 
 % TO-DO:
 %
@@ -127,7 +130,33 @@ assert(isempty(get(get(findobj(demoFigure,'Type','axes'),'Title'),'String')));
 % The label and the Play button say it is paused
 assert(contains(get(findobj(demoFigure,'Tag','demoPanels_label'),'String'), 'Panel 2 of 3, step 1 of 4'));
 assert(contains(get(findobj(demoFigure,'Tag','demoPanels_label'),'String'), '(paused)'));
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'String'), 'Play'));
+% (paused: the Play button shows a right-pointing triangle, and its hover
+% text says "Play")
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'String'), char(9654)));
+assert(startsWith(get(findobj(demoFigure,'Tag','demoPanels_play'),'TooltipString'), 'Play'));
+% The buttons, left to right, in Sean's order (T003), each with words in
+% its hover text; the speed shows between slower and faster
+buttonOrder = {'demoPanels_previousPanel','demoPanels_previousStep','demoPanels_play', ...
+    'demoPanels_nextStep','demoPanels_nextPanel','demoPanels_slower','demoPanels_speed', ...
+    'demoPanels_faster','demoPanels_close'};
+leftEdges = zeros(1,numel(buttonOrder));
+for ith_control = 1:numel(buttonOrder)
+    thisControl = findobj(demoFigure,'Tag',buttonOrder{ith_control});
+    controlPosition = getpixelposition(thisControl, true);
+    leftEdges(ith_control) = controlPosition(1);
+    assert(~isempty(get(thisControl,'TooltipString')), '%s has no hover text', buttonOrder{ith_control});
+end
+assert(issorted(leftEdges, 'strictascend'), 'the buttons are not in Sean''s order');
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_previousPanel'),'String'), ['|' char(9664)]));
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_nextPanel'),'String'), [char(9654) '|']));
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_close'),'String'), char(215)));
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_speed'),'String'), '1.0x'));
+% The step symbols are plainly smaller than the panel symbols (Sean, T003)
+stepFontSize = get(findobj(demoFigure,'Tag','demoPanels_nextStep'),'FontSize');
+panelFontSize = get(findobj(demoFigure,'Tag','demoPanels_nextPanel'),'FontSize');
+assert(panelFontSize >= 1.5*stepFontSize, 'step symbols are not plainly smaller than panel symbols');
+assert(isequal(get(findobj(demoFigure,'Tag','demoPanels_previousStep'),'FontSize'), stepFontSize));
+assert(isequal(get(findobj(demoFigure,'Tag','demoPanels_previousPanel'),'FontSize'), panelFontSize));
 % Play / Pause is the main button: in a frame with a thick border, bold
 playButton = findobj(demoFigure,'Tag','demoPanels_play');
 assert(strcmp(get(get(playButton,'Parent'),'Tag'), 'demoPanels_playFrame'));
@@ -222,7 +251,9 @@ assert(abs(state.PlaySpeed-2/3) < 1E-12);
 keyFcn(demoFigure, struct('Key','space'));
 state = getappdata(demoFigure, 'demoPanelsState');
 assert(state.IsPlaying);
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'String'), 'Pause'));
+% (playing: two bars, and the hover text says "Pause")
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'String'), [char(9646) char(9646)]));
+assert(startsWith(get(findobj(demoFigure,'Tag','demoPanels_play'),'TooltipString'), 'Pause'));
 
 % Make sure plot opened up
 assert(~isempty(findobj(demoFigure,'Type','axes')));
@@ -316,8 +347,8 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 drawCounter = containers.Map('KeyType','char','ValueType','double');
 panels = fcn_INTERNAL_threePanels(drawCounter);
 demoFigure = fcn_Templates_demoPanels(panels, StartPanel=2, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
-labelHandle = findobj(demoFigure,'Tag','demoPanels_label');
-assert(contains(get(labelHandle,'String'), 'speed x1'));
+speedHandle = findobj(demoFigure,'Tag','demoPanels_speed');
+assert(strcmp(get(speedHandle,'String'), '1.0x'));
 
 % Faster: up the ladder 1, 1.5, 2, 3, 4, and it stays at 4
 expectedSpeeds = [1.5 2 3 4 4];
@@ -326,14 +357,14 @@ for ith_press = 1:numel(expectedSpeeds)
     state = getappdata(demoFigure, 'demoPanelsState');
     assert(expectedSpeeds(ith_press)==state.PlaySpeed);
 end
-assert(contains(get(labelHandle,'String'), 'speed x4'));
+assert(strcmp(get(speedHandle,'String'), '4.0x'));
 % Slower: down to 0.25, and it stays there
 for ith_press = 1:10
     fcn_INTERNAL_press(demoFigure, 'demoPanels_slower');
 end
 state = getappdata(demoFigure, 'demoPanelsState');
 assert(0.25==state.PlaySpeed);
-assert(contains(get(labelHandle,'String'), 'speed x0.25'));
+assert(strcmp(get(speedHandle,'String'), '0.25x'));
 % The place did not move, nothing was redrawn, and playing was not changed
 assert(isequal(fcn_INTERNAL_where(demoFigure), [2 1]) && ~state.IsPlaying);
 assert(1==drawCounter('2'));
@@ -386,7 +417,8 @@ drawCounter = containers.Map('KeyType','char','ValueType','double');
 panels = fcn_INTERNAL_threePanels(drawCounter);
 % The Close button is the last of the eight, and closes the figure
 demoFigure = fcn_Templates_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_close'),'String'), 'Close'));
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_close'),'String'), char(215))); % a cross
+assert(startsWith(get(findobj(demoFigure,'Tag','demoPanels_close'),'TooltipString'), 'Close'));
 fcn_INTERNAL_press(demoFigure, 'demoPanels_close');
 assert(~ishghandle(demoFigure));
 % The q key closes it
