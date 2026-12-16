@@ -130,38 +130,53 @@ assert(isempty(get(get(findobj(demoFigure,'Type','axes'),'Title'),'String')));
 % The label and the Play button say it is paused
 assert(contains(get(findobj(demoFigure,'Tag','demoPanels_label'),'String'), 'Panel 2 of 3, step 1 of 4'));
 assert(contains(get(findobj(demoFigure,'Tag','demoPanels_label'),'String'), '(paused)'));
-% (paused: the Play button shows a right-pointing triangle, and its hover
-% text says "Play")
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'String'), char(9654)));
+% (paused: the Play button shows the play icon, and its hover text says
+% "Play")
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'UserData'), 'play'));
 assert(startsWith(get(findobj(demoFigure,'Tag','demoPanels_play'),'TooltipString'), 'Play'));
-% The buttons, left to right, in Sean's order (T003), each with words in
-% its hover text; the speed shows between slower and faster
-buttonOrder = {'demoPanels_previousPanel','demoPanels_previousStep','demoPanels_play', ...
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_speed'),'String'), '1.0x'));
+% Layout L3 (D027), checked by position: every control has hover words;
+% the top row, left to right, is back one panel, back one step, Play,
+% forward one step, forward one panel, centered under the plot, with the
+% panel buttons set further apart than the step buttons; the speed row
+% (slower, speed, faster) is under Play and centered on it; Close is at
+% the bottom right; everything is in the strip, below the plot axes
+allControls = {'demoPanels_previousPanel','demoPanels_previousStep','demoPanels_play', ...
     'demoPanels_nextStep','demoPanels_nextPanel','demoPanels_slower','demoPanels_speed', ...
     'demoPanels_faster','demoPanels_close'};
-leftEdges = zeros(1,numel(buttonOrder));
-for ith_control = 1:numel(buttonOrder)
-    thisControl = findobj(demoFigure,'Tag',buttonOrder{ith_control});
-    controlPosition = getpixelposition(thisControl, true);
-    leftEdges(ith_control) = controlPosition(1);
-    assert(~isempty(get(thisControl,'TooltipString')), '%s has no hover text', buttonOrder{ith_control});
+controlBox = struct();
+for ith_control = 1:numel(allControls)
+    thisControl = findobj(demoFigure,'Tag',allControls{ith_control});
+    assert(~isempty(get(thisControl,'TooltipString')), '%s has no hover text', allControls{ith_control});
+    controlBox.(allControls{ith_control}) = getpixelposition(thisControl, true); % [left bottom width height], in the figure
 end
-assert(issorted(leftEdges, 'strictascend'), 'the buttons are not in Sean''s order');
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_previousPanel'),'String'), ['|' char(9664)]));
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_nextPanel'),'String'), [char(9654) '|']));
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_close'),'String'), char(215)));
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_speed'),'String'), '1.0x'));
-% The step symbols are plainly smaller than the panel symbols (Sean, T003)
-stepFontSize = get(findobj(demoFigure,'Tag','demoPanels_nextStep'),'FontSize');
-panelFontSize = get(findobj(demoFigure,'Tag','demoPanels_nextPanel'),'FontSize');
-assert(panelFontSize >= 1.5*stepFontSize, 'step symbols are not plainly smaller than panel symbols');
-assert(isequal(get(findobj(demoFigure,'Tag','demoPanels_previousStep'),'FontSize'), stepFontSize));
-assert(isequal(get(findobj(demoFigure,'Tag','demoPanels_previousPanel'),'FontSize'), panelFontSize));
-% Play / Pause is the main button: in a frame with a thick border, bold
+figurePixels = getpixelposition(demoFigure);
+middleOf = @(box) box(1) + box(3)/2;
+topRow = {'demoPanels_previousPanel','demoPanels_previousStep','demoPanels_play','demoPanels_nextStep','demoPanels_nextPanel'};
+topRowLefts = cellfun(@(name) controlBox.(name)(1), topRow);
+assert(issorted(topRowLefts, 'strictascend'), 'the top row is not in Sean''s order');
+assert(abs(middleOf(controlBox.demoPanels_play) - figurePixels(3)/2) <= 2, 'Play is not centered under the plot');
+stepGap = controlBox.demoPanels_play(1) - (controlBox.demoPanels_previousStep(1) + controlBox.demoPanels_previousStep(3));
+panelGap = controlBox.demoPanels_previousStep(1) - (controlBox.demoPanels_previousPanel(1) + controlBox.demoPanels_previousPanel(3));
+assert(panelGap > 2*stepGap, 'the panel buttons are not set apart from the trio');
+speedRow = {'demoPanels_slower','demoPanels_speed','demoPanels_faster'};
+assert(issorted(cellfun(@(name) controlBox.(name)(1), speedRow), 'strictascend'));
+assert(all(cellfun(@(name) controlBox.(name)(2) + controlBox.(name)(4), speedRow) < controlBox.demoPanels_play(2)), 'the speed row is not under Play');
+assert(abs(middleOf(controlBox.demoPanels_speed) - middleOf(controlBox.demoPanels_play)) <= 2, 'the speed is not centered under Play');
+assert(controlBox.demoPanels_slower(3) < controlBox.demoPanels_previousStep(3), 'minus is not smaller than the other buttons');
+assert(figurePixels(3) - (controlBox.demoPanels_close(1) + controlBox.demoPanels_close(3)) <= 20 && controlBox.demoPanels_close(2) <= 20, 'Close is not at the bottom right');
+mainAxesBox = getpixelposition(findobj(demoFigure,'Type','axes'), true);
+stripBox = getpixelposition(findall(demoFigure,'Tag','demoPanels_strip'));
+assert(mainAxesBox(2) > stripBox(2) + stripBox(4), 'the plot axes reach into the control strip');
+% The step icons are plainly smaller than the panel icons (Sean, T003):
+% fewer dark pixels in a button of the same size
+countDark = @(name) sum(sum(mean(get(findobj(demoFigure,'Tag',name),'CData'),3) < 0.5));
+assert(countDark('demoPanels_nextPanel') >= 2*countDark('demoPanels_nextStep'), 'step icons are not plainly smaller than panel icons');
+assert(countDark('demoPanels_previousPanel') >= 2*countDark('demoPanels_previousStep'));
+% Play / Pause is the main button: in a frame with a thick border
 playButton = findobj(demoFigure,'Tag','demoPanels_play');
 assert(strcmp(get(get(playButton,'Parent'),'Tag'), 'demoPanels_playFrame'));
 assert(get(get(playButton,'Parent'),'BorderWidth') >= 3);
-assert(strcmp(get(playButton,'FontWeight'), 'bold'));
 
 % Drawn once
 assert(1==drawCounter('2'));
@@ -251,8 +266,8 @@ assert(abs(state.PlaySpeed-2/3) < 1E-12);
 keyFcn(demoFigure, struct('Key','space'));
 state = getappdata(demoFigure, 'demoPanelsState');
 assert(state.IsPlaying);
-% (playing: two bars, and the hover text says "Pause")
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'String'), [char(9646) char(9646)]));
+% (playing: the pause icon, and the hover text says "Pause")
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_play'),'UserData'), 'pause'));
 assert(startsWith(get(findobj(demoFigure,'Tag','demoPanels_play'),'TooltipString'), 'Pause'));
 
 % Make sure plot opened up
@@ -417,7 +432,7 @@ drawCounter = containers.Map('KeyType','char','ValueType','double');
 panels = fcn_INTERNAL_threePanels(drawCounter);
 % The Close button is the last of the eight, and closes the figure
 demoFigure = fcn_Templates_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
-assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_close'),'String'), char(215))); % a cross
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_close'),'UserData'), 'close')); % the cross icon
 assert(startsWith(get(findobj(demoFigure,'Tag','demoPanels_close'),'TooltipString'), 'Close'));
 fcn_INTERNAL_press(demoFigure, 'demoPanels_close');
 assert(~ishghandle(demoFigure));
@@ -435,6 +450,47 @@ assert(~ishghandle(demoFigure));
 % Make sure plot did NOT stay open
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
+
+%% TEST case: The progress bar shows the place, and a click jumps to a step
+figNum = 20011;
+titleString = sprintf('TEST case: The progress bar shows the place, and a click jumps to a step');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+drawCounter = containers.Map('KeyType','char','ValueType','double');
+panels = fcn_INTERNAL_threePanels(drawCounter); % 1, 4 and 2 steps: 7 in all
+demoFigure = fcn_Templates_demoPanels(panels, StartPanel=2, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+progressAxes = findall(demoFigure,'Tag','demoPanels_progress');
+assert(isscalar(progressAxes) && strcmp(get(progressAxes,'HandleVisibility'),'off'));
+assert(isequal(get(progressAxes,'XLim'), [0 7]));
+% Panel 2, step 1 is step 2 of 7: the marker box is centered on its dot
+% (x = 1.5), and two dots (steps 1 and 2) are black, five grey
+markerBox = findall(progressAxes,'Tag','demoPanels_progressMarker');
+markerPosition = get(markerBox,'Position');
+assert(abs(markerPosition(1) + markerPosition(3)/2 - 1.5) < 1E-9, 'the marker box is not on the current step''s dot');
+dotLines = findall(progressAxes,'Type','line','Marker','o');
+blackDots = dotLines(arrayfun(@(dotLine) isequal(get(dotLine,'MarkerFaceColor'), [0 0 0]), dotLines));
+assert(isequal(get(blackDots,'XData'), [0.5 1.5]));
+% A tick between panels: after steps 1 and 5
+tickLines = findall(progressAxes,'Type','line','Marker','none');
+tickXs = sort(arrayfun(@(tickLine) tickLine.XData(1), tickLines));
+assert(isequal(tickXs(:)', [1 5]));
+% A click at x = 5.3 (inside step 6) jumps to panel 3, step 1, paused (a
+% click's event data carries its point as IntersectionPoint)
+clickFcn = get(progressAxes,'ButtonDownFcn');
+clickFcn(progressAxes, struct('IntersectionPoint', [5.3 0.5 0]));
+assert(isequal(fcn_INTERNAL_where(demoFigure), [3 1]));
+state = getappdata(demoFigure, 'demoPanelsState');
+assert(~state.IsPlaying);
+markerPosition = get(findall(progressAxes,'Tag','demoPanels_progressMarker'),'Position');
+assert(abs(markerPosition(1) + markerPosition(3)/2 - 5.5) < 1E-9);
+% A click past either end goes to the first or last step
+clickFcn(progressAxes, struct('IntersectionPoint', [-3 0.5 0]));
+assert(isequal(fcn_INTERNAL_where(demoFigure), [1 1]));
+clickFcn(progressAxes, struct('IntersectionPoint', [99 0.5 0]));
+assert(isequal(fcn_INTERNAL_where(demoFigure), [3 2]));
+
+% Make sure plot opened up
+assert(~isempty(findobj(demoFigure,'Type','axes')));
 
 
 %% Fast Mode Tests

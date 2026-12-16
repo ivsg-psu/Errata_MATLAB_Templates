@@ -141,3 +141,12 @@ Affects: W035; `Images/README_IMAGES.md`, README.
 ## D026 · 2026-12-16 00:17 ET · Sean Brennan
 Goals G1 and G2 approved as drafted (Q041 A); batch 1 on `claude/2026-12-16-demo-panels`, stacked on `claude/2026-12-14-records` (Q042 A); DebugTools told now (Q043 A, REQ_Templates_W037). ← Q041 (A), Q042 (A), Q043 (A)
 Affects: work queue cards; W037.
+
+## D027 · 2026-12-16 01:46-02:10 ET · Sean Brennan
+The demo navigator's control strip is layout L3 (mockups in the chat, 01:47-02:05): a shaded strip under a separator line, so plots never meet the controls; a status line centered at its top with room above and below; a progress bar (light grey, darker up to the current step, a dark tick between panels, a dot per step, black for steps played and the current one, a clear box on the current step's dot; a click jumps to the nearest step, Q049 A); the step/play trio centered, the panel buttons set apart from it; a small "- 1.0x +" row under Play, close to the strip's bottom; a bold cross at the bottom right. Symbols are icons drawn by the code (Q046 A), in Sean's order and meaning (his table, 01:27), words on hover; step symbols plainly smaller than panel symbols; thin pause bars. "Panel" stays the word (01:28). ← Q044 (B), Q045 (A with progress bar), Q046 (A), Q047 (S2 + played part dark + played steps black, clear box), Q048, Q049 (A), Q050, Q051 (A)
+Why: readers of any language; one consistent place for each control; plots and subplots can never collide with buttons.
+Affects: W034; fcn_Templates_demoPanels.
+
+## D028 · 2026-12-16 02:10-02:20 ET · Sean Brennan
+The demo menu is layout M2: title only (option MenuTitle, default "<RepoShortName> demos"); rows left-justified, "Demo <n>: <title> (<about how long>)", so the numbers read as names, not a required order; a green check (done) or grey "?" (not yet) at each row's left; done rows dark grey with no bold outline; the bold blue outline only for the next choice or the demo running; the running demo gets a blinking green run arrow; under a line, icon buttons: play all (a triangle, "1 -> N", always the whole range, Q053 A), start over (the circle-arrow symbol), and a bold cross at the bottom right; a bold status line, then the instructions on the lines below it. ← Q052 (changes), Q053 (A), Q054 (A)
+Affects: W034; fcn_Templates_demoMenu.

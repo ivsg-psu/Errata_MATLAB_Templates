@@ -16,14 +16,20 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 % so copies in two repos never shadow each other on the path.
 %
 % The demo starts playing: it moves on by itself, showing each step for
-% the time the panel asks for. The buttons, left to right, show standard
-% media symbols (hovering over one shows its words):
-%   back one panel, back one step, Play / Pause (framed, the main
-%   button), forward one step, forward one panel, slower, the speed
-%   (1.0x), faster, Close
-% Any click on a step or panel button pauses the playing; Play goes on
-% from where the reader is. Slower and faster change the playing speed
-% (0.25x to 4x, shown between them) without pausing. Close (or the q or Escape
+% the time the panel asks for. The controls sit in a shaded strip along
+% the bottom, under a dark line, so the plot never meets them (layout L3):
+%   - a status line (panel, step, playing or paused);
+%   - a progress bar: a dot per step, a tick between panels, darker up to
+%     the current step, a clear box on it; a click jumps to that step;
+%   - centered under the plot, back one step, Play / Pause (framed, the
+%     main button), forward one step, with back one panel and forward one
+%     panel set apart on either side;
+%   - under Play, small slower and faster buttons beside the speed (1.0x);
+%   - Close, always at the bottom right.
+% The buttons show standard media icons; hovering over one shows its
+% words. Any click on a step or panel button pauses the playing; Play
+% goes on from where the reader is. Slower and faster change the playing
+% speed (0.25x to 4x) without pausing. Close (or the q or Escape
 % key) closes the figure and ends the demo. The keyboard does the rest
 % too: left and right arrows step, up and down arrows (or page up and
 % page down) change panel, the space bar plays or pauses, minus and plus
@@ -112,14 +118,18 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %      'demoPanels_slower', 'demoPanels_play', 'demoPanels_faster',
 %      'demoPanels_nextStep', 'demoPanels_nextPanel', 'demoPanels_close',
 %      the speed between slower and faster the Tag 'demoPanels_speed',
-%      the panel-and-step text beside them the Tag 'demoPanels_label',
+%      the status line the Tag 'demoPanels_label', the progress bar (an
+%      axes with HandleVisibility 'off', found with findall) the Tag
+%      'demoPanels_progress', and its marker box the Tag
+%      'demoPanels_progressMarker'; each icon button's UserData names its
+%      icon (Play's is 'play' or 'pause'),
 %      and the two text boxes at the top (annotations, found with
 %      findall) the Tags 'demoPanels_goal' and 'demoPanels_narration', so
 %      a test can press the buttons and read the result.
 %
 % DEPENDENCIES:
 %
-%      (none outside base MATLAB)
+%      fcn_Templates_demoIcon (this repo; nothing outside base MATLAB)
 %
 % EXAMPLES:
 %
@@ -168,6 +178,13 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %   % ("1.0x"), no longer in the label. The step buttons' symbols are
 %   % plainly smaller than the panel buttons' (9 and 16 point; Sean,
 %   % T003, 01:30).
+% - Layout L3 (D027, Sean's mockup review 01:46-02:10): a shaded control
+%   % strip under a dark line, laid out in pixels and kept in place when
+%   % the figure is resized; a status line; a progress bar that a click
+%   % jumps along; the step and play trio centered under the plot, the
+%   % panel buttons set apart; the speed row under Play; Close at the
+%   % bottom right. Icons are drawn by fcn_Templates_demoIcon, not taken
+%   % from a font. A new figure opens 760 x 720 pixels.
 
 % TO-DO:
 %
@@ -294,7 +311,12 @@ if ~isempty(options.FigNum) && ~isequal(options.FigNum,-1)
 else
     demoFigure = findobj(groot, 'Type', 'figure', 'Tag', options.FigureTag);
     if isempty(demoFigure)
-        demoFigure = figure('Tag', options.FigureTag);
+        % A new figure is made taller than MATLAB's default, so the plot
+        % keeps its room above the control strip
+        defaultPosition = get(groot, 'DefaultFigurePosition');
+        figureSize = [760 720];
+        figureBottom = max(defaultPosition(2) + defaultPosition(4) - figureSize(2), 40);
+        demoFigure = figure('Tag', options.FigureTag, 'Position', [defaultPosition(1) figureBottom figureSize]);
     else
         demoFigure = demoFigure(1);
         if strcmp(demoFigure.Visible, 'on')
@@ -310,17 +332,19 @@ set(demoFigure, 'Name', goalText, 'NumberTitle', 'off');
 % hidden figure
 flagHidden = batchStartupOptionUsed || strcmp(demoFigure.Visible, 'off');
 
-% The axes, leaving room at the top for the goal and the narration, and
-% at the bottom for the buttons
-demoAxes = axes(demoFigure, 'Units', 'normalized', 'OuterPosition', [0 0.08 1 0.72]);
+% The axes, between the text at the top and the control strip at the
+% bottom (fcn_INTERNAL_layout places them, and keeps them placed when the
+% figure is resized)
+demoAxes = axes(demoFigure, 'Units', 'normalized', 'OuterPosition', [0 0.3 1 0.5]);
 
-% The buttons and the label along the bottom, the text boxes at the top
-fcn_INTERNAL_makeControls(demoFigure);
+% The control strip along the bottom, the text boxes at the top
+progressAxes = fcn_INTERNAL_makeControls(demoFigure);
 
 % Everything the callbacks need lives in the figure's application data
 state.Panels = panels;
 state.Goal = goalText;
 state.Axes = demoAxes;
+state.ProgressAxes = progressAxes;
 state.Panel = options.StartPanel;
 state.Step = 1;
 state.IsPlaying = logical(options.AutoPlay);
@@ -328,6 +352,8 @@ state.PlaySpeed = options.PlaySpeed;
 state.ChangeCount = 0; % goes up whenever a button moves the reader
 setappdata(demoFigure, 'demoPanelsState', state);
 set(demoFigure, 'WindowKeyPressFcn', @(figureHandle, keyEvent) fcn_INTERNAL_keyPressed(figureHandle, keyEvent));
+set(demoFigure, 'SizeChangedFcn', @(figureHandle, ~) fcn_INTERNAL_layout(figureHandle));
+fcn_INTERNAL_layout(demoFigure);
 
 fcn_INTERNAL_render(demoFigure);
 
@@ -399,65 +425,76 @@ end % Ends main function
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% fcn_INTERNAL_makeControls
-function fcn_INTERNAL_makeControls(demoFigure)
-% The eight buttons, the speed between slower and faster, and the
-% panel-and-step label, along the bottom of the figure (normalized units,
-% so they follow the figure's size). The buttons show standard media
-% symbols, so readers of any language know them; hovering over a button
-% shows its words (Sean, T003). The symbols are built from basic shapes
-% that every common font has (the media characters such as U+23EE are
-% missing from many), given as character codes so this file stays plain
-% text.
-% The last column is each symbol's font size: the step buttons' triangles
-% are plainly smaller than the panel buttons' (Sean, T003), by font size,
-% which works in every font.
-symbols = fcn_INTERNAL_symbols;
+function progressAxes = fcn_INTERNAL_makeControls(demoFigure)
+% Makes the control strip (layout L3, D027): a dark line, then a shaded
+% strip holding the status line, the progress bar, the buttons and the
+% speed; fcn_INTERNAL_layout places them. The buttons show icons drawn by
+% fcn_Templates_demoIcon (standard media symbols, the same on every
+% computer), so readers of any language know them; hovering over a button
+% shows its words (Sean, T003). Each icon button's UserData names its
+% icon, so a test can read which icon it shows.
+stripColor = [0.91 0.91 0.91];
+buttonColor = [0.97 0.97 0.97];
+uipanel(demoFigure, 'Units', 'pixels', 'Position', [0 150 100 2], 'BorderType', 'none', ...
+    'BackgroundColor', [0.37 0.37 0.37], 'Tag', 'demoPanels_separator');
+strip = uipanel(demoFigure, 'Units', 'pixels', 'Position', [0 0 100 150], 'BorderType', 'none', ...
+    'BackgroundColor', stripColor, 'Tag', 'demoPanels_strip');
+
+% The status line (panel, step, playing or paused), centered
+uicontrol(strip, 'Style', 'text', 'Units', 'pixels', 'Position', [20 108 60 20], 'String', '', ...
+    'Tag', 'demoPanels_label', 'HorizontalAlignment', 'center', 'FontSize', 10, 'BackgroundColor', stripColor);
+
+% The progress bar: an axes with nothing but its drawing; a click on it
+% jumps to the nearest step. HandleVisibility 'off', so a demo's own
+% findobj or gca never finds it.
+progressAxes = axes(strip, 'Units', 'pixels', 'Position', [20 80 60 18], 'Visible', 'off', ...
+    'PickableParts', 'all', 'HitTest', 'on', 'HandleVisibility', 'off', 'Tag', 'demoPanels_progress', ...
+    'ButtonDownFcn', @(axesHandle, clickEvent) fcn_INTERNAL_progressClicked(axesHandle, clickEvent));
+hold(progressAxes, 'on');
+
+% The buttons: tag, icon, icon size in pixels, hover words, action. Step
+% icons are drawn small and panel icons large (Sean, T003).
 buttonSpecs = {
-    'demoPanels_previousPanel', symbols.PreviousPanel, 'Back one panel (up arrow)',         'previousPanel', 0.06,  16;
-    'demoPanels_previousStep',  symbols.PreviousStep,  'Back one step (left arrow)',        'previousStep',  0.06,   9;
-    'demoPanels_play',          symbols.Pause,         'Pause (space bar)',                 'play',          0.075, 14;
-    'demoPanels_nextStep',      symbols.NextStep,      'Forward one step (right arrow)',    'nextStep',      0.06,   9;
-    'demoPanels_nextPanel',     symbols.NextPanel,     'Forward one panel (down arrow)',    'nextPanel',     0.06,  16;
-    'demoPanels_slower',        symbols.Slower,        'Play slower (minus key)',           'slower',        0.045, 13;
-    'demoPanels_speed',         '1.0x',                'Playing speed',                     'speedText',     0.06,  11;
-    'demoPanels_faster',        symbols.Faster,        'Play faster (plus key)',            'faster',        0.045, 13;
-    'demoPanels_close',         symbols.Close,         'Close: end the demo (q or Escape)', 'close',         0.05,  13};
-buttonLeft = 0.02;
+    'demoPanels_previousPanel', 'panelBack',    24, 'Back one panel (up arrow)',         'previousPanel';
+    'demoPanels_previousStep',  'stepBack',     24, 'Back one step (left arrow)',        'previousStep';
+    'demoPanels_play',          'pause',        28, 'Pause (space bar)',                 'play';
+    'demoPanels_nextStep',      'stepForward',  24, 'Forward one step (right arrow)',    'nextStep';
+    'demoPanels_nextPanel',     'panelForward', 24, 'Forward one panel (down arrow)',    'nextPanel';
+    'demoPanels_slower',        'minus',        12, 'Play slower (minus key)',           'slower';
+    'demoPanels_faster',        'plus',         12, 'Play faster (plus key)',            'faster';
+    'demoPanels_close',         'close',        22, 'Close: end the demo (q or Escape)', 'close'};
 for ith_button = 1:size(buttonSpecs,1)
-    thisAction = buttonSpecs{ith_button,4};
-    buttonWidth = buttonSpecs{ith_button,5};
-    if strcmp(thisAction, 'speedText')
-        % The speed, between slower and faster (not a button)
-        uicontrol(demoFigure, 'Style', 'text', 'Units', 'normalized', ...
-            'Position', [buttonLeft 0.018 buttonWidth 0.04], ...
-            'String', buttonSpecs{ith_button,2}, 'Tag', buttonSpecs{ith_button,1}, ...
-            'TooltipString', buttonSpecs{ith_button,3}, 'FontSize', buttonSpecs{ith_button,6}, ...
-            'HorizontalAlignment', 'center', 'BackgroundColor', get(demoFigure,'Color'));
-    elseif strcmp(thisAction, 'play')
+    thisAction = buttonSpecs{ith_button,5};
+    iconImage = fcn_Templates_demoIcon(buttonSpecs{ith_button,2}, SizePixels=buttonSpecs{ith_button,3}, BackgroundColor=buttonColor);
+    if strcmp(thisAction, 'play')
         % Play / Pause is the main button: it sits in a frame with a thick
-        % dark-blue border (a pushbutton has no border width of its own),
-        % slightly taller than the others, with bold text
-        playFrame = uipanel(demoFigure, 'Units', 'normalized', ...
-            'Position', [buttonLeft 0.008 buttonWidth 0.064], ...
-            'BorderType', 'line', 'BorderWidth', 3, 'HighlightColor', [0 0.2 0.6], ...
-            'Tag', 'demoPanels_playFrame');
-        uicontrol(playFrame, 'Style', 'pushbutton', 'Units', 'normalized', ...
-            'Position', [0 0 1 1], ...
-            'String', buttonSpecs{ith_button,2}, 'Tag', buttonSpecs{ith_button,1}, ...
-            'TooltipString', buttonSpecs{ith_button,3}, 'FontSize', buttonSpecs{ith_button,6}, 'FontWeight', 'bold', ...
-            'Callback', @(buttonHandle, ~) fcn_INTERNAL_act(ancestor(buttonHandle,'figure'), thisAction));
+        % dark-blue border (a pushbutton has no border width of its own)
+        buttonParent = uipanel(strip, 'Units', 'pixels', 'Position', [20 44 60 44], ...
+            'BorderType', 'line', 'BorderWidth', 3, 'HighlightColor', [0.05 0.27 0.49], ...
+            'BackgroundColor', buttonColor, 'Tag', 'demoPanels_playFrame');
+        buttonUnits = 'normalized';
+        buttonPosition = [0 0 1 1];
     else
-        uicontrol(demoFigure, 'Style', 'pushbutton', 'Units', 'normalized', ...
-            'Position', [buttonLeft 0.015 buttonWidth 0.05], ...
-            'String', buttonSpecs{ith_button,2}, 'Tag', buttonSpecs{ith_button,1}, ...
-            'TooltipString', buttonSpecs{ith_button,3}, 'FontSize', buttonSpecs{ith_button,6}, ...
-            'Callback', @(buttonHandle, ~) fcn_INTERNAL_act(ancestor(buttonHandle,'figure'), thisAction));
+        buttonParent = strip;
+        buttonUnits = 'pixels';
+        buttonPosition = [20 20 30 30];
     end
-    buttonLeft = buttonLeft + buttonWidth + 0.008;
+    uicontrol(buttonParent, 'Style', 'pushbutton', 'Units', buttonUnits, 'Position', buttonPosition, ...
+        'String', '', 'CData', iconImage, 'UserData', buttonSpecs{ith_button,2}, ...
+        'BackgroundColor', buttonColor, 'Tag', buttonSpecs{ith_button,1}, ...
+        'TooltipString', buttonSpecs{ith_button,4}, ...
+        'Callback', @(buttonHandle, ~) fcn_INTERNAL_act(ancestor(buttonHandle,'figure'), thisAction));
 end
-uicontrol(demoFigure, 'Style', 'text', 'Units', 'normalized', ...
-    'Position', [buttonLeft+0.005 0.015 0.99-buttonLeft-0.005 0.045], 'String', '', 'Tag', 'demoPanels_label', ...
-    'HorizontalAlignment', 'left', 'FontSize', 10, 'BackgroundColor', get(demoFigure,'Color'));
+
+% The speed, between the small minus and plus buttons (not a button)
+uicontrol(strip, 'Style', 'text', 'Units', 'pixels', 'Position', [20 12 46 18], 'String', '1.0x', ...
+    'Tag', 'demoPanels_speed', 'TooltipString', 'Playing speed', 'FontSize', 10, ...
+    'HorizontalAlignment', 'center', 'BackgroundColor', stripColor);
+
+% Both Play / Pause icons, kept so they are not drawn again at each step
+playIcons.play = fcn_Templates_demoIcon('play', SizePixels=28, BackgroundColor=buttonColor);
+playIcons.pause = fcn_Templates_demoIcon('pause', SizePixels=28, BackgroundColor=buttonColor);
+setappdata(demoFigure, 'demoPanelsPlayIcons', playIcons);
 % The goal (bold, one line) and the narration (wrapped to the figure's
 % width) across the top. They are text boxes, not the axes' title, so a
 % long line never runs into the plot, and they are kept when the figure is
@@ -470,24 +507,124 @@ annotation(demoFigure, 'textbox', [0.01 0.80 0.98 0.135], 'String', '', 'Tag', '
     'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FitBoxToText', 'off');
 end % Ends fcn_INTERNAL_makeControls
 
-%% fcn_INTERNAL_symbols
-function symbols = fcn_INTERNAL_symbols
-% The buttons' symbols, from character codes: 9654 is a right-pointing
-% triangle, 9664 a left-pointing one, 9646 a filled vertical bar, 8722 a
-% minus sign, 215 a multiplication cross. A plain bar '|' beside a
-% triangle makes the step and panel symbols.
-rightTriangle = char(9654);
-leftTriangle = char(9664);
-symbols.PreviousPanel = ['|' leftTriangle];      % bar, then left triangle: back to a major boundary
-symbols.PreviousStep = [leftTriangle '|'];       % left triangle, then bar: back one frame
-symbols.Play = rightTriangle;                    % right triangle: play (shown while paused)
-symbols.Pause = [char(9646) char(9646)];         % two bars: pause (shown while playing)
-symbols.NextStep = ['|' rightTriangle];          % bar, then right triangle: forward one frame
-symbols.NextPanel = [rightTriangle '|'];         % right triangle, then bar: forward to a major boundary
-symbols.Slower = char(8722);                     % minus sign
-symbols.Faster = '+';                            % plus sign
-symbols.Close = char(215);                       % cross
-end % Ends fcn_INTERNAL_symbols
+%% fcn_INTERNAL_layout
+function fcn_INTERNAL_layout(demoFigure)
+% Places the control strip and everything in it, in pixels, so the
+% controls keep their sizes whatever the figure's size (layout L3, D027):
+% the strip, a fixed 150 pixels tall, runs along the bottom under a dark
+% line; the status line is centered at its top, the progress bar under
+% it; the step and play trio is centered under the plot, with the two
+% panel buttons set apart from it; the small speed row sits under Play,
+% near the strip's bottom; Close is always at the bottom right. The plot
+% axes fill the space between the strip and the text at the top, so a
+% plot, legend or subplot never meets a control.
+if ~ishghandle(demoFigure)
+    return
+end
+state = getappdata(demoFigure, 'demoPanelsState');
+figurePosition = getpixelposition(demoFigure);
+figureWidth = figurePosition(3);
+figureHeight = figurePosition(4);
+stripHeight = 150;
+centerX = figureWidth/2;
+
+set(findobj(demoFigure, 'Tag', 'demoPanels_strip'), 'Units', 'pixels', 'Position', [0 0 figureWidth stripHeight]);
+set(findobj(demoFigure, 'Tag', 'demoPanels_separator'), 'Units', 'pixels', 'Position', [0 stripHeight figureWidth 2]);
+set(findobj(demoFigure, 'Tag', 'demoPanels_label'), 'Position', [20 stripHeight-42 max(figureWidth-40,10) 20]);
+progressWidth = max(min(460, figureWidth-220), 60);
+if ~isempty(state)
+    set(state.ProgressAxes, 'Units', 'pixels', 'Position', [centerX-progressWidth/2 stripHeight-70 progressWidth 18]);
+end
+
+% The trio: Play (framed) in the middle, a step button either side
+set(findobj(demoFigure, 'Tag', 'demoPanels_playFrame'), 'Units', 'pixels', 'Position', [centerX-30 44 60 44]);
+set(findobj(demoFigure, 'Tag', 'demoPanels_previousStep'), 'Position', [centerX-30-10-38 51 38 30]);
+set(findobj(demoFigure, 'Tag', 'demoPanels_nextStep'), 'Position', [centerX+30+10 51 38 30]);
+% The panel buttons, set apart from the trio (Sean, T003)
+set(findobj(demoFigure, 'Tag', 'demoPanels_previousPanel'), 'Position', [centerX-30-10-38-28-42 49 42 34]);
+set(findobj(demoFigure, 'Tag', 'demoPanels_nextPanel'), 'Position', [centerX+30+10+38+28 49 42 34]);
+% The speed row under Play: small minus and plus close beside the speed
+set(findobj(demoFigure, 'Tag', 'demoPanels_slower'), 'Position', [centerX-46 10 22 22]);
+set(findobj(demoFigure, 'Tag', 'demoPanels_speed'), 'Position', [centerX-23 12 46 18]);
+set(findobj(demoFigure, 'Tag', 'demoPanels_faster'), 'Position', [centerX+24 10 22 22]);
+% Close: always the bottom right corner
+set(findobj(demoFigure, 'Tag', 'demoPanels_close'), 'Position', [figureWidth-56 10 44 40]);
+
+% The plot axes: from just above the strip to the text at the top
+axesBottom = (stripHeight + 2 + 10)/figureHeight;
+if ~isempty(state) && axesBottom < 0.78
+    set(state.Axes, 'Units', 'normalized', 'OuterPosition', [0 axesBottom 1 0.80-axesBottom]);
+    fcn_INTERNAL_drawProgress(demoFigure); % its marker box is sized in pixels
+end
+end % Ends fcn_INTERNAL_layout
+
+%% fcn_INTERNAL_drawProgress
+function fcn_INTERNAL_drawProgress(demoFigure)
+% The progress bar (D027): light grey, darker up to the current step; a
+% dark tick between panels; a dot for each step, black for the steps
+% played and the current one, grey for the rest; and a clear box on the
+% current step's dot. Its x axis counts steps: step k of the whole demo
+% sits at x = k - 0.5.
+state = getappdata(demoFigure, 'demoPanelsState');
+progressAxes = state.ProgressAxes;
+delete(allchild(progressAxes));
+stepCounts = [state.Panels.Nsteps];
+numStepsTotal = sum(stepCounts);
+currentStep = sum(stepCounts(1:state.Panel-1)) + state.Step;
+set(progressAxes, 'XLim', [0 numStepsTotal], 'YLim', [0 1]);
+darkGrey = [0.17 0.17 0.17];
+midGrey = [0.53 0.53 0.53];
+rectangle(progressAxes, 'Position', [0 0.32 numStepsTotal 0.36], 'FaceColor', [0.82 0.82 0.82], 'EdgeColor', 'none', 'PickableParts', 'none');
+rectangle(progressAxes, 'Position', [0 0.32 currentStep-0.5 0.36], 'FaceColor', midGrey, 'EdgeColor', 'none', 'PickableParts', 'none');
+panelEnds = cumsum(stepCounts(1:end-1));
+for ith_tick = 1:numel(panelEnds)
+    if panelEnds(ith_tick) < currentStep
+        tickColor = darkGrey;
+    else
+        tickColor = [0.37 0.37 0.37];
+    end
+    line(progressAxes, panelEnds(ith_tick)*[1 1], [0.08 0.92], 'Color', tickColor, 'LineWidth', 2, 'PickableParts', 'none');
+end
+stepCenters = (1:numStepsTotal) - 0.5;
+isPlayed = (1:numStepsTotal) <= currentStep;
+line(progressAxes, stepCenters(isPlayed), 0.5*ones(1,sum(isPlayed)), 'LineStyle', 'none', 'Marker', 'o', ...
+    'MarkerSize', 4, 'MarkerFaceColor', [0 0 0], 'MarkerEdgeColor', [0 0 0], 'PickableParts', 'none');
+if any(~isPlayed)
+    line(progressAxes, stepCenters(~isPlayed), 0.5*ones(1,sum(~isPlayed)), 'LineStyle', 'none', 'Marker', 'o', ...
+        'MarkerSize', 4, 'MarkerFaceColor', midGrey, 'MarkerEdgeColor', midGrey, 'PickableParts', 'none');
+end
+% The marker: a clear box, 16 pixels square, on the current step's dot
+axesPixels = getpixelposition(progressAxes);
+boxHalfWidth = 8*numStepsTotal/max(axesPixels(3),1);
+rectangle(progressAxes, 'Position', [currentStep-0.5-boxHalfWidth 0.03 2*boxHalfWidth 0.94], ...
+    'FaceColor', 'none', 'EdgeColor', darkGrey, 'LineWidth', 1.5, 'Tag', 'demoPanels_progressMarker', 'PickableParts', 'none');
+end % Ends fcn_INTERNAL_drawProgress
+
+%% fcn_INTERNAL_progressClicked
+function fcn_INTERNAL_progressClicked(progressAxes, clickEvent)
+% A click on the progress bar jumps to the nearest step (Q049 A). The
+% click's point comes in its event data (IntersectionPoint, in the bar's
+% own units), so a test can give one too.
+clickedPoint = clickEvent.IntersectionPoint;
+fcn_INTERNAL_jumpToStep(ancestor(progressAxes, 'figure'), clickedPoint(1));
+end % Ends fcn_INTERNAL_progressClicked
+
+%% fcn_INTERNAL_jumpToStep
+function fcn_INTERNAL_jumpToStep(demoFigure, clickedX)
+% Moves to the step nearest x on the progress bar, pausing, as a step
+% button does
+state = getappdata(demoFigure, 'demoPanelsState');
+stepCounts = [state.Panels.Nsteps];
+stepNumber = min(max(ceil(clickedX), 1), sum(stepCounts));
+panelEnds = cumsum(stepCounts);
+state.Panel = find(stepNumber <= panelEnds, 1, 'first');
+state.Step = stepNumber - (panelEnds(state.Panel) - stepCounts(state.Panel));
+state.IsPlaying = false;
+state.ChangeCount = state.ChangeCount + 1;
+setappdata(demoFigure, 'demoPanelsState', state);
+fcn_INTERNAL_render(demoFigure);
+uiresume(demoFigure);
+end % Ends fcn_INTERNAL_jumpToStep
 
 %% fcn_INTERNAL_act
 function fcn_INTERNAL_act(demoFigure, action)
@@ -657,17 +794,19 @@ end
 set(findall(demoFigure, 'Tag', 'demoPanels_goal'), 'String', goalLine);
 set(findall(demoFigure, 'Tag', 'demoPanels_narration'), 'String', [thisPanel.Lines(:); stepLines(:)]);
 title(demoAxes, '');
+fcn_INTERNAL_drawProgress(demoFigure);
 fcn_INTERNAL_updateControls(demoFigure);
 drawnow;
 end % Ends fcn_INTERNAL_render
 
 %% fcn_INTERNAL_updateControls
 function fcn_INTERNAL_updateControls(demoFigure)
-% The label gives the panel and step; the speed shows between slower and
-% faster; the Play button shows what a click will do (two bars while
-% playing, a triangle while paused), and its hover text says it in words
+% The status line gives the panel and step; the speed shows between
+% slower and faster; the Play button shows what a click will do (two thin
+% bars while playing, a triangle while paused), and its hover text says
+% it in words
 state = getappdata(demoFigure, 'demoPanelsState');
-symbols = fcn_INTERNAL_symbols;
+playIcons = getappdata(demoFigure, 'demoPanelsPlayIcons');
 labelHandle = findobj(demoFigure, 'Tag', 'demoPanels_label');
 playHandle = findobj(demoFigure, 'Tag', 'demoPanels_play');
 speedHandle = findobj(demoFigure, 'Tag', 'demoPanels_speed');
@@ -678,10 +817,10 @@ else
     set(speedHandle, 'String', sprintf('%.2gx', state.PlaySpeed)); % 0.25x, 0.33x, 1.5x
 end
 if state.IsPlaying
-    set(playHandle, 'String', symbols.Pause, 'TooltipString', 'Pause (space bar)');
+    set(playHandle, 'CData', playIcons.pause, 'UserData', 'pause', 'TooltipString', 'Pause (space bar)');
     set(labelHandle, 'String', [countText '  (playing)']);
 else
-    set(playHandle, 'String', symbols.Play, 'TooltipString', 'Play (space bar)');
+    set(playHandle, 'CData', playIcons.play, 'UserData', 'play', 'TooltipString', 'Play (space bar)');
     set(labelHandle, 'String', [countText '  (paused)']);
 end
 end % Ends fcn_INTERNAL_updateControls
