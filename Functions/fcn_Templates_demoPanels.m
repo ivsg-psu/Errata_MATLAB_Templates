@@ -185,6 +185,8 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %   % panel buttons set apart; the speed row under Play; Close at the
 %   % bottom right. Icons are drawn by fcn_Templates_demoIcon, not taken
 %   % from a font. A new figure opens 760 x 720 pixels.
+% - The strip is 170 pixels tall (was 150, which put the progress bar on
+%   % Play's frame; Sean, T003, 03:58)
 
 % TO-DO:
 %
@@ -435,9 +437,9 @@ function progressAxes = fcn_INTERNAL_makeControls(demoFigure)
 % icon, so a test can read which icon it shows.
 stripColor = [0.91 0.91 0.91];
 buttonColor = [0.97 0.97 0.97];
-uipanel(demoFigure, 'Units', 'pixels', 'Position', [0 150 100 2], 'BorderType', 'none', ...
+uipanel(demoFigure, 'Units', 'pixels', 'Position', [0 170 100 2], 'BorderType', 'none', ...
     'BackgroundColor', [0.37 0.37 0.37], 'Tag', 'demoPanels_separator');
-strip = uipanel(demoFigure, 'Units', 'pixels', 'Position', [0 0 100 150], 'BorderType', 'none', ...
+strip = uipanel(demoFigure, 'Units', 'pixels', 'Position', [0 0 100 170], 'BorderType', 'none', ...
     'BackgroundColor', stripColor, 'Tag', 'demoPanels_strip');
 
 % The status line (panel, step, playing or paused), centered
@@ -511,7 +513,7 @@ end % Ends fcn_INTERNAL_makeControls
 function fcn_INTERNAL_layout(demoFigure)
 % Places the control strip and everything in it, in pixels, so the
 % controls keep their sizes whatever the figure's size (layout L3, D027):
-% the strip, a fixed 150 pixels tall, runs along the bottom under a dark
+% the strip, a fixed 170 pixels tall, runs along the bottom under a dark
 % line; the status line is centered at its top, the progress bar under
 % it; the step and play trio is centered under the plot, with the two
 % panel buttons set apart from it; the small speed row sits under Play,
@@ -525,7 +527,7 @@ state = getappdata(demoFigure, 'demoPanelsState');
 figurePosition = getpixelposition(demoFigure);
 figureWidth = figurePosition(3);
 figureHeight = figurePosition(4);
-stripHeight = 150;
+stripHeight = 170; % 150 put the progress bar on top of Play's frame (Sean, T003, 03:58)
 centerX = figureWidth/2;
 
 set(findobj(demoFigure, 'Tag', 'demoPanels_strip'), 'Units', 'pixels', 'Position', [0 0 figureWidth stripHeight]);

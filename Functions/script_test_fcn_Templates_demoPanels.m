@@ -165,6 +165,14 @@ assert(all(cellfun(@(name) controlBox.(name)(2) + controlBox.(name)(4), speedRow
 assert(abs(middleOf(controlBox.demoPanels_speed) - middleOf(controlBox.demoPanels_play)) <= 2, 'the speed is not centered under Play');
 assert(controlBox.demoPanels_slower(3) < controlBox.demoPanels_previousStep(3), 'minus is not smaller than the other buttons');
 assert(figurePixels(3) - (controlBox.demoPanels_close(1) + controlBox.demoPanels_close(3)) <= 20 && controlBox.demoPanels_close(2) <= 20, 'Close is not at the bottom right');
+% Rows do not touch: the progress bar is at least 8 pixels above Play's
+% frame, and the status line at least 6 pixels above the bar (Sean, T003:
+% the bar sat on Play's frame)
+progressBox = getpixelposition(findall(demoFigure,'Tag','demoPanels_progress'), true);
+playFrameBox = getpixelposition(findall(demoFigure,'Tag','demoPanels_playFrame'), true);
+statusBox = getpixelposition(findobj(demoFigure,'Tag','demoPanels_label'), true);
+assert(progressBox(2) >= playFrameBox(2) + playFrameBox(4) + 8, 'the progress bar is too close to Play');
+assert(statusBox(2) >= progressBox(2) + progressBox(4) + 6, 'the status line is too close to the progress bar');
 mainAxesBox = getpixelposition(findobj(demoFigure,'Type','axes'), true);
 stripBox = getpixelposition(findall(demoFigure,'Tag','demoPanels_strip'));
 assert(mainAxesBox(2) > stripBox(2) + stripBox(4), 'the plot axes reach into the control strip');
