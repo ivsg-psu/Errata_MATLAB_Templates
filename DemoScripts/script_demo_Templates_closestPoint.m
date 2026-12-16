@@ -6,15 +6,20 @@
 % this repo's folders on the path), then either choose this demo from its
 % menu, or type:
 %       script_demo_Templates_closestPoint
+% To open it at a chosen panel (as an explanation file may ask), set
+% demoStartPanel first:
+%       demoStartPanel = 3; script_demo_Templates_closestPoint
 %
-% It shows its work in one figure, whose title narrates each step; it
-% prints nothing to the Command Window. The last step waits for a key
-% press in the figure, or for the figure to be closed.
+% It shows its work as panels in one figure, played by
+% fcn_Templates_demoPanels: the text at the top narrates each panel, and
+% the buttons along the bottom go back and forward, pause, and change
+% speed. It prints nothing to the Command Window. It ends when the reader
+% presses Close (or q, or Escape) or closes the figure.
 %
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v1.0 (2026-12-06)
+% IVSG template: demo script v2.0 (2026-12-16)
 
 % REVISION HISTORY:
 %
@@ -30,6 +35,15 @@
 % - A key press or click at the end closes the figure, and the last line
 %   % of the title says so (PlotRoad's request W019; under matlab -batch
 %   % or a hidden figure, unchanged)
+%
+% 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Demo script v2.0: the demo is a list of panels played by
+%   % fcn_Templates_demoPanels (VertexSkeleton's request W026, Templates
+%   % W034): results are computed first, then each panel redraws the
+%   % scene from scratch up to its step; demoStartPanel opens it at a
+%   % chosen panel. The helper functions openDemoFigure, narrate and
+%   % waitForUser are gone; the distance labels are drawn last instead of
+%   % being raised with uistack.
 
 % TO-DO:
 %
@@ -38,17 +52,18 @@
 
 
 %% Settings for this demo
-secondsPerStep = 2; % at least 2 s per step, so each step can be read
+secondsPerStep = 2; % how long each step shows while playing
 
 %% Check that this repo is set up
 % Demo scripts use the repo's functions, so the path must be set first.
-if ~exist('fcn_Templates_calculatePathLength','file')
+if ~exist('fcn_Templates_calculatePathLength','file') || ~exist('fcn_Templates_demoPanels','file')
 	error('Run script_demo_Templates first, from the repo root: it puts this repo''s folders on the path.');
 end
 
-%% The goal, in the figure's title
+%% The goal, and the panel to start at
 % The menu sets demoMenuChoice just before it runs this script, so the
-% figure carries the option's number.
+% figure carries the option's number. A reader (or an explanation file)
+% may set demoStartPanel to open the demo at that panel.
 if exist('demoMenuChoice','var')
 	demoLabel = sprintf('Demo %s', demoMenuChoice);
 	clear demoMenuChoice
@@ -56,93 +71,77 @@ else
 	demoLabel = 'Demo';
 end
 goalText = sprintf('%s: find the point on a path closest to a given point', demoLabel);
+if exist('demoStartPanel','var')
+	startPanel = demoStartPanel;
+	clear demoStartPanel
+else
+	startPanel = 1;
+end
 
-demoFigure = fcn_INTERNAL_openDemoFigure('script_demo_Templates_closestPoint', goalText);
-demoAxes = axes(demoFigure);
-hold(demoAxes,'on');
-grid(demoAxes,'on');
-axis(demoAxes,'equal');
-xlim(demoAxes,[-1 9]);
-ylim(demoAxes,[-1 8]);
-xlabel(demoAxes,'x');
-ylabel(demoAxes,'y');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{'Goal: find where a path comes nearest to a point Q, and how far along the path that is'}, secondsPerStep);
-
-%% Setup: the path and the point Q
+%% The work: every result the panels show, computed first
+% The path and the point Q
 pathXY = [0 0; 4 0; 6 3; 2 6];
 queryXY = [3 3];
 numSegments = size(pathXY,1) - 1;
-plot(demoAxes, pathXY(:,1), pathXY(:,2), 'b-o', 'LineWidth', 1.5, 'MarkerFaceColor', 'b', ...
-	'DisplayName', 'The path, from P1 to P4');
-fcn_INTERNAL_labelPoints(demoAxes, pathXY);
-plot(demoAxes, queryXY(1), queryXY(2), 'ks', 'MarkerSize', 10, 'MarkerFaceColor', 'y', ...
-	'DisplayName', 'The point Q');
-text(demoAxes, queryXY(1)-0.3, queryXY(2), 'Q', 'HorizontalAlignment', 'right');
-legend(demoAxes, 'Location', 'northeast');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Setup: a path of %.0f segments, and the point Q = (%.0f, %.0f)', numSegments, queryXY(1), queryXY(2))}, secondsPerStep);
 
-%% Step 1: the closest point on each segment, one at a time
-% On a segment from A to B, the closest point to Q is A + f*(B - A), where
-% f is Q's projection onto the segment, kept between 0 (at A) and 1 (at B).
+% The closest point on each segment. On a segment from A to B, the
+% closest point to Q is A + f*(B - A), where f is Q's projection onto the
+% segment, kept between 0 (at A) and 1 (at B).
 closestXY = zeros(numSegments,2);
 closestFraction = zeros(numSegments,1);
 closestDistance = zeros(numSegments,1);
-distanceLabels = gobjects(numSegments,1);
 for ith_segment = 1:numSegments
 	startXY = pathXY(ith_segment,:);
 	segmentVector = pathXY(ith_segment+1,:) - startXY;
 	closestFraction(ith_segment) = min(max(dot(queryXY - startXY, segmentVector)/dot(segmentVector, segmentVector), 0), 1);
 	closestXY(ith_segment,:) = startXY + closestFraction(ith_segment)*segmentVector;
 	closestDistance(ith_segment) = norm(queryXY - closestXY(ith_segment,:));
-	gapLine = plot(demoAxes, [queryXY(1) closestXY(ith_segment,1)], [queryXY(2) closestXY(ith_segment,2)], ...
-		':', 'Color', [0.4 0.4 0.4], 'LineWidth', 1.5, 'DisplayName', 'From Q to each segment''s closest point');
-	if ith_segment > 1
-		set(gapLine, 'HandleVisibility', 'off'); % one legend entry for all of them
-	end
-	plot(demoAxes, closestXY(ith_segment,1), closestXY(ith_segment,2), 'o', 'Color', [0.4 0.4 0.4], ...
-		'MarkerFaceColor', 'w', 'HandleVisibility', 'off');
-	middleXY = (queryXY + closestXY(ith_segment,:))/2;
-	distanceLabels(ith_segment) = text(demoAxes, middleXY(1), middleXY(2), sprintf('%.2f', closestDistance(ith_segment)), ...
-		'BackgroundColor', 'w', 'EdgeColor', [0.4 0.4 0.4], 'HorizontalAlignment', 'center');
-	fcn_INTERNAL_narrate(demoAxes, goalText, ...
-		{sprintf('Step 1: on segment P%.0f to P%.0f, the closest point to Q is %.2f away', ...
-		ith_segment, ith_segment+1, closestDistance(ith_segment))}, secondsPerStep);
 end
 
-%% Step 2: the nearest of those
+% The nearest of those
 [nearestDistance, nearestSegment] = min(closestDistance);
 nearestXY = closestXY(nearestSegment,:);
-plot(demoAxes, [queryXY(1) nearestXY(1)], [queryXY(2) nearestXY(2)], 'r-', 'LineWidth', 2.5, ...
-	'DisplayName', sprintf('Nearest: %.2f away', nearestDistance));
-plot(demoAxes, nearestXY(1), nearestXY(2), 'p', 'MarkerSize', 18, 'MarkerFaceColor', 'r', ...
-	'MarkerEdgeColor', 'k', 'DisplayName', sprintf('Closest point on the path (%.2f, %.2f)', nearestXY(1), nearestXY(2)));
-uistack(distanceLabels, 'top'); % keep the distances readable above the new lines
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 2: the nearest of the %.0f is on segment P%.0f to P%.0f, %.2f from Q', ...
-	numSegments, nearestSegment, nearestSegment+1, nearestDistance)}, secondsPerStep);
 
-%% Step 3: how far along the path that point is
+% How far along the path that point is
 [~, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY);
 segmentLengths = diff(cumulativeDistance);
 stationOfNearest = cumulativeDistance(nearestSegment) + closestFraction(nearestSegment)*segmentLengths(nearestSegment);
-alongXY = [pathXY(1:nearestSegment,:); nearestXY];
-plot(demoAxes, alongXY(:,1), alongXY(:,2), 'g-', 'LineWidth', 4, ...
-	'DisplayName', sprintf('Along the path to it: s = %.2f', stationOfNearest));
-uistack(distanceLabels, 'top');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 3: it is s = %.2f along the path: P%.0f is at s = %.2f, plus %.2f of that segment''s %.2f', ...
-	stationOfNearest, nearestSegment, cumulativeDistance(nearestSegment), closestFraction(nearestSegment), ...
-	segmentLengths(nearestSegment))}, secondsPerStep);
 
-%% Summary, then wait for the user
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Summary: the path comes nearest to Q at (%.2f, %.2f), %.2f away, s = %.2f along the path.', ...
+% What the drawing function needs, in one structure
+sceneData.PathXY = pathXY;
+sceneData.QueryXY = queryXY;
+sceneData.ClosestXY = closestXY;
+sceneData.ClosestDistance = closestDistance;
+sceneData.NearestSegment = nearestSegment;
+sceneData.NearestDistance = nearestDistance;
+sceneData.NearestXY = nearestXY;
+sceneData.StationOfNearest = stationOfNearest;
+
+%% The panels: one per step of the story
+% Each panel's drawing function draws the whole scene up to that panel
+% (its "stage"), from scratch, so any panel can be shown again. Step 1
+% has one step per segment.
+drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex);
+panels = [ ...
+	fcn_INTERNAL_makePanel({'Goal: find where a path comes nearest to a point Q, and how far along the path that is'}, ...
+	1, secondsPerStep, drawStage(1)); ...
+	fcn_INTERNAL_makePanel({sprintf('Setup: a path of %.0f segments, and the point Q = (%.0f, %.0f)', numSegments, queryXY(1), queryXY(2))}, ...
+	1, secondsPerStep, drawStage(2)); ...
+	fcn_INTERNAL_makePanel({'Step 1: the closest point to Q on each segment, one segment at a time'}, ...
+	numSegments, secondsPerStep, drawStage(3)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 2: the nearest of the %.0f is on segment P%.0f to P%.0f, %.2f from Q', ...
+	numSegments, nearestSegment, nearestSegment+1, nearestDistance)}, 1, secondsPerStep, drawStage(4)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 3: it is s = %.2f along the path: P%.0f is at s = %.2f, plus %.2f of that segment''s %.2f', ...
+	stationOfNearest, nearestSegment, cumulativeDistance(nearestSegment), closestFraction(nearestSegment), ...
+	segmentLengths(nearestSegment))}, 1, secondsPerStep, drawStage(5)); ...
+	fcn_INTERNAL_makePanel({sprintf('Summary: the path comes nearest to Q at (%.2f, %.2f), %.2f away, s = %.2f along the path.', ...
 	nearestXY(1), nearestXY(2), nearestDistance, stationOfNearest); ...
 	'Notice: the nearest point need not be one of the path''s own points: here it is inside a segment.'; ...
-	'Press any key or click in this figure to end the demo and close the figure.'}, 0);
-fcn_INTERNAL_waitForUser(demoFigure);
+	'Press Close (or q) to end the demo; the arrow keys step back and forward through it.'}, ...
+	1, secondsPerStep, drawStage(5))];
+
+%% Play the panels
+fcn_Templates_demoPanels(panels, Goal=goalText, FigureTag='script_demo_Templates_closestPoint', StartPanel=startPanel);
 
 
 %% Functions follow
@@ -157,21 +156,95 @@ fcn_INTERNAL_waitForUser(demoFigure);
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%% fcn_INTERNAL_openDemoFigure
-function demoFigure = fcn_INTERNAL_openDemoFigure(figureTag, figureName)
-% One figure per demo: reuse this demo's figure if it is still open
-demoFigure = findobj(groot, 'Type', 'figure', 'Tag', figureTag);
-if isempty(demoFigure)
-	demoFigure = figure('Tag', figureTag);
-else
-	demoFigure = demoFigure(1);
-	clf(demoFigure);
-	if strcmp(demoFigure.Visible, 'on')
-		figure(demoFigure); % bring it to the front
+%% fcn_INTERNAL_makePanel
+function panel = fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)
+% One panel, with the fields fcn_Templates_demoPanels reads
+panel.Lines = lines;
+panel.Nsteps = numSteps;
+panel.Seconds = secondsPerStep;
+panel.DrawFcn = drawFunction;
+end % Ends fcn_INTERNAL_makePanel
+
+%% fcn_INTERNAL_drawScene
+function stepLines = fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex)
+% Draws the scene up to a stage (1 the goal, 2 the path and Q, 3 each
+% segment's closest point, 4 the nearest of them, 5 the distance along
+% the path to it) into cleared axes. At stage 3, stepIndex says how many
+% segments to show, and the step's line names the one just added.
+stepLines = {};
+pathXY = sceneData.PathXY;
+queryXY = sceneData.QueryXY;
+closestXY = sceneData.ClosestXY;
+numSegments = size(pathXY,1) - 1;
+grid(demoAxes,'on');
+axis(demoAxes,'equal');
+xlim(demoAxes,[-1 9]);
+ylim(demoAxes,[-1 8]);
+xlabel(demoAxes,'x');
+ylabel(demoAxes,'y');
+
+% Stage 2: the path and the point Q
+if stage >= 2
+	plot(demoAxes, pathXY(:,1), pathXY(:,2), 'b-o', 'LineWidth', 1.5, 'MarkerFaceColor', 'b', ...
+		'DisplayName', 'The path, from P1 to P4');
+	fcn_INTERNAL_labelPoints(demoAxes, pathXY);
+	plot(demoAxes, queryXY(1), queryXY(2), 'ks', 'MarkerSize', 10, 'MarkerFaceColor', 'y', ...
+		'DisplayName', 'The point Q');
+	text(demoAxes, queryXY(1)-0.3, queryXY(2), 'Q', 'HorizontalAlignment', 'right');
+end
+
+% Stage 3: from Q to each segment's closest point; at stage 3 itself, only
+% the segments up to this step
+numSegmentsShown = 0;
+if stage >= 3
+	if 3 == stage
+		numSegmentsShown = stepIndex;
+	else
+		numSegmentsShown = numSegments;
+	end
+	for ith_segment = 1:numSegmentsShown
+		gapLine = plot(demoAxes, [queryXY(1) closestXY(ith_segment,1)], [queryXY(2) closestXY(ith_segment,2)], ...
+			':', 'Color', [0.4 0.4 0.4], 'LineWidth', 1.5, 'DisplayName', 'From Q to each segment''s closest point');
+		if ith_segment > 1
+			set(gapLine, 'HandleVisibility', 'off'); % one legend entry for all of them
+		end
+		plot(demoAxes, closestXY(ith_segment,1), closestXY(ith_segment,2), 'o', 'Color', [0.4 0.4 0.4], ...
+			'MarkerFaceColor', 'w', 'HandleVisibility', 'off');
+	end
+	if 3 == stage
+		stepLines = {sprintf('On segment P%.0f to P%.0f, the closest point to Q is %.2f away', ...
+			stepIndex, stepIndex+1, sceneData.ClosestDistance(stepIndex))};
 	end
 end
-set(demoFigure, 'Name', figureName, 'NumberTitle', 'off');
-end % Ends fcn_INTERNAL_openDemoFigure
+
+% Stage 5 (drawn before the nearest point, so the star stays on top): the
+% path from its start to the nearest point
+if stage >= 5
+	alongXY = [pathXY(1:sceneData.NearestSegment,:); sceneData.NearestXY];
+	plot(demoAxes, alongXY(:,1), alongXY(:,2), 'g-', 'LineWidth', 4, ...
+		'DisplayName', sprintf('Along the path to it: s = %.2f', sceneData.StationOfNearest));
+end
+
+% Stage 4: the nearest of the closest points
+if stage >= 4
+	nearestXY = sceneData.NearestXY;
+	plot(demoAxes, [queryXY(1) nearestXY(1)], [queryXY(2) nearestXY(2)], 'r-', 'LineWidth', 2.5, ...
+		'DisplayName', sprintf('Nearest: %.2f away', sceneData.NearestDistance));
+	plot(demoAxes, nearestXY(1), nearestXY(2), 'p', 'MarkerSize', 18, 'MarkerFaceColor', 'r', ...
+		'MarkerEdgeColor', 'k', 'DisplayName', sprintf('Closest point on the path (%.2f, %.2f)', nearestXY(1), nearestXY(2)));
+end
+
+% The distance labels last, so they stay readable above every line
+for ith_segment = 1:numSegmentsShown
+	middleXY = (queryXY + closestXY(ith_segment,:))/2;
+	text(demoAxes, middleXY(1), middleXY(2), sprintf('%.2f', sceneData.ClosestDistance(ith_segment)), ...
+		'BackgroundColor', 'w', 'EdgeColor', [0.4 0.4 0.4], 'HorizontalAlignment', 'center');
+end
+
+if stage >= 2
+	legend(demoAxes, 'Location', 'northeast');
+end
+end % Ends fcn_INTERNAL_drawScene
 
 %% fcn_INTERNAL_labelPoints
 function pointLabels = fcn_INTERNAL_labelPoints(demoAxes, pathXY)
@@ -219,34 +292,3 @@ for ith_point = 1:numPoints
 		'HorizontalAlignment', horizontalAlignment, 'VerticalAlignment', verticalAlignment);
 end
 end % Ends fcn_INTERNAL_labelPoints
-
-%% fcn_INTERNAL_narrate
-function fcn_INTERNAL_narrate(demoAxes, goalText, stepLines, secondsToShow)
-% The title narrates: the goal on top, then this step's lines. Then a
-% pause, so the step can be read before the next one changes the figure.
-title(demoAxes, [{goalText}; stepLines(:)], 'Interpreter', 'none');
-drawnow;
-pause(secondsToShow);
-end % Ends fcn_INTERNAL_narrate
-
-%% fcn_INTERNAL_waitForUser
-function fcn_INTERNAL_waitForUser(demoFigure)
-% Keeps the result on screen until a key press in the figure, a click, or
-% the figure is closed; a key press or click then closes the figure, so
-% the demo ends cleanly. With no one to press a key (matlab -batch, or a
-% hidden figure), waits 5 s instead and leaves the figure open, so a test
-% can check it.
-if batchStartupOptionUsed || strcmp(demoFigure.Visible, 'off')
-	pause(5);
-	return
-end
-set(groot, 'CurrentFigure', demoFigure); % waitforbuttonpress watches this figure
-try
-	waitforbuttonpress;
-catch
-	% The figure was closed: that also ends the demo
-end
-if ishghandle(demoFigure)
-	close(demoFigure); % a key press or click ends the demo and closes its figure
-end
-end % Ends fcn_INTERNAL_waitForUser

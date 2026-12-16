@@ -6,15 +6,20 @@
 % this repo's folders on the path), then either choose this demo from its
 % menu, or type:
 %       script_demo_Templates_findHalfway
+% To open it at a chosen panel (as an explanation file may ask), set
+% demoStartPanel first:
+%       demoStartPanel = 3; script_demo_Templates_findHalfway
 %
-% It shows its work in one figure, whose title narrates each step; it
-% prints nothing to the Command Window. The last step waits for a key
-% press in the figure, or for the figure to be closed.
+% It shows its work as panels in one figure, played by
+% fcn_Templates_demoPanels: the text at the top narrates each panel, and
+% the buttons along the bottom go back and forward, pause, and change
+% speed. It prints nothing to the Command Window. It ends when the reader
+% presses Close (or q, or Escape) or closes the figure.
 %
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v1.0 (2026-12-06)
+% IVSG template: demo script v2.0 (2026-12-16)
 
 % REVISION HISTORY:
 %
@@ -31,6 +36,14 @@
 % - A key press or click at the end closes the figure, and the last line
 %   % of the title says so (PlotRoad's request W019; under matlab -batch
 %   % or a hidden figure, unchanged)
+%
+% 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Demo script v2.0: the demo is a list of panels played by
+%   % fcn_Templates_demoPanels (VertexSkeleton's request W026, Templates
+%   % W034): results are computed first, then each panel redraws the
+%   % scene from scratch up to its step; demoStartPanel opens it at a
+%   % chosen panel. The helper functions openDemoFigure, narrate and
+%   % waitForUser are gone.
 
 % TO-DO:
 %
@@ -39,17 +52,18 @@
 
 
 %% Settings for this demo
-secondsPerStep = 2; % at least 2 s per step, so each step can be read
+secondsPerStep = 2; % how long each step shows while playing
 
 %% Check that this repo is set up
 % Demo scripts use the repo's functions, so the path must be set first.
-if ~exist('fcn_Templates_calculatePathLength','file')
+if ~exist('fcn_Templates_calculatePathLength','file') || ~exist('fcn_Templates_demoPanels','file')
 	error('Run script_demo_Templates first, from the repo root: it puts this repo''s folders on the path.');
 end
 
-%% The goal, in the figure's title
+%% The goal, and the panel to start at
 % The menu sets demoMenuChoice just before it runs this script, so the
-% figure carries the option's number.
+% figure carries the option's number. A reader (or an explanation file)
+% may set demoStartPanel to open the demo at that panel.
 if exist('demoMenuChoice','var')
 	demoLabel = sprintf('Demo %s', demoMenuChoice);
 	clear demoMenuChoice
@@ -57,78 +71,73 @@ else
 	demoLabel = 'Demo';
 end
 goalText = sprintf('%s: find the point halfway along a path', demoLabel);
+if exist('demoStartPanel','var')
+	startPanel = demoStartPanel;
+	clear demoStartPanel
+else
+	startPanel = 1;
+end
 
-demoFigure = fcn_INTERNAL_openDemoFigure('script_demo_Templates_findHalfway', goalText);
-demoAxes = axes(demoFigure);
-hold(demoAxes,'on');
-grid(demoAxes,'on');
-axis(demoAxes,'equal');
-xlim(demoAxes,[-1 9]);
-ylim(demoAxes,[-1 8]);
-xlabel(demoAxes,'x');
-ylabel(demoAxes,'y');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{'Goal: find where a path is half done, measured by distance along the path'}, secondsPerStep);
-
-%% Setup: the path
+%% The work: every result the panels show, computed first
 pathXY = [0 0; 5 0; 5 4; 1 7];
 numPoints = size(pathXY,1);
-plot(demoAxes, pathXY(:,1), pathXY(:,2), 'b-o', 'LineWidth', 1.5, 'MarkerFaceColor', 'b', ...
-	'DisplayName', 'The path, from P1 to P4');
-pointLabels = fcn_INTERNAL_labelPoints(demoAxes, pathXY);
-legend(demoAxes, 'Location', 'northeast');
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Setup: a path of %.0f points, P1 to P%.0f, with segments of different lengths', numPoints, numPoints)}, secondsPerStep);
 
-%% Step 1: the distance along the path at each point
+% The distance along the path at each point
 [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY);
-for ith_point = 1:numPoints
-	% The s value goes under the point's name, outside the path's corner
-	set(pointLabels(ith_point), 'String', {sprintf('P%.0f', ith_point); sprintf('s = %.0f', cumulativeDistance(ith_point))});
-end
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 1: the distance along the path, s, at each point; the whole path is %.1f long', totalLength)}, secondsPerStep);
 
-%% Step 2: half the length, and the segment it falls in
+% Half the length, and the segment it falls in (it starts at this point)
 halfDistance = totalLength/2;
-segmentIndex = find(cumulativeDistance <= halfDistance, 1, 'last'); % the segment starts at this point
-plot(demoAxes, pathXY(segmentIndex:segmentIndex+1,1), pathXY(segmentIndex:segmentIndex+1,2), ...
-	'-', 'Color', [1 0.6 0], 'LineWidth', 6, 'DisplayName', sprintf('The segment where s = %.1f', halfDistance));
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 2: half of %.1f is %.1f; s passes %.1f between P%.0f (s = %.0f) and P%.0f (s = %.0f)', ...
-	totalLength, halfDistance, halfDistance, segmentIndex, cumulativeDistance(segmentIndex), ...
-	segmentIndex+1, cumulativeDistance(segmentIndex+1))}, secondsPerStep);
+segmentIndex = find(cumulativeDistance <= halfDistance, 1, 'last');
 
-%% Step 3: go the rest of the way along that segment
+% Go the rest of the way along that segment
 segmentLength = cumulativeDistance(segmentIndex+1) - cumulativeDistance(segmentIndex);
 distanceIntoSegment = halfDistance - cumulativeDistance(segmentIndex);
 fractionOfSegment = distanceIntoSegment/segmentLength;
 halfwayXY = pathXY(segmentIndex,:) + fractionOfSegment*(pathXY(segmentIndex+1,:) - pathXY(segmentIndex,:));
-plot(demoAxes, halfwayXY(1), halfwayXY(2), 'p', 'MarkerSize', 18, 'MarkerFaceColor', 'r', 'MarkerEdgeColor', 'k', ...
-	'DisplayName', sprintf('Halfway point (%.1f, %.1f)', halfwayXY(1), halfwayXY(2)));
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 3: go %.1f of the segment''s %.1f (a fraction %.2f) past P%.0f: the halfway point', ...
-	distanceIntoSegment, segmentLength, fractionOfSegment, segmentIndex)}, secondsPerStep);
 
-%% Step 4: check, by measuring each half
+% Check, by measuring each half
 firstHalfXY = [pathXY(1:segmentIndex,:); halfwayXY];
 secondHalfXY = [halfwayXY; pathXY(segmentIndex+1:end,:)];
 firstHalfLength = fcn_Templates_calculatePathLength(firstHalfXY);
 secondHalfLength = fcn_Templates_calculatePathLength(secondHalfXY);
-plot(demoAxes, firstHalfXY(:,1), firstHalfXY(:,2), 'g-', 'LineWidth', 3, ...
-	'DisplayName', sprintf('First half: %.1f long', firstHalfLength));
-plot(demoAxes, secondHalfXY(:,1), secondHalfXY(:,2), 'm-', 'LineWidth', 3, ...
-	'DisplayName', sprintf('Second half: %.1f long', secondHalfLength));
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Step 4: check: the path up to the point is %.1f long, the rest %.1f', firstHalfLength, secondHalfLength)}, secondsPerStep);
 
-%% Summary, then wait for the user
-fcn_INTERNAL_narrate(demoAxes, goalText, ...
-	{sprintf('Summary: halfway along this %.1f-long path is (%.1f, %.1f), on the segment P%.0f to P%.0f.', ...
+% What the drawing function needs, in one structure
+sceneData.PathXY = pathXY;
+sceneData.CumulativeDistance = cumulativeDistance;
+sceneData.HalfDistance = halfDistance;
+sceneData.SegmentIndex = segmentIndex;
+sceneData.HalfwayXY = halfwayXY;
+sceneData.FirstHalfXY = firstHalfXY;
+sceneData.SecondHalfXY = secondHalfXY;
+sceneData.FirstHalfLength = firstHalfLength;
+sceneData.SecondHalfLength = secondHalfLength;
+
+%% The panels: one per step of the story
+% Each panel's drawing function draws the whole scene up to that panel
+% (its "stage"), from scratch, so any panel can be shown again.
+drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sceneData, stage);
+panels = [ ...
+	fcn_INTERNAL_makePanel({'Goal: find where a path is half done, measured by distance along the path'}, ...
+	1, secondsPerStep, drawStage(1)); ...
+	fcn_INTERNAL_makePanel({sprintf('Setup: a path of %.0f points, P1 to P%.0f, with segments of different lengths', numPoints, numPoints)}, ...
+	1, secondsPerStep, drawStage(2)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 1: the distance along the path, s, at each point; the whole path is %.1f long', totalLength)}, ...
+	1, secondsPerStep, drawStage(3)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 2: half of %.1f is %.1f; s passes %.1f between P%.0f (s = %.0f) and P%.0f (s = %.0f)', ...
+	totalLength, halfDistance, halfDistance, segmentIndex, cumulativeDistance(segmentIndex), ...
+	segmentIndex+1, cumulativeDistance(segmentIndex+1))}, 1, secondsPerStep, drawStage(4)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 3: go %.1f of the segment''s %.1f (a fraction %.2f) past P%.0f: the halfway point', ...
+	distanceIntoSegment, segmentLength, fractionOfSegment, segmentIndex)}, 1, secondsPerStep, drawStage(5)); ...
+	fcn_INTERNAL_makePanel({sprintf('Step 4: check: the path up to the point is %.1f long, the rest %.1f', firstHalfLength, secondHalfLength)}, ...
+	1, secondsPerStep, drawStage(6)); ...
+	fcn_INTERNAL_makePanel({sprintf('Summary: halfway along this %.1f-long path is (%.1f, %.1f), on the segment P%.0f to P%.0f.', ...
 	totalLength, halfwayXY(1), halfwayXY(2), segmentIndex, segmentIndex+1); ...
 	'Notice: halfway is by distance along the path, not the middle of the list of points.'; ...
-	'Press any key or click in this figure to end the demo and close the figure.'}, 0);
-fcn_INTERNAL_waitForUser(demoFigure);
+	'Press Close (or q) to end the demo; the arrow keys step back and forward through it.'}, ...
+	1, secondsPerStep, drawStage(6))];
+
+%% Play the panels
+fcn_Templates_demoPanels(panels, Goal=goalText, FigureTag='script_demo_Templates_findHalfway', StartPanel=startPanel);
 
 
 %% Functions follow
@@ -143,21 +152,69 @@ fcn_INTERNAL_waitForUser(demoFigure);
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%% fcn_INTERNAL_openDemoFigure
-function demoFigure = fcn_INTERNAL_openDemoFigure(figureTag, figureName)
-% One figure per demo: reuse this demo's figure if it is still open
-demoFigure = findobj(groot, 'Type', 'figure', 'Tag', figureTag);
-if isempty(demoFigure)
-	demoFigure = figure('Tag', figureTag);
-else
-	demoFigure = demoFigure(1);
-	clf(demoFigure);
-	if strcmp(demoFigure.Visible, 'on')
-		figure(demoFigure); % bring it to the front
+%% fcn_INTERNAL_makePanel
+function panel = fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)
+% One panel, with the fields fcn_Templates_demoPanels reads
+panel.Lines = lines;
+panel.Nsteps = numSteps;
+panel.Seconds = secondsPerStep;
+panel.DrawFcn = drawFunction;
+end % Ends fcn_INTERNAL_makePanel
+
+%% fcn_INTERNAL_drawScene
+function stepLines = fcn_INTERNAL_drawScene(demoAxes, sceneData, stage)
+% Draws the scene up to a stage (1 the goal, 2 the path, 3 the s values,
+% 4 the segment holding half the length, 5 the halfway point, 6 the two
+% halves) into cleared axes.
+stepLines = {};
+pathXY = sceneData.PathXY;
+numPoints = size(pathXY,1);
+segmentIndex = sceneData.SegmentIndex;
+grid(demoAxes,'on');
+axis(demoAxes,'equal');
+xlim(demoAxes,[-1 9]);
+ylim(demoAxes,[-1 8]);
+xlabel(demoAxes,'x');
+ylabel(demoAxes,'y');
+
+% Stage 2: the path and its point names
+if stage >= 2
+	plot(demoAxes, pathXY(:,1), pathXY(:,2), 'b-o', 'LineWidth', 1.5, 'MarkerFaceColor', 'b', ...
+		'DisplayName', 'The path, from P1 to P4');
+	pointLabels = fcn_INTERNAL_labelPoints(demoAxes, pathXY);
+end
+
+% Stage 3: the s value goes under each point's name, outside the corner
+if stage >= 3
+	for ith_point = 1:numPoints
+		set(pointLabels(ith_point), 'String', {sprintf('P%.0f', ith_point); sprintf('s = %.0f', sceneData.CumulativeDistance(ith_point))});
 	end
 end
-set(demoFigure, 'Name', figureName, 'NumberTitle', 'off');
-end % Ends fcn_INTERNAL_openDemoFigure
+
+% Stage 4: the segment where s passes half the length
+if stage >= 4
+	plot(demoAxes, pathXY(segmentIndex:segmentIndex+1,1), pathXY(segmentIndex:segmentIndex+1,2), ...
+		'-', 'Color', [1 0.6 0], 'LineWidth', 6, 'DisplayName', sprintf('The segment where s = %.1f', sceneData.HalfDistance));
+end
+
+% Stage 6 (drawn before the star, so the star stays on top): the two halves
+if stage >= 6
+	plot(demoAxes, sceneData.FirstHalfXY(:,1), sceneData.FirstHalfXY(:,2), 'g-', 'LineWidth', 3, ...
+		'DisplayName', sprintf('First half: %.1f long', sceneData.FirstHalfLength));
+	plot(demoAxes, sceneData.SecondHalfXY(:,1), sceneData.SecondHalfXY(:,2), 'm-', 'LineWidth', 3, ...
+		'DisplayName', sprintf('Second half: %.1f long', sceneData.SecondHalfLength));
+end
+
+% Stage 5: the halfway point
+if stage >= 5
+	plot(demoAxes, sceneData.HalfwayXY(1), sceneData.HalfwayXY(2), 'p', 'MarkerSize', 18, 'MarkerFaceColor', 'r', 'MarkerEdgeColor', 'k', ...
+		'DisplayName', sprintf('Halfway point (%.1f, %.1f)', sceneData.HalfwayXY(1), sceneData.HalfwayXY(2)));
+end
+
+if stage >= 2
+	legend(demoAxes, 'Location', 'northeast');
+end
+end % Ends fcn_INTERNAL_drawScene
 
 %% fcn_INTERNAL_labelPoints
 function pointLabels = fcn_INTERNAL_labelPoints(demoAxes, pathXY)
@@ -205,34 +262,3 @@ for ith_point = 1:numPoints
 		'HorizontalAlignment', horizontalAlignment, 'VerticalAlignment', verticalAlignment);
 end
 end % Ends fcn_INTERNAL_labelPoints
-
-%% fcn_INTERNAL_narrate
-function fcn_INTERNAL_narrate(demoAxes, goalText, stepLines, secondsToShow)
-% The title narrates: the goal on top, then this step's lines. Then a
-% pause, so the step can be read before the next one changes the figure.
-title(demoAxes, [{goalText}; stepLines(:)], 'Interpreter', 'none');
-drawnow;
-pause(secondsToShow);
-end % Ends fcn_INTERNAL_narrate
-
-%% fcn_INTERNAL_waitForUser
-function fcn_INTERNAL_waitForUser(demoFigure)
-% Keeps the result on screen until a key press in the figure, a click, or
-% the figure is closed; a key press or click then closes the figure, so
-% the demo ends cleanly. With no one to press a key (matlab -batch, or a
-% hidden figure), waits 5 s instead and leaves the figure open, so a test
-% can check it.
-if batchStartupOptionUsed || strcmp(demoFigure.Visible, 'off')
-	pause(5);
-	return
-end
-set(groot, 'CurrentFigure', demoFigure); % waitforbuttonpress watches this figure
-try
-	waitforbuttonpress;
-catch
-	% The figure was closed: that also ends the demo
-end
-if ishghandle(demoFigure)
-	close(demoFigure); % a key press or click ends the demo and closes its figure
-end
-end % Ends fcn_INTERNAL_waitForUser
