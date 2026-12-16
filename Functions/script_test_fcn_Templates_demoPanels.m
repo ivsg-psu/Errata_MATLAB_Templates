@@ -500,6 +500,38 @@ assert(isequal(fcn_INTERNAL_where(demoFigure), [3 2]));
 % Make sure plot opened up
 assert(~isempty(findobj(demoFigure,'Type','axes')));
 
+%% TEST case: A demo menu's session speed carries from demo to demo
+figNum = 20012;
+titleString = sprintf('TEST case: A demo menu''s session speed carries from demo to demo');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+drawCounter = containers.Map('KeyType','char','ValueType','double');
+panels = fcn_INTERNAL_threePanels(drawCounter);
+% For automatic testing only: what fcn_Templates_demoMenu sets while it is
+% open, here at 2x
+setappdata(groot, 'demoPanelsSessionSpeed', 2);
+demoFigure = fcn_Templates_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+state = getappdata(demoFigure, 'demoPanelsState');
+assert(2==state.PlaySpeed, 'the demo did not start at the session speed');
+assert(strcmp(get(findobj(demoFigure,'Tag','demoPanels_speed'),'String'), '2.0x'));
+% A speed change is written back, for the next demo
+fcn_INTERNAL_press(demoFigure, 'demoPanels_faster');
+assert(3==getappdata(groot, 'demoPanelsSessionSpeed'));
+% A PlaySpeed given to the call wins over the session's
+demoFigure = fcn_Templates_demoPanels(panels, PlaySpeed=1000, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+state = getappdata(demoFigure, 'demoPanelsState');
+assert(1000==state.PlaySpeed);
+% With no menu session, the default 1.0x
+rmappdata(groot, 'demoPanelsSessionSpeed');
+demoFigure = fcn_Templates_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+state = getappdata(demoFigure, 'demoPanelsState');
+assert(1==state.PlaySpeed);
+fcn_INTERNAL_press(demoFigure, 'demoPanels_faster');
+assert(~isappdata(groot, 'demoPanelsSessionSpeed'), 'a speed change made a session speed with no menu open');
+
+% Make sure plot opened up
+assert(~isempty(findobj(demoFigure,'Type','axes')));
+
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

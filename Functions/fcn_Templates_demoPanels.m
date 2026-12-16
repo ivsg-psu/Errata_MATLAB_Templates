@@ -96,7 +96,10 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %      PlaySpeed: how much faster than the panels' Seconds to play: 2
 %      halves every pause, 1000 plays with almost no pause (for tests).
 %      Default is 1. The slower and faster buttons move it along the
-%      ladder 0.25, 0.33, 0.5, 0.67, 1, 1.5, 2, 3, 4.
+%      ladder 0.25, 0.33, 0.5, 0.67, 1, 1.5, 2, 3, 4. While a demo menu
+%      (fcn_Templates_demoMenu) is open, a demo left at the default starts
+%      at the speed last set in that menu session, and its speed changes
+%      carry to the next demo run from the menu.
 %
 %      WaitAtEnd: true to wait, after playing, until the reader closes the
 %      figure (the reader can still step back and forward meanwhile);
@@ -187,6 +190,8 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %   % from a font. A new figure opens 760 x 720 pixels.
 % - The strip is 170 pixels tall (was 150, which put the progress bar on
 %   % Play's frame; Sean, T003, 03:58)
+% - The playing speed carries from one demo to the next run from the same
+%   % demo menu, through the menu session's speed on groot (Sean, Q056 A)
 
 % TO-DO:
 %
@@ -350,7 +355,14 @@ state.ProgressAxes = progressAxes;
 state.Panel = options.StartPanel;
 state.Step = 1;
 state.IsPlaying = logical(options.AutoPlay);
+% The playing speed: while a demo menu is open (fcn_Templates_demoMenu),
+% the menu session's speed, so a speed set in one demo carries to the
+% next one run from the menu (Sean, Q056 A); a PlaySpeed given here other
+% than the default 1 still wins
 state.PlaySpeed = options.PlaySpeed;
+if isequal(options.PlaySpeed, 1) && isappdata(groot, 'demoPanelsSessionSpeed')
+    state.PlaySpeed = getappdata(groot, 'demoPanelsSessionSpeed');
+end
 state.ChangeCount = 0; % goes up whenever a button moves the reader
 setappdata(demoFigure, 'demoPanelsState', state);
 set(demoFigure, 'WindowKeyPressFcn', @(figureHandle, keyEvent) fcn_INTERNAL_keyPressed(figureHandle, keyEvent));
@@ -645,6 +657,9 @@ state = getappdata(demoFigure, 'demoPanelsState');
 % step being shown keeps going (the new speed counts from the next step)
 if any(strcmp(action, {'slower','faster'}))
     state.PlaySpeed = fcn_INTERNAL_nextSpeed(state.PlaySpeed, action);
+    if isappdata(groot, 'demoPanelsSessionSpeed')
+        setappdata(groot, 'demoPanelsSessionSpeed', state.PlaySpeed); % the next demo from the menu starts at it
+    end
     setappdata(demoFigure, 'demoPanelsState', state);
     fcn_INTERNAL_updateControls(demoFigure);
     return

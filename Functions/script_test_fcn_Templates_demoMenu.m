@@ -47,6 +47,14 @@ fprintf(fileID, ['clear demoMenuChoice\n' ...
     'get(findall(groot,''Tag'',''demoMenu_close''),''Enable''), ' ...
     'numel(timerfindall(''Name'',''demoMenu_blink''))};\n']);
 fclose(fileID);
+% A demo that records the menu session's speed, then sets it to 3x, as a
+% reader pressing "faster" in a panel demo would
+fileID = fopen(fullfile(testFolder, 'script_demo_TestMenu_speed.m'), 'w');
+fprintf(fileID, ['clear demoMenuChoice\n' ...
+    'if ~exist(''demoTestSpeeds'',''var''), demoTestSpeeds = []; end\n' ...
+    'demoTestSpeeds(end+1) = getappdata(groot,''demoPanelsSessionSpeed'');\n' ...
+    'setappdata(groot,''demoPanelsSessionSpeed'',3);\n']);
+fclose(fileID);
 addpath(testFolder);
 rehash;
 testDemoList = {
@@ -294,8 +302,24 @@ assert(isempty(timerfindall('Name','demoMenu_blink')), 'the blink timer was left
 assert(isequal(menuResult.Shown, [true; false; false]));
 evalin('base', 'clear demoTestPeek');
 
-%% TEST case: Wrong inputs and choices are errors
+%% TEST case: The speed set in one demo carries to the next from the menu
 figNum = 20008;
+titleString = sprintf('TEST case: The speed set in one demo carries to the next from the menu');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+evalin('base', 'clear demoTestSpeeds');
+speedList = {'script_demo_TestMenu_speed', 'A demo that sets the speed', 'about 1 s'};
+% Run it twice from the menu: the first run starts at 1x and sets 3x; the
+% second starts at 3x
+evalc('fcn_Templates_demoMenu(speedList, Responses=''1|1|q'');');
+assert(isequal(evalin('base','demoTestSpeeds'), [1 3]), 'the speed did not carry to the next demo');
+% Once the menu closes, there is no session speed (a demo run on its own
+% starts at 1x)
+assert(~isappdata(groot, 'demoPanelsSessionSpeed'), 'the session speed was left behind');
+evalin('base', 'clear demoTestSpeeds');
+
+%% TEST case: Wrong inputs and choices are errors
+figNum = 20009;
 titleString = sprintf('TEST case: Wrong inputs and choices are errors');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 

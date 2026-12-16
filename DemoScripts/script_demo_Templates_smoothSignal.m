@@ -233,6 +233,6 @@ if stage >= 6
 end
 
 if stage >= 2
-	legend(demoAxes, 'Location', 'southwest');
+	legend(demoAxes, 'Location', 'eastoutside'); % outside the axes, so it never covers the data (Sean, T003)
 end
 end % Ends fcn_INTERNAL_drawScene

@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-14)
-Next IDs: Q056 · S001 · W038 · D029 · T004 · B001 · L011 · R001
+Next IDs: Q057 · S001 · W038 · D029 · T004 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -92,7 +92,7 @@ Next IDs: Q056 · S001 · W038 · D029 · T004 · B001 · L011 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- T003 (2026-12-16 01:20): the panel demos and the figure menu as exemplars (menu look, one demo's pace and layout, smoothSignal's animation, overall). In `Documents/Documentation_Templates_DemoScripts.md`, "Tests for the user". Blocks the explanation files (W034).
+- (T003 passed 2026-12-16 04:21 after its rounds of changes: Sean 04:00 "Demo menu overall ran well. That was only issue seen on that run"; 04:21, the strip with room above Play: "Much better." Results go to the DemoScripts design file's Change log.)
 - (T001, T002 passed 2026-12-08 04:40)
 
 ## Bugs (open)
@@ -111,6 +111,7 @@ Next IDs: Q056 · S001 · W038 · D029 · T004 · B001 · L011 · R001
 - L008 (Sean Brennan, 2026-12-11 02:49) "Please only select merges for large changes. These are all just documentation and no significant updates." Said about MRG002 (release notes, comment-only demo history, records) and MRG001 (template text and small demo changes). Claude broke L002 here: it treated "release preparation" as significant work because it led to a release. The test is the size of the code change, not what the change is for: documentation, comments, records, version lines and the installer's self-update are never a reason to ask for a merge; they wait on their branch for the next real code work. → proposed layer: skill (`git-workflow` §1 "Merge or just commit?": add "documentation and release notes count as records"; and the kit's PostToolUse merge-request checklist, which fires on every push: have it say "only if code work"). Applied here from 02:49: MRG002 withdrawn.
 - L009 (Sean Brennan, 2026-12-16 01:46) "For next rounds, please re-show the button profiles (fast) before updating the demo (slow), until button profiles are final. The button profiles need edits, not the demos." Then (02:10) the same for the main menu: "Let's do mock-ups of this also, to lock in styling before actual use." → proposed layer: skill (`matlab-ivsg-style` or a GUI-design note): for any user-facing layout, show a mockup and get it approved before changing code or rerunning slow demos. Applied here from 01:46 (mockups L1-L3, M1-M2).
 - L010 (Sean Brennan, 2026-12-16 03:46) "It's unclear what function Sean is supposed to call to check at this point." and "Mentioning the specific subfunction in the chat was confusing." Said after Claude's 3:43 AM report named the helper fcn_Templates_demoIcon among the changes, and Sean tried running it. → proposed layer: global ("Questions from Claude" / T-steps): a request to check something gives the one command to run and what to look at; helper functions are not named in a check request unless the user is to run them. Applied here from 03:46.
+- L011 (Sean Brennan, 2026-12-16 04:31) "Please use MATLAB for time test, it's fine" and (04:32) "Use of MATLAB avoids permission requests". Said after the PowerShell clock command (`Get-Date`, pre-approved by the kit) began asking for permission in this session. → proposed layer: global ("Time"): where the MATLAB MCP tool is available, read the clock with `fprintf('%s\n', char(datetime('now','Format','yyyy_MM_dd_HHmm  h:mm a')));` in the shared MATLAB (creates no variable); PowerShell `Get-Date` stays the fallback. Applied here from 04:32.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Item notes

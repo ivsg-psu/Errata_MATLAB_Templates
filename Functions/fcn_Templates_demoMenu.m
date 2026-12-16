@@ -120,6 +120,8 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 %   % blinking run arrow; icon buttons (play all "1 -> N", start over),
 %   % Close at the bottom right; a bold status line, then the
 %   % instructions below it.
+% - A speed set in one demo carries to the next demo run from this menu;
+%   % back to 1.0x when the menu closes (Sean, Q056 A)
 
 % TO-DO:
 %
@@ -264,6 +266,14 @@ set(menuFigure, 'WindowKeyPressFcn', @(figureHandle, keyEvent) fcn_INTERNAL_keyP
 fcn_INTERNAL_render(menuFigure);
 
 demosRun = {};
+
+% The menu session's playing speed: demos run from this menu start at the
+% speed last set in any of them (fcn_Templates_demoPanels reads and writes
+% it); it starts at 1.0x and is removed when this function returns
+% (Sean, Q056 A)
+setappdata(groot, 'demoPanelsSessionSpeed', 1);
+removeSessionSpeed = onCleanup(@() fcn_INTERNAL_removeSessionSpeed());
+
 if flagScripted
     % Answers given in advance: use them in order, then close the menu
     answerList = strsplit(char(options.Responses), '|', 'CollapseDelimiters', false);
@@ -676,6 +686,15 @@ else
     set(markHandle, 'CData', markIcons.run);
 end
 end % Ends fcn_INTERNAL_blink
+
+%% fcn_INTERNAL_removeSessionSpeed
+function fcn_INTERNAL_removeSessionSpeed()
+% Ends the menu session's playing speed, so a demo run on its own later
+% starts at 1.0x
+if isappdata(groot, 'demoPanelsSessionSpeed')
+    rmappdata(groot, 'demoPanelsSessionSpeed');
+end
+end % Ends fcn_INTERNAL_removeSessionSpeed
 
 %% fcn_INTERNAL_stopTimer
 function fcn_INTERNAL_stopTimer(thisTimer)

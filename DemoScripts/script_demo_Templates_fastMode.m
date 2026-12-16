@@ -195,6 +195,6 @@ if stage >= 5
 end
 
 if stage >= 4
-	legend(demoAxes, 'Location', 'east');
+	legend(demoAxes, 'Location', 'eastoutside'); % outside the axes, so it never covers the data (Sean, T003)
 end
 end % Ends fcn_INTERNAL_drawScene
