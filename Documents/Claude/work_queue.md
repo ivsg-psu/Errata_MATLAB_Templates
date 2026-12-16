@@ -12,10 +12,10 @@ Next IDs: Q044 · S001 · W038 · D027 · T003 · B001 · L009 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-16 00:20*
+*As of: 2026-12-16 00:38*
 
 ### #1 Every Templates demo plays as panels, chosen from a figure menu with no DebugTools
-*VertexSkeleton asked Templates to adopt its panel navigator (REQ_VertexSkeleton_W026). Sean chose to carry it in Templates, convert all six demos, require an explanation file per demo, and replace the Command Window menu with Templates' own figure menu. Design answered tonight (Q025-Q043); nothing is built yet.*
+*VertexSkeleton asked Templates to adopt its panel navigator (REQ_VertexSkeleton_W026). Sean chose to carry it in Templates, convert all six demos, require an explanation file per demo, and replace the Command Window menu with Templates' own figure menu. Built and tested hidden: the navigator with its tests (885aea5) and all six demos as panels (f43cf77). Left: the figure menu, the six explanation files, the DemoScripts design rules.*
 - **Status:** Now
 - **Goal:** G1 (and request from VertexSkeleton)
 - **What:** `Functions/fcn_Templates_demoPanels.m` and its test script (from VertexSkeleton's navigator, plus a Close button and q/Escape); the six demos in `DemoScripts/` rewritten as panel lists (with `demoStartPanel`); one `Documents/Documentation_Templates_DemoExplanation_<topic>.md` per demo; a figure menu in the main demo, Templates' own code, replacing `fcn_DebugTools_menuManageSelections`; DemoScripts design file sections 3-5 rewritten.
@@ -23,11 +23,11 @@ Next IDs: Q044 · S001 · W038 · D027 · T003 · B001 · L009 · R001
 - **How:** branch `claude/2026-12-16-demo-panels` (stacked on the records branch); navigator first with its tests, then a pilot demo, then the other five, then the menu; hidden tests (`claudeRun_testDemoScriptsTemplates` updated) and Code Analyzer.
 - **Then:** Sean judges look and feel (T-steps); Sean merges; the receipt to VertexSkeleton gets Done with the release.
 - **Next by:** Claude
-- **Next:** copy the navigator into `Functions/` as `fcn_Templates_demoPanels`, add the Close button and keys, and pass its test script hidden.
+- **Next:** build the figure menu in `script_demo_Templates.m` (Templates' own code, replacing `fcn_DebugTools_menuManageSelections`), with scripted answers for hidden tests.
 - **Sean's part:** Light: T-steps on the look of the demos and the menu (about 15 min); the merge.
-- **Duration:** Claude 4 h, Sean 20 min
+- **Duration:** Claude 2.5 h left, Sean 20 min
 - **Can start:** now
-- **As of:** 2026-12-16 00:20
+- **As of:** 2026-12-16 00:38
 - **ID:** W034
 
 ### #2 Images are named after their use, and review pictures stay out of Images/

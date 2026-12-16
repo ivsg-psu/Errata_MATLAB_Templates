@@ -1,0 +1,405 @@
+% script_test_fcn_Templates_demoMenu.m
+% tests fcn_Templates_demoMenu.m
+%
+% IVSG template: test script v1.2 (2026-12-12)
+
+% REVISION HISTORY:
+%
+% 2026_12_16 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - first write of the code (Templates W034)
+
+% TO-DO:
+%
+% 2026_12_16 by Sean Brennan, sbrennan@psu.edu
+% - (fill in items here)
+
+
+%% Set up the workspace
+close all
+
+% For automatic testing only: two tiny demo scripts in a temporary folder,
+% each adding its letter and the option number it was given
+% (demoMenuChoice) to the base-workspace list demoTestRecord, and a third
+% that stops with an error. They print nothing.
+testFolder = fullfile(tempdir, 'test_fcn_Templates_demoMenu');
+if ~isfolder(testFolder)
+    mkdir(testFolder);
+end
+testDemoText = ['if ~exist(''demoTestRecord'',''var''), demoTestRecord = {}; end\n' ...
+    'demoTestRecord{end+1} = [''%s'' demoMenuChoice];\n' ...
+    'clear demoMenuChoice\n'];
+testDemoFiles = {'script_demo_TestMenu_alpha', 'script_demo_TestMenu_beta'};
+testLetters = {'A', 'B'};
+for ith_file = 1:2
+    fileID = fopen(fullfile(testFolder, [testDemoFiles{ith_file} '.m']), 'w');
+    fprintf(fileID, testDemoText, testLetters{ith_file});
+    fclose(fileID);
+end
+fileID = fopen(fullfile(testFolder, 'script_demo_TestMenu_broken.m'), 'w');
+fprintf(fileID, 'clear demoMenuChoice\nerror(''This test demo always stops here.'');\n');
+fclose(fileID);
+addpath(testFolder);
+rehash;
+testDemoList = {
+    'script_demo_TestMenu_alpha', 'The first test demo',  'about 1 s';
+    'script_demo_TestMenu_beta',  'The second test demo', 'about 1 s'};
+memoryFile = fullfile(testFolder, 'answersSoFar_test.mat');
+if isfile(memoryFile)
+    delete(memoryFile);
+end
+
+%% Code demos start here
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%   _____                              ____   __    _____          _
+%  |  __ \                            / __ \ / _|  / ____|        | |
+%  | |  | | ___ _ __ ___   ___  ___  | |  | | |_  | |     ___   __| | ___
+%  | |  | |/ _ \ '_ ` _ \ / _ \/ __| | |  | |  _| | |    / _ \ / _` |/ _ \
+%  | |__| |  __/ | | | | | (_) \__ \ | |__| | |   | |___| (_) | (_| |  __/
+%  |_____/ \___|_| |_| |_|\___|___/  \____/|_|    \_____\___/ \__,_|\___|
+%
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Demos%20Of%20Code
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Figures start with 1
+%
+% Each DEMO case is written to be copied: the call is on its own line,
+% exactly as a person would type it, with a comment explaining each input.
+% Anything only the test needs is marked "For automatic testing only".
+% Checks that need captured output (evalc) or hidden setup go in the TEST
+% cases below, never here.
+
+close all;
+fprintf(1,'Figure: 1XXXXXX: DEMO cases\n');
+
+%% DEMO case: A menu of two demos; run the second, then close
+figNum = 10001;
+titleString = sprintf('DEMO case: A menu of two demos; run the second, then close');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+% For automatic testing only: start with no record of demos run
+evalin('base', 'clear demoTestRecord');
+
+% The call, exactly as you would type it:
+%   testDemoList - the demos: script name, title, about how long
+%   MenuTitle    - the line at the top of the menu
+%   Responses    - for automatic testing only: the answers a person would
+%                  give (2 runs the second demo, q closes the menu). Leave
+%                  it out and the menu waits for clicks.
+menuResult = fcn_Templates_demoMenu(testDemoList, MenuTitle='Test demos', Responses='2|q');
+
+% For automatic testing only: check the results
+assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_beta'}));
+assert(isequal(menuResult.Shown, [false; true]));
+assert(isequal(evalin('base','demoTestRecord'), {'B2'}));
+% The menu closed itself when the answers ran out
+assert(~ishghandle(menuResult.MenuFigure));
+
+
+%% Check assertions for basic path operations and function testing
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                              _   _
+%      /\                     | | (_)
+%     /  \   ___ ___  ___ _ __| |_ _  ___  _ __  ___
+%    / /\ \ / __/ __|/ _ \ '__| __| |/ _ \| '_ \/ __|
+%   / ____ \\__ \__ \  __/ |  | |_| | (_) | | | \__ \
+%  /_/    \_\___/___/\___|_|   \__|_|\___/|_| |_|___/
+%
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Assertions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Figures start with 2
+
+close all;
+fprintf(1,'Figure: 2XXXXXX: TEST cases\n');
+
+%% TEST case: The menu's buttons, marks and help line
+figNum = 20001;
+titleString = sprintf('TEST case: The menu''s buttons, marks and help line');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+menuResult = fcn_Templates_demoMenu(testDemoList, MenuTitle='Test demos', WaitForChoice=false, FigNum=figNum);
+menuFigure = menuResult.MenuFigure;
+% One button per demo, numbered, with its title and time; then three more
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo1'),'String'), '1.  The first test demo  (about 1 s)'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo2'),'String'), '2.  The second test demo  (about 1 s)'));
+assert(5==numel(findobj(menuFigure,'Style','pushbutton')));
+assert(strcmp(get(menuFigure,'Name'), 'Test demos'));
+% Nothing shown yet: demo 1 is marked next, in bold
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark1'),'String'), '< next'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo1'),'FontWeight'), 'bold'));
+assert(isempty(get(findobj(menuFigure,'Tag','demoMenu_mark2'),'String')));
+assert(contains(get(findobj(menuFigure,'Tag','demoMenu_status'),'String'), 'Enter runs the next one (1)'));
+% A button only records the choice (the menu's loop runs it)
+fcn_INTERNAL_press(menuFigure, 'demoMenu_demo2');
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, '2'));
+fcn_INTERNAL_press(menuFigure, 'demoMenu_playAll');
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, 'a'));
+fcn_INTERNAL_press(menuFigure, 'demoMenu_close');
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, 'q'));
+
+% Make sure plot opened up
+assert(isequal(get(menuFigure,'Number'),figNum));
+
+%% TEST case: Enter leads through every demo, then closes the menu
+figNum = 20002;
+titleString = sprintf('TEST case: Enter leads through every demo, then closes the menu');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+evalin('base', 'clear demoTestRecord');
+% Three Enters: demo 1, demo 2, then (all shown) close
+printedText = evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''||'');');
+assert(isequal(menuResult.DemosRun, testDemoFiles));
+assert(all(menuResult.Shown));
+assert(isequal(evalin('base','demoTestRecord'), {'A1','B2'}));
+% After each demo, the one command that runs it outside the menu
+assert(contains(printedText, sprintf('The previous demonstration can be run outside the menu via the following command:\n    script_demo_TestMenu_alpha')));
+assert(contains(printedText, sprintf('The previous demonstration can be run outside the menu via the following command:\n    script_demo_TestMenu_beta')));
+assert(~ishghandle(menuResult.MenuFigure));
+
+%% TEST case: Start over clears the marks; Play all runs every demo not yet shown
+figNum = 20003;
+titleString = sprintf('TEST case: Start over clears the marks; Play all runs every demo not yet shown');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+evalin('base', 'clear demoTestRecord');
+evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''1|s|a|q'');');
+assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_alpha','script_demo_TestMenu_alpha','script_demo_TestMenu_beta'}));
+assert(all(menuResult.Shown));
+% Play all after demo 2 only: runs demo 1 alone
+evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''2|a'');');
+assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_beta','script_demo_TestMenu_alpha'}));
+
+%% TEST case: The memory file keeps the shown marks between runs
+figNum = 20004;
+titleString = sprintf('TEST case: The memory file keeps the shown marks between runs');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+evalc('fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''2'');');
+savedMemory = load(memoryFile, 'shownScripts');
+assert(isequal(savedMemory.shownScripts, {'script_demo_TestMenu_beta'}));
+% Opened again: demo 2 is shown (light green), demo 1 is next
+menuResult = fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, WaitForChoice=false, FigNum=figNum);
+menuFigure = menuResult.MenuFigure;
+assert(isequal(menuResult.Shown, [false; true]));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark2'),'String'), 'shown'));
+assert(isequal(get(findobj(menuFigure,'Tag','demoMenu_demo2'),'BackgroundColor'), [0.80 0.93 0.80]));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark1'),'String'), '< next'));
+% Make sure plot opened up (checked now: the runs below find this menu by
+% its Tag, reuse it, and close it, as one menu should)
+assert(isequal(get(menuFigure,'Number'),figNum));
+% Start over empties the file too
+evalc('fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''s'');');
+savedMemory = load(memoryFile, 'shownScripts');
+assert(isempty(savedMemory.shownScripts));
+% No memory file given: no file is read or written
+memoryBefore = dir(memoryFile);
+evalc('fcn_Templates_demoMenu(testDemoList, Responses=''1'');');
+assert(isequal(dir(memoryFile), memoryBefore));
+% A memory file made by something else (the old DebugTools menu used the
+% same name): read as no marks, with no warning, and rewritten at the
+% first change
+answersSoFar = {'shown', ''}; % saved just below, as the old menu did
+save(memoryFile, 'answersSoFar');
+lastwarn('');
+printedText = evalc('menuResult = fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''2'');');
+assert(isempty(lastwarn) && ~contains(printedText, 'Warning'));
+assert(isequal(menuResult.Shown, [false; true]));
+savedMemory = load(memoryFile, 'shownScripts');
+assert(isequal(savedMemory.shownScripts, {'script_demo_TestMenu_beta'}));
+% The open menu was reused and closed by those runs: still only one menu
+assert(~ishghandle(menuFigure));
+
+%% TEST case: The keyboard does what the buttons do
+figNum = 20005;
+titleString = sprintf('TEST case: The keyboard does what the buttons do');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+menuResult = fcn_Templates_demoMenu(testDemoList, WaitForChoice=false, FigNum=figNum);
+menuFigure = menuResult.MenuFigure;
+keyFcn = get(menuFigure, 'WindowKeyPressFcn');
+keyFcn(menuFigure, struct('Key','2','Character','2'));
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, '2'));
+keyFcn(menuFigure, struct('Key','return','Character',char(13)));
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, 'enter'));
+keyFcn(menuFigure, struct('Key','a','Character','a'));
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, 'a'));
+keyFcn(menuFigure, struct('Key','s','Character','s'));
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, 's'));
+keyFcn(menuFigure, struct('Key','escape'));
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, 'q'));
+% A number with no demo does nothing
+keyFcn(menuFigure, struct('Key','7','Character','7'));
+assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, 'q'));
+
+% Make sure plot opened up
+assert(isequal(get(menuFigure,'Number'),figNum));
+
+%% TEST case: A demo that stops with an error does not stop the menu
+figNum = 20006;
+titleString = sprintf('TEST case: A demo that stops with an error does not stop the menu');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+evalin('base', 'clear demoTestRecord');
+brokenList = [{'script_demo_TestMenu_broken', 'A demo that stops', 'about 1 s'}; testDemoList];
+printedText = evalc('menuResult = fcn_Templates_demoMenu(brokenList, Responses=''1|2|q'');');
+assert(contains(printedText, 'Demo 1 (script_demo_TestMenu_broken) stopped with an error:'));
+assert(contains(printedText, 'This test demo always stops here.'));
+assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_broken','script_demo_TestMenu_alpha'}));
+assert(isequal(evalin('base','demoTestRecord'), {'A2'}));
+
+%% TEST case: Wrong inputs and choices are errors
+figNum = 20007;
+titleString = sprintf('TEST case: Wrong inputs and choices are errors');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+badCases = {
+    {{'only one column'}},                         'Templates:demoMenu:badList';
+    {testDemoList(:,1:2)},                         'Templates:demoMenu:badList';
+    {testDemoList, 'Responses', 3},                'Templates:demoMenu:badOption';
+    {testDemoList, 'Responses', 'x'},              'Templates:demoMenu:badChoice';
+    {testDemoList, 'Responses', '3'},              'Templates:demoMenu:badChoice'};
+for ith_case = 1:size(badCases,1)
+    flag_errored = false;
+    try
+        fcn_Templates_demoMenu(badCases{ith_case,1}{:});
+    catch ME
+        flag_errored = true;
+        assert(strcmp(ME.identifier, badCases{ith_case,2}));
+    end
+    assert(flag_errored);
+end
+close all;
+
+% Make sure plot did NOT stay open
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
+
+
+%% Fast Mode Tests
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  ______        _     __  __           _        _______        _
+% |  ____|      | |   |  \/  |         | |      |__   __|      | |
+% | |__ __ _ ___| |_  | \  / | ___   __| | ___     | | ___  ___| |_ ___
+% |  __/ _` / __| __| | |\/| |/ _ \ / _` |/ _ \    | |/ _ \/ __| __/ __|
+% | | | (_| \__ \ |_  | |  | | (_) | (_| |  __/    | |  __/\__ \ |_\__ \
+% |_|  \__,_|___/\__| |_|  |_|\___/ \__,_|\___|    |_|\___||___/\__|___/
+%
+%
+% See: http://patorjk.com/software/taag/#p=display&f=Big&t=Fast%20Mode%20Tests
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Figures start with 8
+
+close all;
+fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
+
+%% Basic example - NO FIGURE
+% This function exists to show a menu, so it always makes a figure: an
+% empty FigNum means "the figure with this Tag"
+figNum = 80001;
+fprintf(1,'Figure: %.0f: FAST mode, empty figNum\n',figNum);
+
+menuResult = fcn_Templates_demoMenu(testDemoList, FigureTag='test_demoMenu_fast', WaitForChoice=false, FigNum=[]);
+assert(strcmp(get(menuResult.MenuFigure,'Tag'),'test_demoMenu_fast'));
+close(menuResult.MenuFigure);
+
+%% Basic fast mode - NO FIGURE, FAST MODE
+figNum = 80002;
+fprintf(1,'Figure: %.0f: FAST mode, figNum=-1\n',figNum);
+
+% FigNum=-1 skips the input checks; the menu still works
+evalin('base', 'clear demoTestRecord');
+evalc('menuResult = fcn_Templates_demoMenu(testDemoList, Responses=''1|q'', FigNum=-1);');
+assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_alpha'}));
+
+%% Compare speeds of normal mode and fast mode
+figNum = 80003;
+fprintf(1,'Figure: %.0f: FAST mode comparisons\n',figNum);
+
+Niterations = 5;
+
+normalTimer = tic;
+for ith_test = 1:Niterations
+    fcn_Templates_demoMenu(testDemoList, FigureTag='test_demoMenu_speed', Responses='q', FigNum=[]);
+end
+slow_method = toc(normalTimer);
+
+fastTimer = tic;
+for ith_test = 1:Niterations
+    fcn_Templates_demoMenu(testDemoList, FigureTag='test_demoMenu_speed', Responses='q', FigNum=-1);
+end
+fast_method = toc(fastTimer);
+
+% Plot results as bar chart
+speedFigure = figure(373737);
+clf(speedFigure);
+speedAxes = axes(speedFigure);
+hold(speedAxes, 'on');
+barLabels = {'Normal mode','Fast mode (FigNum=-1)'};
+X = categorical(barLabels);
+X = reordercats(X,barLabels); % Forces bars to appear in this exact order, not alphabetized
+Y = [slow_method fast_method]*1000/Niterations;
+bar(speedAxes, X, Y)
+ylabel(speedAxes, 'Execution time (Milliseconds)')
+fprintf(1,'Average time per call (ms): normal %.3f, fast mode %.3f\n',Y(1),Y(2));
+
+
+%% BUG cases
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  ____  _    _  _____
+% |  _ \| |  | |/ ____|
+% | |_) | |  | | |  __    ___ __ _ ___  ___  ___
+% |  _ <| |  | | | |_ |  / __/ _` / __|/ _ \/ __|
+% | |_) | |__| | |__| | | (_| (_| \__ \  __/\__ \
+% |____/ \____/ \_____|  \___\__,_|___/\___||___/
+%
+% See: http://patorjk.com/software/taag/#p=display&v=0&f=Big&t=BUG%20cases
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% All bug case figures start with the number 9
+
+% close all;
+
+%% BUG
+% (none yet)
+
+%% Fail conditions
+if 1==0
+
+    %% Fails because the list has two columns, not three
+    fcn_Templates_demoMenu({'script_demo_Templates_measurePath', 'Measure a path'});
+
+    %% Fails because 9 is not a demo of this menu
+    fcn_Templates_demoMenu(testDemoList, Responses='9');
+
+    %% Fails because the option name is misspelled
+    fcn_Templates_demoMenu(testDemoList, Answers='1');
+
+end
+
+% For automatic testing only: take the temporary folder off the path, and
+% the record out of the base workspace
+rmpath(testFolder);
+evalin('base', 'clear demoTestRecord');
+
+
+%% Functions follow
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%   ______                _   _
+%  |  ____|              | | (_)
+%  | |__ _   _ _ __   ___| |_ _  ___  _ __  ___
+%  |  __| | | | '_ \ / __| __| |/ _ \| '_ \/ __|
+%  | |  | |_| | | | | (__| |_| | (_) | | | \__ \
+%  |_|   \__,_|_| |_|\___|\__|_|\___/|_| |_|___/
+%
+% See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% fcn_INTERNAL_press
+function fcn_INTERNAL_press(menuFigure, buttonTag)
+% Presses a button by calling its callback, as a click would
+buttonHandle = findobj(menuFigure, 'Tag', buttonTag);
+buttonCallback = get(buttonHandle, 'Callback');
+buttonCallback(buttonHandle, []);
+end % Ends fcn_INTERNAL_press
