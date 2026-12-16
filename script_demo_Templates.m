@@ -222,7 +222,7 @@ if flagShowDemoMenu
 		else
 			menuMemoryFile = '';
 		end
-		fcn_Templates_demoMenu(demoList, MenuTitle='Templates demos: click one to run it', ...
+		fcn_Templates_demoMenu(demoList, MenuTitle=sprintf('%s demos', repoSettings.RepoShortName), ...
 			MemoryFile=menuMemoryFile, Responses=menuResponses);
 	end
 end

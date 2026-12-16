@@ -37,8 +37,9 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 %
 %     (OPTIONAL INPUTS, given as Name=Value pairs)
 %
-%      MenuTitle: the line at the top of the menu, and the figure's name.
-%      Default is 'Demos: click one to run it'.
+%      MenuTitle: the title at the top of the menu, and the figure's name:
+%      a title only, no instructions (those are at the bottom). Default is
+%      'Demos'; a repo's main demo passes '<RepoShortName> demos'.
 %
 %      FigureTag: the Tag of the menu's figure. If a figure with this Tag
 %      is open, it is reused (cleared). Default is
@@ -73,16 +74,19 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 %         MenuFigure - the menu's figure (deleted once the menu is closed)
 %
 %      While the menu is open, its figure's application data
-%      'demoMenuState' holds the fields DemoList, Shown and Choice (the
-%      choice waiting to be run: '' for none). Its buttons have the Tags
-%      'demoMenu_demo<n>' (n = 1, 2, ...), 'demoMenu_playAll',
-%      'demoMenu_startOver' and 'demoMenu_close'; each demo's mark has the
-%      Tag 'demoMenu_mark<n>', and the line under the buttons the Tag
-%      'demoMenu_status', so a test can press the buttons and read them.
+%      'demoMenuState' holds the fields DemoList, Shown, Choice (the
+%      choice waiting to be run: '' for none) and Running (the demo
+%      running, 0 for none). Each demo's clickable words have the Tag
+%      'demoMenu_demo<n>' (n = 1, 2, ...; a click runs its ButtonDownFcn),
+%      its framed row 'demoMenu_row<n>', its mark 'demoMenu_mark<n>'
+%      (UserData 'done', 'notYet' or 'running'); the buttons have the
+%      Tags 'demoMenu_playAll', 'demoMenu_startOver' and 'demoMenu_close';
+%      the status line 'demoMenu_status' and the instructions
+%      'demoMenu_help', so a test can press them and read them.
 %
 % DEPENDENCIES:
 %
-%      (none outside base MATLAB)
+%      fcn_Templates_demoIcon (this repo; nothing outside base MATLAB)
 %
 % EXAMPLES:
 %
@@ -109,6 +113,13 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 %   % Sean's Q033 and Q037). It keeps what Sean liked in the old menu
 %   % (T002): Enter runs the next demo not yet shown, and the shown marks
 %   % are kept between runs.
+% - Layout M2 (D028, Sean's mockup review 02:10-02:20): title only (default
+%   % 'Demos'); rows left-justified as "Demo <n>: ..."; a green check or
+%   % grey "?" at each row's left; done rows dark grey; a bold blue
+%   % outline only on the next demo or the one running, which gets a
+%   % blinking run arrow; icon buttons (play all "1 -> N", start over),
+%   % Close at the bottom right; a bold status line, then the
+%   % instructions below it.
 
 % TO-DO:
 %
@@ -124,7 +135,7 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 % the MATLABFLAG_TEMPLATES_FLAG_CHECK_INPUTS environment variable.
 arguments
     demoList
-    options.MenuTitle = 'Demos: click one to run it' % Top line and figure name
+    options.MenuTitle = 'Demos'                       % Top line and figure name
     options.FigureTag = 'fcn_Templates_demoMenu'      % Tag of the menu's figure
     options.MemoryFile = ''                           % .mat file for the shown marks; '' for none
     options.Responses = ''                            % Answers given in advance, separated by |
@@ -216,6 +227,7 @@ numDemos = size(demoList,1);
 state.DemoList = demoList;
 state.Shown = false(numDemos,1);
 state.Choice = '';
+state.Running = 0; % the demo running now; 0 for none
 state.MemoryFile = char(options.MemoryFile);
 % (A file made by something else, such as the old DebugTools menu, which
 % used the same name, is left unread: the marks then start empty and the
@@ -330,51 +342,89 @@ end % Ends main function
 
 %% fcn_INTERNAL_makeControls
 function fcn_INTERNAL_makeControls(menuFigure, demoList, menuTitle)
-% The menu's title, one button and one mark per demo, the three buttons
-% along the bottom, and the help line, in pixels from the top down. The
-% figure is sized to fit the number of demos.
+% The menu, layout M2 (D028), in pixels from the top down; the figure is
+% sized to fit the number of demos:
+%   - the title (title only: the instructions are at the bottom);
+%   - one row per demo, "Demo <n>: <title> (<about how long>)",
+%     left-justified, with its mark at the left (a green check once shown,
+%     a grey "?" before; a blinking green run arrow while it runs). A row
+%     is a framed panel holding a text that takes clicks (a text control
+%     with Enable 'inactive' runs its ButtonDownFcn on a left click), so
+%     its words can be left-justified, which a pushbutton's cannot;
+%   - a dark line, then the icon buttons: play all ("1 -> N"), start over
+%     (the circle arrow), and Close at the bottom right;
+%   - the status line in bold, then the instructions under it.
 numDemos = size(demoList,1);
 rowHeight = 34;
 figureWidth = 620;
-figureHeight = 70 + rowHeight*numDemos + 95;
+bottomHeight = 136;
+figureHeight = 52 + rowHeight*numDemos + 10 + bottomHeight;
 oldPosition = get(menuFigure, 'Position');
 set(menuFigure, 'Position', [oldPosition(1) oldPosition(2)+oldPosition(4)-figureHeight figureWidth figureHeight], ...
     'Name', menuTitle, 'NumberTitle', 'off', 'MenuBar', 'none', 'ToolBar', 'none', 'Resize', 'off');
 backgroundColor = get(menuFigure, 'Color');
+buttonColor = [0.97 0.97 0.97];
 
-uicontrol(menuFigure, 'Style', 'text', 'Units', 'pixels', 'Position', [15 figureHeight-45 figureWidth-30 30], ...
+uicontrol(menuFigure, 'Style', 'text', 'Units', 'pixels', 'Position', [15 figureHeight-42 figureWidth-30 28], ...
     'String', menuTitle, 'FontSize', 13, 'FontWeight', 'bold', 'HorizontalAlignment', 'left', ...
     'BackgroundColor', backgroundColor, 'Tag', 'demoMenu_title');
 
 for ith_demo = 1:numDemos
-    rowBottom = figureHeight - 60 - rowHeight*ith_demo;
-    uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [15 rowBottom 480 rowHeight-6], ...
-        'String', sprintf('%.0f.  %s  (%s)', ith_demo, demoList{ith_demo,2}, demoList{ith_demo,3}), ...
-        'HorizontalAlignment', 'left', 'FontSize', 10, 'Tag', sprintf('demoMenu_demo%.0f', ith_demo), ...
+    rowBottom = figureHeight - 52 - rowHeight*ith_demo;
+    thisChoice = sprintf('%.0f', ith_demo);
+    % The mark, at the row's left (a button that takes no clicks)
+    uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [15 rowBottom+4 24 24], ...
+        'String', '', 'Enable', 'inactive', 'FontSize', 11, 'FontWeight', 'bold', ...
+        'BackgroundColor', backgroundColor, 'Tag', sprintf('demoMenu_mark%.0f', ith_demo));
+    % The row: a framed panel, and in it the demo's words, which take clicks
+    rowFrame = uipanel(menuFigure, 'Units', 'pixels', 'Position', [48 rowBottom+1 figureWidth-63 rowHeight-4], ...
+        'BorderType', 'line', 'BorderWidth', 1, 'HighlightColor', [0.53 0.53 0.53], ...
+        'BackgroundColor', [1 1 1], 'Tag', sprintf('demoMenu_row%.0f', ith_demo));
+    uicontrol(rowFrame, 'Style', 'text', 'Units', 'normalized', 'Position', [0.015 0.12 0.97 0.72], ...
+        'String', sprintf('Demo %.0f: %s (%s)', ith_demo, demoList{ith_demo,2}, demoList{ith_demo,3}), ...
+        'HorizontalAlignment', 'left', 'FontSize', 10, 'Enable', 'inactive', 'BackgroundColor', [1 1 1], ...
+        'Tag', sprintf('demoMenu_demo%.0f', ith_demo), ...
         'TooltipString', sprintf('Runs %s (key %.0f)', demoList{ith_demo,1}, ith_demo), ...
-        'Callback', @(buttonHandle, ~) fcn_INTERNAL_choose(ancestor(buttonHandle,'figure'), sprintf('%.0f', ith_demo)));
-    uicontrol(menuFigure, 'Style', 'text', 'Units', 'pixels', 'Position', [505 rowBottom+3 100 rowHeight-12], ...
-        'String', '', 'FontSize', 10, 'HorizontalAlignment', 'left', 'BackgroundColor', backgroundColor, ...
-        'Tag', sprintf('demoMenu_mark%.0f', ith_demo));
+        'ButtonDownFcn', @(textHandle, ~) fcn_INTERNAL_choose(ancestor(textHandle,'figure'), thisChoice));
 end
 
-bottomSpecs = {
-    'demoMenu_playAll',   'Play all not yet shown', 'Runs every demo not yet shown, in order (key a)', 'a', 180;
-    'demoMenu_startOver', 'Start over',             'Clears the "shown" marks (key s)',                's', 120;
-    'demoMenu_close',     'Close',                  'Closes the menu (q or Escape)',                   'q', 100};
-buttonLeft = 15;
-for ith_button = 1:size(bottomSpecs,1)
-    thisChoice = bottomSpecs{ith_button,4};
-    uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [buttonLeft 50 bottomSpecs{ith_button,5} 30], ...
-        'String', bottomSpecs{ith_button,2}, 'TooltipString', bottomSpecs{ith_button,3}, 'FontSize', 10, ...
-        'Tag', bottomSpecs{ith_button,1}, ...
-        'Callback', @(buttonHandle, ~) fcn_INTERNAL_choose(ancestor(buttonHandle,'figure'), thisChoice));
-    buttonLeft = buttonLeft + bottomSpecs{ith_button,5} + 10;
-end
+% A dark line between the demos and the buttons
+uipanel(menuFigure, 'Units', 'pixels', 'Position', [0 bottomHeight figureWidth 2], 'BorderType', 'none', ...
+    'BackgroundColor', [0.37 0.37 0.37], 'Tag', 'demoMenu_separator');
 
-uicontrol(menuFigure, 'Style', 'text', 'Units', 'pixels', 'Position', [15 8 figureWidth-30 34], ...
-    'String', '', 'FontSize', 9, 'HorizontalAlignment', 'left', 'BackgroundColor', backgroundColor, ...
-    'Tag', 'demoMenu_status');
+% The icon buttons: play all shows "1 -> N" beside its triangle (always
+% the whole range, Q053 A; it skips demos already shown, as its hover
+% words say); start over is the circle arrow; Close sits at the bottom
+% right corner
+uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [15 88 110 36], ...
+    'String', sprintf('%s  1 %s %.0f', char(9654), char(8594), numDemos), 'FontSize', 12, 'FontWeight', 'bold', ...
+    'BackgroundColor', buttonColor, 'Tag', 'demoMenu_playAll', ...
+    'TooltipString', sprintf('Play demos 1 to %.0f in order, skipping those already shown (key a)', numDemos), ...
+    'Callback', @(buttonHandle, ~) fcn_INTERNAL_choose(ancestor(buttonHandle,'figure'), 'a'));
+uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [135 88 42 36], ...
+    'String', '', 'CData', fcn_Templates_demoIcon('startOver', SizePixels=22, BackgroundColor=buttonColor), ...
+    'UserData', 'startOver', 'BackgroundColor', buttonColor, 'Tag', 'demoMenu_startOver', ...
+    'TooltipString', 'Start over: clear the checks (key s)', ...
+    'Callback', @(buttonHandle, ~) fcn_INTERNAL_choose(ancestor(buttonHandle,'figure'), 's'));
+uicontrol(menuFigure, 'Style', 'pushbutton', 'Units', 'pixels', 'Position', [figureWidth-56 10 44 40], ...
+    'String', '', 'CData', fcn_Templates_demoIcon('close', SizePixels=22, BackgroundColor=buttonColor), ...
+    'UserData', 'close', 'BackgroundColor', buttonColor, 'Tag', 'demoMenu_close', ...
+    'TooltipString', 'Close the menu (q or Escape)', ...
+    'Callback', @(buttonHandle, ~) fcn_INTERNAL_choose(ancestor(buttonHandle,'figure'), 'q'));
+
+% The status (bold), then the instructions on their own lines below it
+uicontrol(menuFigure, 'Style', 'text', 'Units', 'pixels', 'Position', [15 56 figureWidth-80 20], ...
+    'String', '', 'FontSize', 10, 'FontWeight', 'bold', 'HorizontalAlignment', 'left', ...
+    'BackgroundColor', backgroundColor, 'Tag', 'demoMenu_status');
+uicontrol(menuFigure, 'Style', 'text', 'Units', 'pixels', 'Position', [15 10 figureWidth-80 40], ...
+    'String', '', 'FontSize', 9, 'HorizontalAlignment', 'left', ...
+    'BackgroundColor', backgroundColor, 'Tag', 'demoMenu_help');
+
+% The marks' icons, drawn once
+markIcons.check = fcn_Templates_demoIcon('check', SizePixels=20, Color=[0.23 0.43 0.07], BackgroundColor=backgroundColor);
+markIcons.run = fcn_Templates_demoIcon('run', SizePixels=20, Color=[0.23 0.43 0.07], BackgroundColor=backgroundColor);
+markIcons.blank = fcn_Templates_demoIcon('blank', SizePixels=20, BackgroundColor=backgroundColor);
+setappdata(menuFigure, 'demoMenuMarkIcons', markIcons);
 end % Ends fcn_INTERNAL_makeControls
 
 %% fcn_INTERNAL_choose
@@ -463,9 +513,17 @@ function demosRun = fcn_INTERNAL_runDemo(menuFigure, demoNumber, demosRun)
 % outside the menu. An error in the demo is printed, and the menu goes on.
 state = getappdata(menuFigure, 'demoMenuState');
 scriptName = state.DemoList{demoNumber,1};
-set(findobj(menuFigure, 'Style', 'pushbutton'), 'Enable', 'off');
-set(findobj(menuFigure, 'Tag', 'demoMenu_status'), 'String', ...
-    sprintf('Running demo %.0f. Press its Close button (or q) to come back to this menu.', demoNumber));
+state.Running = demoNumber;
+setappdata(menuFigure, 'demoMenuState', state);
+fcn_INTERNAL_render(menuFigure); % rows and buttons inactive, the run arrow on this demo
+
+% The run arrow blinks, once a second, while the demo runs (a timer; it
+% is stopped and deleted however the demo ends)
+markHandle = findobj(menuFigure, 'Tag', sprintf('demoMenu_mark%.0f', demoNumber));
+blinkTimer = timer('ExecutionMode', 'fixedSpacing', 'Period', 0.5, 'Name', 'demoMenu_blink', ...
+    'TimerFcn', @(~, ~) fcn_INTERNAL_blink(markHandle, getappdata(menuFigure, 'demoMenuMarkIcons')));
+stopBlinking = onCleanup(@() fcn_INTERNAL_stopTimer(blinkTimer));
+start(blinkTimer);
 drawnow;
 
 % The demo names its figure "Demo <n>: ..." from demoMenuChoice, and
@@ -476,15 +534,16 @@ try
 catch demoError
     fprintf(1, 'Demo %.0f (%s) stopped with an error:\n%s\n', demoNumber, scriptName, demoError.message);
 end
+clear stopBlinking % stops and deletes the timer now
 demosRun{end+1} = scriptName;
 fprintf(1, ' \nThe previous demonstration can be run outside the menu via the following command:\n    %s\n \n', scriptName);
 
 if ishghandle(menuFigure)
     state = getappdata(menuFigure, 'demoMenuState');
     state.Shown(demoNumber) = true;
+    state.Running = 0;
     setappdata(menuFigure, 'demoMenuState', state);
     fcn_INTERNAL_saveMemory(state);
-    set(findobj(menuFigure, 'Style', 'pushbutton'), 'Enable', 'on');
     fcn_INTERNAL_render(menuFigure);
 end
 end % Ends fcn_INTERNAL_runDemo
@@ -502,31 +561,127 @@ end % Ends fcn_INTERNAL_saveMemory
 
 %% fcn_INTERNAL_render
 function fcn_INTERNAL_render(menuFigure)
-% Shows each demo's mark ("shown", or "next >" on the first demo not yet
-% shown, in bold), colours shown demos' buttons light green, and writes
-% the help line
+% Draws each row and mark as layout M2 says (D028), then the status and
+% instructions:
+%   - done: dark grey row, no bold outline, a green check;
+%   - the demo running, or (when none runs) the next demo not yet shown:
+%     a bold blue outline and bold words; the running one has the run
+%     arrow, the next one a grey "?";
+%   - not yet shown: a white row and a grey "?";
+%   - while a demo runs, every other row and button is inactive and pale.
+% Each mark's UserData says which it shows: 'done', 'notYet' or 'running'.
 state = getappdata(menuFigure, 'demoMenuState');
+markIcons = getappdata(menuFigure, 'demoMenuMarkIcons');
 numDemos = size(state.DemoList,1);
+flagRunning = state.Running > 0;
 nextDemo = find(~state.Shown, 1, 'first');
-defaultColor = get(0, 'DefaultUicontrolBackgroundColor');
+if flagRunning
+    outlinedDemo = state.Running;
+else
+    outlinedDemo = nextDemo;
+end
+doneColor = [0.70 0.70 0.70];
+paleColor = [0.90 0.90 0.90];
 for ith_demo = 1:numDemos
-    buttonHandle = findobj(menuFigure, 'Tag', sprintf('demoMenu_demo%.0f', ith_demo));
+    rowFrame = findobj(menuFigure, 'Tag', sprintf('demoMenu_row%.0f', ith_demo));
+    rowText = findobj(menuFigure, 'Tag', sprintf('demoMenu_demo%.0f', ith_demo));
     markHandle = findobj(menuFigure, 'Tag', sprintf('demoMenu_mark%.0f', ith_demo));
-    if state.Shown(ith_demo)
-        set(buttonHandle, 'BackgroundColor', [0.80 0.93 0.80], 'FontWeight', 'normal');
-        set(markHandle, 'String', 'shown', 'FontWeight', 'normal', 'ForegroundColor', [0 0.45 0]);
-    elseif isequal(ith_demo, nextDemo)
-        set(buttonHandle, 'BackgroundColor', defaultColor, 'FontWeight', 'bold');
-        set(markHandle, 'String', '< next', 'FontWeight', 'bold', 'ForegroundColor', [0 0 0]);
+    flagOutlined = isequal(ith_demo, outlinedDemo);
+    % The row's colour and outline
+    if flagOutlined
+        rowColor = [1 1 1];
+        set(rowFrame, 'BorderWidth', 3, 'HighlightColor', [0.05 0.27 0.49]);
+        set(rowText, 'FontWeight', 'bold', 'ForegroundColor', [0 0 0]);
     else
-        set(buttonHandle, 'BackgroundColor', defaultColor, 'FontWeight', 'normal');
-        set(markHandle, 'String', '', 'FontWeight', 'normal', 'ForegroundColor', [0 0 0]);
+        if state.Shown(ith_demo)
+            rowColor = doneColor;
+        elseif flagRunning
+            rowColor = paleColor;
+        else
+            rowColor = [1 1 1];
+        end
+        set(rowFrame, 'BorderWidth', 1, 'HighlightColor', [0.53 0.53 0.53]);
+        if flagRunning && ~state.Shown(ith_demo)
+            set(rowText, 'FontWeight', 'normal', 'ForegroundColor', [0.5 0.5 0.5]);
+        else
+            set(rowText, 'FontWeight', 'normal', 'ForegroundColor', [0 0 0]);
+        end
+    end
+    set(rowFrame, 'BackgroundColor', rowColor);
+    set(rowText, 'BackgroundColor', rowColor);
+    % Rows take clicks only while no demo runs
+    if flagRunning
+        set(rowText, 'ButtonDownFcn', '');
+    else
+        thisChoice = sprintf('%.0f', ith_demo);
+        set(rowText, 'ButtonDownFcn', @(textHandle, ~) fcn_INTERNAL_choose(ancestor(textHandle,'figure'), thisChoice));
+    end
+    % The mark
+    if flagRunning && ith_demo==state.Running
+        set(markHandle, 'CData', markIcons.run, 'String', '', 'UserData', 'running', 'TooltipString', 'Running now');
+    elseif state.Shown(ith_demo)
+        set(markHandle, 'CData', markIcons.check, 'String', '', 'UserData', 'done', 'TooltipString', 'Shown');
+    else
+        set(markHandle, 'CData', [], 'String', '?', 'ForegroundColor', [0.53 0.53 0.53], 'UserData', 'notYet', 'TooltipString', 'Not shown yet');
     end
 end
-if isempty(nextDemo)
-    helpLine = 'Every demo has been shown. Click one to see it again; Enter or q closes the menu.';
+
+% The buttons: inactive while a demo runs
+if flagRunning
+    set(findobj(menuFigure, '-regexp', 'Tag', '^demoMenu_(playAll|startOver|close)$'), 'Enable', 'off');
 else
-    helpLine = sprintf('Click a demo, or type its number. Enter runs the next one (%.0f); a plays all not yet shown; s starts over; q closes.', nextDemo);
+    set(findobj(menuFigure, '-regexp', 'Tag', '^demoMenu_(playAll|startOver|close)$'), 'Enable', 'on');
 end
-set(findobj(menuFigure, 'Tag', 'demoMenu_status'), 'String', helpLine);
+
+% The status (bold), then the instructions on their own lines
+shownNumbers = find(state.Shown);
+if flagRunning
+    statusLine = sprintf('Status: running demo %.0f.', state.Running);
+    helpLines = 'Press the cross button (or type q) in the demo window to come back to this menu.';
+elseif isempty(shownNumbers)
+    statusLine = sprintf('Status: no demo shown yet; next is demo %.0f.', nextDemo);
+    helpLines = 'Click a demo, or type its number. Enter runs the next one; a plays all not yet shown; s starts over; q closes.';
+elseif isempty(nextDemo)
+    statusLine = 'Status: every demo has been shown.';
+    helpLines = 'Click a demo to see it again, or type its number. s starts over; Enter or q closes.';
+else
+    statusLine = sprintf('Status: %s shown; next is demo %.0f.', fcn_INTERNAL_listDemos(shownNumbers), nextDemo);
+    helpLines = 'Click a demo, or type its number. Enter runs the next one; a plays all not yet shown; s starts over; q closes.';
+end
+set(findobj(menuFigure, 'Tag', 'demoMenu_status'), 'String', statusLine);
+set(findobj(menuFigure, 'Tag', 'demoMenu_help'), 'String', helpLines);
+drawnow;
 end % Ends fcn_INTERNAL_render
+
+%% fcn_INTERNAL_listDemos
+function listText = fcn_INTERNAL_listDemos(demoNumbers)
+% "demo 2", "demos 1 and 2", "demos 1, 2 and 4"
+numberTexts = arrayfun(@(demoNumber) sprintf('%.0f', demoNumber), demoNumbers(:)', 'UniformOutput', false);
+if isscalar(numberTexts)
+    listText = ['demo ' numberTexts{1}];
+else
+    listText = ['demos ' strjoin(numberTexts(1:end-1), ', ') ' and ' numberTexts{end}];
+end
+end % Ends fcn_INTERNAL_listDemos
+
+%% fcn_INTERNAL_blink
+function fcn_INTERNAL_blink(markHandle, markIcons)
+% Swaps the run arrow and a blank, so the arrow blinks
+if ~ishghandle(markHandle)
+    return
+end
+if isequal(get(markHandle, 'CData'), markIcons.run)
+    set(markHandle, 'CData', markIcons.blank);
+else
+    set(markHandle, 'CData', markIcons.run);
+end
+end % Ends fcn_INTERNAL_blink
+
+%% fcn_INTERNAL_stopTimer
+function fcn_INTERNAL_stopTimer(thisTimer)
+% Stops and deletes a timer, if it is still there
+if isvalid(thisTimer)
+    stop(thisTimer);
+    delete(thisTimer);
+end
+end % Ends fcn_INTERNAL_stopTimer

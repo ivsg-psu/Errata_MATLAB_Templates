@@ -38,6 +38,15 @@ end
 fileID = fopen(fullfile(testFolder, 'script_demo_TestMenu_broken.m'), 'w');
 fprintf(fileID, 'clear demoMenuChoice\nerror(''This test demo always stops here.'');\n');
 fclose(fileID);
+% A demo that looks at the menu while it runs: its own mark, the status,
+% the Close button, and how many blink timers exist
+fileID = fopen(fullfile(testFolder, 'script_demo_TestMenu_peek.m'), 'w');
+fprintf(fileID, ['clear demoMenuChoice\n' ...
+    'demoTestPeek = {get(findall(groot,''Tag'',''demoMenu_mark1''),''UserData''), ' ...
+    'get(findall(groot,''Tag'',''demoMenu_status''),''String''), ' ...
+    'get(findall(groot,''Tag'',''demoMenu_close''),''Enable''), ' ...
+    'numel(timerfindall(''Name'',''demoMenu_blink''))};\n']);
+fclose(fileID);
 addpath(testFolder);
 rehash;
 testDemoList = {
@@ -120,17 +129,32 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
 menuResult = fcn_Templates_demoMenu(testDemoList, MenuTitle='Test demos', WaitForChoice=false, FigNum=figNum);
 menuFigure = menuResult.MenuFigure;
-% One button per demo, numbered, with its title and time; then three more
-assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo1'),'String'), '1.  The first test demo  (about 1 s)'));
-assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo2'),'String'), '2.  The second test demo  (about 1 s)'));
-assert(5==numel(findobj(menuFigure,'Style','pushbutton')));
+% Layout M2 (D028): the title only; one row per demo, "Demo <n>: ...",
+% left-justified; play all shows 1 -> 2; start over and Close are icons
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_title'),'String'), 'Test demos'));
 assert(strcmp(get(menuFigure,'Name'), 'Test demos'));
-% Nothing shown yet: demo 1 is marked next, in bold
-assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark1'),'String'), '< next'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo1'),'String'), 'Demo 1: The first test demo (about 1 s)'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo2'),'String'), 'Demo 2: The second test demo (about 1 s)'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo1'),'HorizontalAlignment'), 'left'));
+assert(contains(get(findobj(menuFigure,'Tag','demoMenu_playAll'),'String'), ['1 ' char(8594) ' 2']));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_startOver'),'UserData'), 'startOver'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_close'),'UserData'), 'close'));
+% Close sits at the bottom right corner
+menuPixels = getpixelposition(menuFigure);
+closePixels = getpixelposition(findobj(menuFigure,'Tag','demoMenu_close'));
+assert(menuPixels(3) - (closePixels(1)+closePixels(3)) <= 20 && closePixels(2) <= 20);
+% Nothing shown yet: both marks are a grey "?"; demo 1, the next, has the
+% bold blue outline and bold words; demo 2 a thin outline
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark1'),'UserData'), 'notYet'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark1'),'String'), '?'));
+assert(get(findobj(menuFigure,'Tag','demoMenu_row1'),'BorderWidth') >= 3);
 assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_demo1'),'FontWeight'), 'bold'));
-assert(isempty(get(findobj(menuFigure,'Tag','demoMenu_mark2'),'String')));
-assert(contains(get(findobj(menuFigure,'Tag','demoMenu_status'),'String'), 'Enter runs the next one (1)'));
-% A button only records the choice (the menu's loop runs it)
+assert(1==get(findobj(menuFigure,'Tag','demoMenu_row2'),'BorderWidth'));
+% The status (bold) and the instructions are separate lines
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_status'),'String'), 'Status: no demo shown yet; next is demo 1.'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_status'),'FontWeight'), 'bold'));
+assert(startsWith(get(findobj(menuFigure,'Tag','demoMenu_help'),'String'), 'Click a demo'));
+% A row or button only records the choice (the menu's loop runs it)
 fcn_INTERNAL_press(menuFigure, 'demoMenu_demo2');
 assert(strcmp(getappdata(menuFigure,'demoMenuState').Choice, '2'));
 fcn_INTERNAL_press(menuFigure, 'demoMenu_playAll');
@@ -178,13 +202,17 @@ fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 evalc('fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, Responses=''2'');');
 savedMemory = load(memoryFile, 'shownScripts');
 assert(isequal(savedMemory.shownScripts, {'script_demo_TestMenu_beta'}));
-% Opened again: demo 2 is shown (light green), demo 1 is next
+% Opened again: demo 2 is done (dark grey row, thin outline, a green
+% check), demo 1 is next (bold blue outline)
 menuResult = fcn_Templates_demoMenu(testDemoList, MemoryFile=memoryFile, WaitForChoice=false, FigNum=figNum);
 menuFigure = menuResult.MenuFigure;
 assert(isequal(menuResult.Shown, [false; true]));
-assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark2'),'String'), 'shown'));
-assert(isequal(get(findobj(menuFigure,'Tag','demoMenu_demo2'),'BackgroundColor'), [0.80 0.93 0.80]));
-assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark1'),'String'), '< next'));
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_mark2'),'UserData'), 'done'));
+assert(~isempty(get(findobj(menuFigure,'Tag','demoMenu_mark2'),'CData')));
+assert(isequal(get(findobj(menuFigure,'Tag','demoMenu_row2'),'BackgroundColor'), [0.70 0.70 0.70]));
+assert(1==get(findobj(menuFigure,'Tag','demoMenu_row2'),'BorderWidth'));
+assert(get(findobj(menuFigure,'Tag','demoMenu_row1'),'BorderWidth') >= 3);
+assert(strcmp(get(findobj(menuFigure,'Tag','demoMenu_status'),'String'), 'Status: demo 2 shown; next is demo 1.'));
 % Make sure plot opened up (checked now: the runs below find this menu by
 % its Tag, reuse it, and close it, as one menu should)
 assert(isequal(get(menuFigure,'Number'),figNum));
@@ -248,8 +276,26 @@ assert(contains(printedText, 'This test demo always stops here.'));
 assert(isequal(menuResult.DemosRun, {'script_demo_TestMenu_broken','script_demo_TestMenu_alpha'}));
 assert(isequal(evalin('base','demoTestRecord'), {'A2'}));
 
-%% TEST case: Wrong inputs and choices are errors
+%% TEST case: While a demo runs, its run arrow blinks and the rest waits
 figNum = 20007;
+titleString = sprintf('TEST case: While a demo runs, its run arrow blinks and the rest waits');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+
+evalin('base', 'clear demoTestPeek');
+peekList = [{'script_demo_TestMenu_peek', 'A demo that looks at the menu', 'about 1 s'}; testDemoList];
+evalc('menuResult = fcn_Templates_demoMenu(peekList, Responses=''1|q'');');
+demoTestPeek = evalin('base', 'demoTestPeek');
+assert(strcmp(demoTestPeek{1}, 'running'), 'the running demo''s mark is "%s"', demoTestPeek{1});
+assert(strcmp(demoTestPeek{2}, 'Status: running demo 1.'));
+assert(strcmp(demoTestPeek{3}, 'off'), 'Close was active while a demo ran');
+assert(1==demoTestPeek{4}, 'no blink timer while the demo ran');
+% Afterward the timer is gone and the demo is marked done
+assert(isempty(timerfindall('Name','demoMenu_blink')), 'the blink timer was left behind');
+assert(isequal(menuResult.Shown, [true; false; false]));
+evalin('base', 'clear demoTestPeek');
+
+%% TEST case: Wrong inputs and choices are errors
+figNum = 20008;
 titleString = sprintf('TEST case: Wrong inputs and choices are errors');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
@@ -397,9 +443,13 @@ evalin('base', 'clear demoTestRecord');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% fcn_INTERNAL_press
-function fcn_INTERNAL_press(menuFigure, buttonTag)
-% Presses a button by calling its callback, as a click would
-buttonHandle = findobj(menuFigure, 'Tag', buttonTag);
-buttonCallback = get(buttonHandle, 'Callback');
-buttonCallback(buttonHandle, []);
+function fcn_INTERNAL_press(menuFigure, controlTag)
+% Presses a button, or clicks a demo's row, by calling its callback as a
+% click would (a row's words click through their ButtonDownFcn)
+controlHandle = findobj(menuFigure, 'Tag', controlTag);
+controlCallback = get(controlHandle, 'Callback');
+if isempty(controlCallback)
+    controlCallback = get(controlHandle, 'ButtonDownFcn');
+end
+controlCallback(controlHandle, []);
 end % Ends fcn_INTERNAL_press
