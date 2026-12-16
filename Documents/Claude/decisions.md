@@ -177,3 +177,8 @@ Claude's design choices:
 5. The example signal changes amplitude only where the wave crosses zero (whole half-cycles per segment; segment 3 at 0.75 Hz rather than 0.6), after two amplitude-ramp attempts left visible kinks.
 6. The step buttons still move one frame in an animation (not mark to mark).
 Affects: W041; fcn_Templates_demoPanels.m (Marks, pacing), its test (TEST 20014); DemoScripts/script_demo_Templates_slidingWindow.m; Documentation_Templates_DemoScripts.md rule 10; T004.
+T004 passed 13:05 (Sean: "T004 passes"; 13:06 "Looks great! very well done, Claude."): the design stands as above.
+
+## D033 · 2026-12-16 13:06 ET · Sean Brennan
+"Let's merge and release now. Then please prep for shutdown / handoff" (said while Q068 was staged: VDCore's request W133, a bootstrap warning for cloud-synced folders). Read as Q068 A: Templates_2026_12_16 is released as it stands (W034-W036, W041); bootstrap v1.7 (W042) goes in the next release.
+Affects: W040, W042; receipt to VDCore W133.

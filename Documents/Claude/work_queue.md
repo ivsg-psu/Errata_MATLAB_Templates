@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-14)
-Next IDs: Q068 · S001 · W042 · D033 · T005 · B001 · L012 · R001
+Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,25 +12,9 @@ Next IDs: Q068 · S001 · W042 · D033 · T005 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-16 13:01*
+*As of: 2026-12-16 13:07*
 
-### #1 The template shows a continuous animation a reader can jump into
-*Sean asked 12:38 for an exemplar (another repo animates continuously in time). Built and tested hidden on `claude/2026-12-16-demo-panels`: the navigator's optional `Marks` field (blue ticks on the progress bar; a click near one lands on it), drawing time counted toward Seconds, and `script_demo_Templates_slidingWindow` (menu option 7) with its explanation file and three pictures (D032). Left: Sean's look on screen (T004), then it goes out in the same merge and release as #2.*
-- **Status:** Now
-- **Goal:** G1
-- **What:** Sean runs demo 7 on screen and judges the slide's smoothness and the marks.
-- **Why:** hidden runs measure timing (the animation: 11 s for 9 s of Seconds) but cannot show how smooth it looks, nor whether the ticks are easy to see and hit.
-- **How:** T004 (Tests to run, below).
-- **Then:** fixes if any; then #2's merge and release carry it.
-- **Next by:** Sean
-- **Next:** run T004.
-- **Sean's part:** Light: about 3 min.
-- **Duration:** Sean 3 min
-- **Can start:** now
-- **As of:** 2026-12-16 13:01
-- **ID:** W041
-
-### #2 Templates_2026_12_16 (template v1.6) is released
+### #1 Templates_2026_12_16 (template v1.6) is released
 *Tonight's work is built, tested hidden and committed on `claude/2026-12-16-demo-panels`: demos as panels with the figure menu (W034, approved on screen, T003), the image rule (W035), bootstrap v1.6 and function template v1.2 (W036), release notes in the README. Left: Sean's merge and release.*
 - **Status:** Now
 - **Goal:** G1
@@ -45,6 +29,22 @@ Next IDs: Q068 · S001 · W042 · D033 · T005 · B001 · L012 · R001
 - **Can start:** now
 - **As of:** 2026-12-16 05:19
 - **ID:** W040
+
+### #2 The bootstrap warns about cloud-synced folders and names the folder it runs from
+*VDCore's request W133 (its priority 1): students lost exam time to repos inside OneDrive and similar folders, and to running an old copy's demo. Taken 13:06. A bootstrap change, so a new bootstrap version with its own tests; warn, don't stop (VDCore's caution, its D220).*
+- **Status:** Next
+- **Goal:** G2
+- **What:** bootstrap v1.7: before installing, warn when the repo's folder is inside a synced folder (naming the service and the fix); print the folder the demo runs from, and say so when MATLAB's current folder differs.
+- **Why:** any IVSG repo can hit both problems; the fix belongs in the one block every repo copies.
+- **How:** start from VDCore's `fcn_VDCore_checkRepoLocation` design (folder names of sync services, the OneDrive environment variables), as local code in the bootstrap block; a test that needs no network; an end-to-end demo run; a first run from an empty folder (CLAUDE.md conventions).
+- **Then:** a template release; Done receipt to VDCore with a Check line.
+- **Next by:** Claude
+- **Next:** after Templates_2026_12_16 is released, start a new `claude/` branch from origin/main and build bootstrap v1.7 (Q068 A: the next release).
+- **Sean's part:** Light: a look at the warning text.
+- **Duration:** Claude about 1.5 h
+- **Can start:** after the release
+- **As of:** 2026-12-16 13:06
+- **ID:** W042
 
 ### #3 DebugTools knows Templates took the navigator, and Sean's deprecation plan
 *Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
@@ -102,6 +102,7 @@ Next IDs: Q068 · S001 · W042 · D033 · T005 · B001 · L012 · R001
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - Q067 (staged unattended, Q065 A; Claude's choice D031, for Sean to keep or reverse): the menu's play-all button shows its triangle as text, "▶ 1 → 6", not a drawn icon, because a MATLAB pushbutton cannot reliably show a picture and text together. (A) Keep it as text (it looked right in Sean's 03:48 screenshot). (B) Draw the triangle and the "1 → N" into one picture.
+- (Q068 answered 2026-12-16 13:06 by Sean's "Let's merge and release now": option A, bootstrap v1.7 (W042) goes in the next release; D033.)
 - (Q044-Q066 answered 2026-12-16 01:47-05:01: D027-D030. Q025-Q043 answered 00:03-00:17: D022-D026.)
 - (Q021 A: D018. Q022 A: D019. Both 2026-12-12.)
 - (Q020 answered 2026-12-11 02:41, "A: Release v1.4 now": D017, W025.)
@@ -110,7 +111,7 @@ Next IDs: Q068 · S001 · W042 · D033 · T005 · B001 · L012 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- T004 (W041, 2026-12-16 13:01): the continuous-animation demo on screen. Setup, in MATLAB from the repo root: `script_demo_Templates`, then choose demo 7 ("Slide along a changing sine wave..."). Judge: (a) does the window slide smoothly, at a pace that reads well at 1.0x; (b) are the four blue ticks on the progress bar easy to see and to click, and does a click land with the change in the middle; (c) does Play go on smoothly from a tick. Answer pass, or what to change.
+- (T004 passed 2026-12-16 13:05, Sean: "T004 passes": demo 7, the continuous animation and its marks, on screen.)
 - (T003 passed 2026-12-16 04:21 after its rounds of changes: Sean 04:00 "Demo menu overall ran well. That was only issue seen on that run"; 04:21, the strip with room above Play: "Much better." Results go to the DemoScripts design file's Change log.)
 - (T001, T002 passed 2026-12-08 04:40)
 
@@ -138,6 +139,7 @@ Next IDs: Q068 · S001 · W042 · D033 · T005 · B001 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-16 W041 (Sean 12:38): a continuous animation a reader can jump into: the navigator's `Marks` field (ticks on the progress bar, a click lands on one), drawing time counted toward Seconds, demo 7 `script_demo_Templates_slidingWindow` with its explanation file (D032). Tests hidden all passed; T004 passed on screen 13:05. 7a385b9.
 - 2026-12-16 W036 (unattended, D030): bootstrap v1.6 (an empty dependencies.json installs nothing; fallbacks without DebugTools; the release check installs it on demand), function template v1.2 (native input checks with error IDs), `Documents/Documentation_Templates_Dependencies.md` (how a repo with libraries installs them, tested example). Tests: `claudeRun_testBootstrapV16`, `claudeRun_testFunctionTemplateV11`, `claudeRun_testDemoScriptsTemplates` all passed. b7a3c48.
 - 2026-12-16 W035 (VDClass W108): `Images/README_IMAGES.md` v1.2 and README: images named after their use, never a work item; review pictures stay out; renaming with git mv. ecd1108.
 - 2026-12-16 W034 (VertexSkeleton W026): demos as panels (`fcn_Templates_demoPanels`, control strip L3), figure menu M2 (`fcn_Templates_demoMenu`), drawn icons (`fcn_Templates_demoIcon`), six demos, six explanation files with pictures, DemoScripts rules rewritten; T003 passed (Sean on screen, 04:47 "Works great"). Commits 885aea5 to ecd1108.
