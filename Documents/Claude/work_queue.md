@@ -12,25 +12,9 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-16 13:07*
+*As of: 2026-12-16 13:14*
 
-### #1 Templates_2026_12_16 (template v1.6) is released
-*Tonight's work is built, tested hidden and committed on `claude/2026-12-16-demo-panels`: demos as panels with the figure menu (W034, approved on screen, T003), the image rule (W035), bootstrap v1.6 and function template v1.2 (W036), release notes in the README. Left: Sean's merge and release.*
-- **Status:** Now
-- **Goal:** G1
-- **What:** merge the branch into main; publish the GitHub release Templates_2026_12_16 with the notes Claude prepared (handoff and the morning message).
-- **Why:** other repos copy the template from releases; another repo is waiting on the demo navigator and menu (Sean, 01:07).
-- **How:** the merge request (pull request) from `claude/2026-12-16-demo-panels`; then "Draft a new release" on GitHub with the release-notes box.
-- **Then:** Claude writes Done on the receipts to VertexSkeleton (W026) and VDClass (W108), and checks for the kit's and DebugTools' receipts.
-- **Next by:** Sean
-- **Next:** open the pull request (link in the handoff), look at Files changed, Squash and merge; then publish the release with the notes box.
-- **Sean's part:** Light: merge and release, about 10 min.
-- **Duration:** Claude 10 min after the release, Sean 10 min
-- **Can start:** now
-- **As of:** 2026-12-16 05:19
-- **ID:** W040
-
-### #2 The bootstrap warns about cloud-synced folders and names the folder it runs from
+### #1 The bootstrap warns about cloud-synced folders and names the folder it runs from
 *VDCore's request W133 (its priority 1): students lost exam time to repos inside OneDrive and similar folders, and to running an old copy's demo. Taken 13:06. A bootstrap change, so a new bootstrap version with its own tests; warn, don't stop (VDCore's caution, its D220).*
 - **Status:** Next
 - **Goal:** G2
@@ -39,14 +23,14 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - **How:** start from VDCore's `fcn_VDCore_checkRepoLocation` design (folder names of sync services, the OneDrive environment variables), as local code in the bootstrap block; a test that needs no network; an end-to-end demo run; a first run from an empty folder (CLAUDE.md conventions).
 - **Then:** a template release; Done receipt to VDCore with a Check line.
 - **Next by:** Claude
-- **Next:** after Templates_2026_12_16 is released, start a new `claude/` branch from origin/main and build bootstrap v1.7 (Q068 A: the next release).
+- **Next:** build bootstrap v1.7 on branch `claude/2026-12-16-bootstrap-v17` (made 13:13 from the released main; Q068 A: the next release).
 - **Sean's part:** Light: a look at the warning text.
 - **Duration:** Claude about 1.5 h
-- **Can start:** after the release
-- **As of:** 2026-12-16 13:06
+- **Can start:** now
+- **As of:** 2026-12-16 13:14
 - **ID:** W042
 
-### #3 DebugTools knows Templates took the navigator, and Sean's deprecation plan
+### #2 DebugTools knows Templates took the navigator, and Sean's deprecation plan
 *Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
@@ -63,7 +47,7 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - **As of:** 2026-12-16 00:20
 - **ID:** W037
 
-### #4 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
+### #3 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
 *Request REQ_Templates_W039 sent to DebugTools 05:18 (Q066): an empty list installs nothing, fallbacks without DebugTools, the release check installs it on demand.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
@@ -80,7 +64,7 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - **As of:** 2026-12-16 05:19
 - **ID:** W039
 
-### #5 The kit's two template skills describe template v1.6
+### #4 The kit's two template skills describe template v1.6
 *Request REQ_Templates_W038 sent to the kit 05:18 (Q066): skills `matlab-ivsg-style` and `repo-migration` should describe v1.6 (panels, figure menu, no DebugTools for [], native checks, image naming).*
 - **Status:** Blocked
 - **Goal:** G1
@@ -139,6 +123,7 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-16 W040: Templates_2026_12_16 (template v1.6) merged (PR #18, main 0d8dd84) and released by Sean, 13:12; tag checked by `git fetch --tags`. Done + Check lines on the receipts to VertexSkeleton (W026) and VDClass (W108), 13:13. VertexSkeleton's seen.txt records Templates' receipt at 05:24, after the 05:02 note (Sean's cross-account delivery test: read). The delete_ready.txt review: done by Sean 13:13.
 - 2026-12-16 W041 (Sean 12:38): a continuous animation a reader can jump into: the navigator's `Marks` field (ticks on the progress bar, a click lands on one), drawing time counted toward Seconds, demo 7 `script_demo_Templates_slidingWindow` with its explanation file (D032). Tests hidden all passed; T004 passed on screen 13:05. 7a385b9.
 - 2026-12-16 W036 (unattended, D030): bootstrap v1.6 (an empty dependencies.json installs nothing; fallbacks without DebugTools; the release check installs it on demand), function template v1.2 (native input checks with error IDs), `Documents/Documentation_Templates_Dependencies.md` (how a repo with libraries installs them, tested example). Tests: `claudeRun_testBootstrapV16`, `claudeRun_testFunctionTemplateV11`, `claudeRun_testDemoScriptsTemplates` all passed. b7a3c48.
 - 2026-12-16 W035 (VDClass W108): `Images/README_IMAGES.md` v1.2 and README: images named after their use, never a work item; review pictures stay out; renaming with git mv. ecd1108.
