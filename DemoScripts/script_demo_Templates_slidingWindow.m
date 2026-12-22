@@ -8,8 +8,10 @@
 % continuously in time, where "steps" have no meaning of their own: the
 % animation is one panel with one step per frame, and the frames worth
 % jumping to are listed in the panel's Marks field (see
-% fcn_Templates_demoPanels). The same pattern serves a simulation that
-% plays in time with events along the way.
+% fcn_Templates_demoPanels). Its FrameFcn field draws the moments between
+% one frame and the next, so the window slides smoothly at every playing
+% speed, and its AnimationControls field shows the zoom controls. The same
+% pattern serves a simulation that plays in time with events along the way.
 %
 % How to run: first run script_demo_Templates from the repo root (it puts
 % this repo's folders on the path), then either choose this demo from its
@@ -28,7 +30,7 @@
 % This script was written on 2026_12_16 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.0 (2026-12-16)
+% IVSG template: demo script v2.1 (2026-12-22)
 
 % REVISION HISTORY:
 %
@@ -36,6 +38,15 @@
 % - First write of the script: the template's example of a continuous
 %   % animation with marked moments a click on the progress bar jumps to
 %   % (Sean, 2026-12-16 12:38; Templates W041)
+%
+% 2026_12_22 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The narration's labels are the panel numbers ("Panel 2:"), as the
+%   % figure counts them (Templates D034)
+% - The window slides smoothly at every speed (FrameFcn), and the
+%   % animation has zoom controls (AnimationControls); it now draws the
+%   % whole signal, so zooming out shows more of it (Templates W043, W045)
+% - No longer puts back the y axis colour: each step starts with a clean
+%   % plot (Templates W044)
 
 % TO-DO:
 %
@@ -45,8 +56,8 @@
 
 %% Settings for this demo
 secondsPerStep = 3;      % how long each still panel shows while playing
-secondsPerFrame = 0.05;  % how long each frame of the animation shows
-frameStepTime = 0.1;     % the window moves this many seconds of signal per frame
+secondsPerFrame = 0.1;   % how long the animation takes from one step to the next
+frameStepTime = 0.2;     % the window moves this many seconds of signal per step
 windowWidth = 6;         % seconds of signal seen at once in the animation
 sampleTime = 0.01;       % the signal's sample spacing, in seconds
 
@@ -127,18 +138,21 @@ sceneData.WindowStarts = windowStarts;
 % per frame, with the changes as marks); and the amplitude and frequency
 % over time. Each drawing function draws its panel from scratch, so any
 % frame can be shown again.
+% The animation also has a function that moves the window between one frame
+% and the next while it plays, and the zoom controls.
 drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex);
+moveWindow = @(demoAxes, stepIndex, fraction) fcn_INTERNAL_moveWindow(demoAxes, sceneData, stepIndex, fraction);
 panels = [ ...
-	fcn_INTERNAL_makePanel({sprintf('Setup: a sine wave, %.0f s long, changes its amplitude and frequency at %.0f moments (dashed lines).', endTime, numel(changeTimes)); ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 1 (setup): a sine wave, %.0f s long, changes its amplitude and frequency at %.0f moments (dashed lines).', endTime, numel(changeTimes)); ...
 	sprintf('Next, a window %.0f s wide (shaded) slides along it.', windowWidth)}, ...
-	1, secondsPerStep, drawStage(1), []); ...
-	fcn_INTERNAL_makePanel({'Step 1: the window slides along the signal. The blue ticks on the progress bar mark the changes:'; ...
+	1, secondsPerStep, drawStage(1), [], [], false); ...
+	fcn_INTERNAL_makePanel({'Panel 2: the window slides along the signal. The blue ticks on the progress bar mark the changes:'; ...
 	'click one to jump to that change, then press Play to go on from there.'}, ...
-	numel(windowStarts), secondsPerFrame, drawStage(2), changeFrames); ...
-	fcn_INTERNAL_makePanel({sprintf('Summary: the amplitude (left axis) and frequency (right axis) hold steady between the %.0f changes.', numel(changeTimes)); ...
+	numel(windowStarts), secondsPerFrame, drawStage(2), changeFrames, moveWindow, true); ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 3 (summary): the amplitude (left axis) and frequency (right axis) hold steady between the %.0f changes.', numel(changeTimes)); ...
 	'Notice: each blue tick on the progress bar is one of these changes; a continuous animation can still be jumped into.'; ...
 	['Press the ' char(215) ' button (or q) to end the demo; the arrow keys step back and forward through it.']}, ...
-	1, secondsPerStep, drawStage(3), [])];
+	1, secondsPerStep, drawStage(3), [], [], false)];
 
 %% Play the panels
 fcn_Templates_demoPanels(panels, Goal=goalText, FigureTag='script_demo_Templates_slidingWindow', StartPanel=startPanel);
@@ -157,14 +171,18 @@ fcn_Templates_demoPanels(panels, Goal=goalText, FigureTag='script_demo_Templates
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% fcn_INTERNAL_makePanel
-function panel = fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction, markSteps)
+function panel = fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction, markSteps, frameFunction, flagZoomControls)
 % One panel, with the fields fcn_Templates_demoPanels reads. markSteps
-% lists the steps worth jumping to ([] for none).
+% lists the steps worth jumping to ([] for none); frameFunction draws the
+% moments between steps while playing ([] for none); flagZoomControls is
+% true to show the zoom controls.
 panel.Lines = lines;
 panel.Nsteps = numSteps;
 panel.Seconds = secondsPerStep;
 panel.DrawFcn = drawFunction;
 panel.Marks = markSteps;
+panel.FrameFcn = frameFunction;
+panel.AnimationControls = flagZoomControls;
 end % Ends fcn_INTERNAL_makePanel
 
 %% fcn_INTERNAL_drawScene
@@ -174,9 +192,6 @@ function stepLines = fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepInde
 % and frequency over time.
 stepLines = {};
 changeColor = [0.85 0.33 0.10];
-% The axes keep their own settings from panel to panel (only what is drawn
-% in them is cleared), so the y axis colour that stage 3 sets is put back
-set(demoAxes, 'YColor', [0.15 0.15 0.15]);
 switch stage
 	case 1
 		% The whole signal, the changes, and the window's size at the start
@@ -193,16 +208,15 @@ switch stage
 
 	case 2
 		% The window at this frame: only its few seconds are seen, so the
-		% time axis moves while the signal and its changes slide past
+		% time axis moves while the signal and its changes slide past.
+		% The whole signal is drawn, so that between frames only the time
+		% axis has to move (fcn_INTERNAL_moveWindow), and a reader who
+		% zooms out sees more of it
 		windowStart = sceneData.WindowStarts(stepIndex);
-		windowEnd = windowStart + sceneData.WindowWidth;
-		% Only the samples in view (and one beyond each edge) are drawn,
-		% which keeps each frame quick
-		isInView = sceneData.TimeValues >= windowStart - 0.1 & sceneData.TimeValues <= windowEnd + 0.1;
-		plot(demoAxes, sceneData.TimeValues(isInView), sceneData.SignalValues(isInView), '-', 'Color', [0.2 0.4 0.8], 'LineWidth', 2, ...
+		plot(demoAxes, sceneData.TimeValues, sceneData.SignalValues, '-', 'Color', [0.2 0.4 0.8], 'LineWidth', 2, ...
 			'DisplayName', 'The signal');
 		fcn_INTERNAL_drawChanges(demoAxes, sceneData.ChangeTimes, changeColor);
-		xlim(demoAxes, [windowStart windowEnd]);
+		xlim(demoAxes, windowStart + [0 sceneData.WindowWidth]);
 		ylim(demoAxes, [-2 2]);
 		xlabel(demoAxes, 'time (s)');
 		ylabel(demoAxes, 'signal');
@@ -211,16 +225,7 @@ switch stage
 		% longer than the rest of the frame, and would make the window
 		% slide in jerks. Panel 1's legend names the lines, and each change
 		% is labelled in the plot.
-		stepLines = {sprintf('The window shows t = %.1f s to %.1f s.', windowStart, windowEnd)};
-		% Name any change in view, with what it changes from and to
-		for ith_change = 1:numel(sceneData.ChangeTimes)
-			changeTime = sceneData.ChangeTimes(ith_change);
-			if changeTime >= windowStart && changeTime <= windowEnd
-				stepLines{end+1} = sprintf('Change %.0f at t = %.0f s: amplitude %.2g to %.2g, frequency %.2g to %.2g Hz.', ...
-					ith_change, changeTime, sceneData.SegmentAmplitudes(ith_change), sceneData.SegmentAmplitudes(ith_change+1), ...
-					sceneData.SegmentFrequencies(ith_change), sceneData.SegmentFrequencies(ith_change+1)); %#ok<AGROW>
-			end
-		end
+		stepLines = fcn_INTERNAL_describeWindow(sceneData, windowStart);
 
 	case 3
 		% The amplitude on the left axis (in demoAxes), the frequency on
@@ -253,6 +258,34 @@ switch stage
 		ylabel(frequencyAxes, 'frequency (Hz)');
 end
 end % Ends fcn_INTERNAL_drawScene
+
+%% fcn_INTERNAL_moveWindow
+function frameLines = fcn_INTERNAL_moveWindow(demoAxes, sceneData, stepIndex, fraction)
+% Moves the window to a moment between frame stepIndex and the next, while
+% the animation plays: fraction is how far the clock has gone from one to
+% the other. Only the time axis moves; nothing is drawn again.
+nextIndex = min(stepIndex+1, numel(sceneData.WindowStarts));
+windowStart = sceneData.WindowStarts(stepIndex) + ...
+	fraction*(sceneData.WindowStarts(nextIndex) - sceneData.WindowStarts(stepIndex));
+xlim(demoAxes, windowStart + [0 sceneData.WindowWidth]);
+frameLines = fcn_INTERNAL_describeWindow(sceneData, windowStart);
+end % Ends fcn_INTERNAL_moveWindow
+
+%% fcn_INTERNAL_describeWindow
+function windowLines = fcn_INTERNAL_describeWindow(sceneData, windowStart)
+% The narration for the window at one place: the times it shows, and any
+% change in view, with what it changes from and to
+windowEnd = windowStart + sceneData.WindowWidth;
+windowLines = {sprintf('The window shows t = %.1f s to %.1f s.', windowStart, windowEnd)};
+for ith_change = 1:numel(sceneData.ChangeTimes)
+	changeTime = sceneData.ChangeTimes(ith_change);
+	if changeTime >= windowStart && changeTime <= windowEnd
+		windowLines{end+1} = sprintf('Change %.0f at t = %.0f s: amplitude %.2g to %.2g, frequency %.2g to %.2g Hz.', ...
+			ith_change, changeTime, sceneData.SegmentAmplitudes(ith_change), sceneData.SegmentAmplitudes(ith_change+1), ...
+			sceneData.SegmentFrequencies(ith_change), sceneData.SegmentFrequencies(ith_change+1)); %#ok<AGROW>
+	end
+end
+end % Ends fcn_INTERNAL_describeWindow
 
 %% fcn_INTERNAL_drawChanges
 function fcn_INTERNAL_drawChanges(demoAxes, changeTimes, changeColor)

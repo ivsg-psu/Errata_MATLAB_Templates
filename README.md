@@ -121,7 +121,7 @@ The following are the top level directories within the repository:
 
 ### Dependencies
 
-This repo needs no libraries: its dependencies.json is `[]`, so script_demo_Templates installs nothing and runs on its own folders and MATLAB (bootstrap v1.6).
+This repo needs no libraries: its dependencies.json is `[]`, so script_demo_Templates installs nothing and runs on its own folders and MATLAB (since bootstrap v1.6).
 
 A repo made from the template lists the libraries it uses in dependencies.json at its root. List only the repos it uses directly: each library lists its own dependencies in its own dependencies.json, and the installer installs those too. When the list is not empty, the installer first installs [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) (used for the folder setup and for the installer itself), then the list, into ./Utilities; never list DebugTools. How it works step by step, what changes in a repo with libraries, and a tested worked example: Documents/Documentation_Templates_Dependencies.md. An example with one dependency:
 
@@ -174,6 +174,7 @@ A file is current when its version matches the one listed for the repo's release
 * **The demo script's revision history:** move the entry of every release already made into <a href="#release-notes">Release notes</a>, word for word, and leave one line for each in the demo script. Only changes not yet released stay there in full (see <a href="#making-a-release">Making a release</a>).
 * **Images:** keep in Images/ only the images the README and Documents/ use, and rename any named otherwise (after a work item such as W031, or a test's output name) after its use, `<DocTopic>_<what>.png` (see Images/README_IMAGES.md). Rename with `git mv old new`, update every link to it in the same commit, and check that every image link still opens. Move scratch and review pictures out of the repo.
 * **From template v1.5 to v1.6 (demos as panels, the figure menu):** copy Functions/fcn_Templates_demoPanels.m, fcn_Templates_demoMenu.m and fcn_Templates_demoIcon.m with their test scripts, renamed fcn_&lt;Repo&gt;_..., replace the demo script's section "The demo menu", rewrite each demo in DemoScripts as panels (see the six examples), and write one Documents/Documentation_&lt;Repo&gt;_DemoExplanation_&lt;topic&gt;.md per demo. Rules: Documents/Documentation_Templates_DemoScripts.md.
+* **From template v1.6 to v1.7:** copy the bootstrap block, and the line `repoSettings.StartFolder = pwd;` just before `cd(filepath);` near the top of the demo script; copy the newer fcn_Templates_demoPanels.m and fcn_Templates_demoMenu.m with their test scripts, renamed as before; label each demo's narration by panel number ("Panel 1 (goal):", "Panel 3:"); take out any code that puts the plot's look back at the start of a step, since each step now starts clean.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
@@ -282,6 +283,31 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+### Templates_2026_12_22: Template v1.7
+
+A warning for repos kept in cloud-synced folders, a demo menu that can always be stopped, and smoother animations. From requests by VDCore, PlotRoad and VDClass.
+
+* **Bootstrap v1.7: where am I running?** Before anything is installed, the demo prints the folder it runs from, says so if MATLAB's current folder was a different one, and warns when the repo is inside a folder that OneDrive, Dropbox, Google Drive, iCloud Drive or Box keeps in sync (git then sees nearly every file as changed, and pulls fail), with the fix. It only warns: it never stops the demo or waits for a key.
+* **The demo menu's Close always works.** While a demo runs, Close (or q, Escape, or the window's own x) ends that demo, stops "play all" and closes the menu. A demo's window opens beside the menu, not over it.
+* **Narration by panel number.** Each panel's text starts with its number as the figure counts it ("Panel 1 (goal):", "Panel 3:", "Panel 6 (summary):"), where "Step 1" used to be on panel 3.
+* **Smooth animations at every speed.** A panel may have a `FrameFcn`, which moves the picture between one step and the next by the clock. The example is script_demo_Templates_slidingWindow.
+* **Zoom controls for animations, off by default.** `AnimationControls = true` shows a small zoom out, the zoom, and zoom in at the plot's top right corner; the zoom is kept from frame to frame. A panel may also have controls of its own (Tag `demoPanels_panelControl`).
+* **Maps.** Map axes (geoaxes) are cleared between steps as other tiles are, and a tile tagged `demoPanels_panelTile` is kept through one panel, so an animation makes its map once.
+* **Each step starts with a clean plot.** Limits, scales, ticks, labels and colours set by another step are no longer left over, and a step may give the plot its own title. A legend with many entries gets smaller text, so it stays clear of the x label.
+* **Fixed: blank windows and buttons.** After a heavy demo, the next demo's window could stay unpainted for about 15 s, and the Play button could turn blank white after a click (seen and fixed in PlotRoad).
+
+**How to update a repo to v1.7:** see <a href="#updating-an-existing-repo">Updating an existing repo</a>, "From template v1.6 to v1.7".
+
+**What may break:** a demo step that relied on limits, labels or colours set by an earlier step must now set them itself. Code that changes the Play button's picture must find the button by its Tag each time: Play and Pause are now two buttons, and `demoPanels_play` names the one shown.
+
+File versions in release v1.7 (only the changes from v1.6; the rest as listed under v1.6 and older):
+
+| File | Version line |
+|---|---|
+| Demo script (script_demo_&lt;Repo&gt;.m), with IVSG BOOTSTRAP v1.7 | main demo v1.8 (2026-12-22) |
+| Demo scripts (DemoScripts/script_demo_&lt;Repo&gt;_&lt;topic&gt;.m) | demo script v2.1 (2026-12-22) |
+| fcn_&lt;Repo&gt;_demoPanels.m and fcn_&lt;Repo&gt;_demoMenu.m | function v1.2 (unchanged kind; see each file's revision history) |
 
 ### Templates_2026_12_16: Template v1.6
 

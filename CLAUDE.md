@@ -27,7 +27,7 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 
 ## Commands
 - Demo: `script_demo_Templates` from the repo root (since bootstrap v1.6 it installs nothing: `dependencies.json` is `[]`; it opens the figure menu). Claude runs it hidden: `matlab -batch "claudeRun_demoTemplates" -sd "<Project_Templates>\scratch"`; a first run from an empty `Utilities`: `claudeRun_firstRunTemplates` (same folder).
-- Tests: each function's `script_test_fcn_Templates_<verbNoun>` (calculatePathLength, demoPanels, demoMenu, demoIcon). Hidden, in `<Project_Templates>\scratch`: `claudeRun_testDemoScriptsTemplates` (the main demo, the figure menu driven by `MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES`); `claudeRun_testPanelDemosTemplates` (every demo, every step); `claudeRun_testDemoPanelsTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoIconTemplates` (the three demo helpers, Functions only on the path); `claudeRun_testBootstrapV16` (bootstrap v1.6: a copy with `[]` and no Installer installs nothing; a copy listing a library installs it, network); `claudeRun_testFunctionTemplateV11` (the example function and its test); `claudeRun_demoPicturesTemplates` (redraws the explanation files' pictures in `Images/`). Older bootstrap tests (`...V13` to `...V15`) check strings of their own versions and no longer apply.
+- Tests: each function's `script_test_fcn_Templates_<verbNoun>` (calculatePathLength, demoPanels, demoMenu, demoIcon). Hidden, in `<Project_Templates>\scratch`: `claudeRun_testDemoScriptsTemplates` (the main demo, the figure menu driven by `MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES`); `claudeRun_testPanelDemosTemplates` (every demo, every step); `claudeRun_testDemoPanelsTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoIconTemplates` (the three demo helpers, Functions only on the path); `claudeRun_testBootstrapV17` (bootstrap v1.7: a copy with `[]` and no Installer installs nothing; the cloud-folder check and the running folder; a copy listing a library installs it, network); `claudeRun_testFunctionTemplateV11` (the example function and its test); `claudeRun_demoPicturesTemplates` (redraws the explanation files' pictures in `Images/`). Older bootstrap tests (`...V13` to `...V16`) check strings of their own versions and no longer apply.
 - Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
@@ -39,7 +39,7 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - `Images/`: README images (`README_IMAGES.md` only for now).
 
 ## Single sources ("one list in one place")
-- The IVSG BOOTSTRAP block: `script_demo_Templates.m`, from its BEGIN line to its END line (now v1.6). Every repo copies it verbatim; it is changed only here, as a new version, with the version in its BEGIN/END lines, the demo's history and README "Release notes".
+- The IVSG BOOTSTRAP block: `script_demo_Templates.m`, from its BEGIN line to its END line (now v1.7). Every repo copies it verbatim; it is changed only here, as a new version, with the version in its BEGIN/END lines, the demo's history and README "Release notes".
 - A repo's own settings: the demo's two "EDIT HERE" sections. Its dependencies: `dependencies.json`.
 - Template versions: the `IVSG template: <kind> vX.Y (date)` line in each template file.
 

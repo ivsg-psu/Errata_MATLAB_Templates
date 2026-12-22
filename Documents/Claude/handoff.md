@@ -1,11 +1,12 @@
-# Handoff — 2026-12-16 13:07 ET
-Was doing: release Templates_2026_12_16 (template v1.6) is ready on `claude/2026-12-16-demo-panels`, pushed: W034-W036 (overnight) plus W041 (12:38-13:05: the continuous-animation demo 7 and the navigator's `Marks` field; T004 passed on screen). Sean said 13:06 "Let's merge and release now" (D033).
-Files touched (uncommitted): none after the handoff commit.
+# Handoff — 2026-12-22 10:40 ET
+Was doing: template v1.7 (W042-W045), built on branch `claude/2026-12-16-bootstrap-v17`; all hidden tests, the release check and Sean's on-screen test T005 passed. Waiting on Sean's merge (MRG003) and release, Templates_2026_12_22 (if it is published on another day, change that name in README "Release notes" and the demo's history line).
+Files touched (uncommitted): none after the records commit.
 Running now: nothing.
-Next step: Sean merges the pull request from `claude/2026-12-16-demo-panels` (https://github.com/ivsg-psu/Errata_MATLAB_Templates/pull/new/claude/2026-12-16-demo-panels), Squash and merge, Delete branch; then publishes the full GitHub release Templates_2026_12_16 with the notes box in Claude's 1:08 PM message (it has the marks line; the 5:26 AM box is out of date). Then Claude, in the next session: (1) Done + Check lines on the receipts to VertexSkeleton (W026) and VDClass (W108) naming Templates_2026_12_16; (2) check `Requests\VertexSkeleton\seen.txt` for Sean's cross-account test (the 05:02 note); (3) look for receipts from the kit (W038) and DebugTools (W037, W039); (4) W042: `git fetch origin`, new branch `claude/<date>-bootstrap-v17` from origin/main, build bootstrap v1.7 (cloud-synced-folder warning and the folder the demo runs from; warn, don't stop) from VDCore's request W133.
-Open questions: Q067 (play-all button as text or drawn icon; Claude chose text, D031).
-Waiting on the user: the merge and the release (W040); Q067; at the merge, review `C:\Users\snb10\Desktop\Claude\Project_Templates\delete_ready.txt` (one empty scratch file from 2026-12-14).
-Waiting on other repos: the kit (W038), DebugTools (W037, W039). Taken from others: VDCore W133 (W042, receipt Taken, next release).
-Gotchas found this session: L009 mock up layouts before code; L010 a check request names the one command to run; L011 read the clock through MATLAB. W041: a legend rebuilt in every animation frame costs about 60 ms (any first read of a new legend's properties builds it; caching its placement does not help): animations draw no legend in their frames (DemoScripts rule 10). An amplitude step in a sine makes a jump unless it falls on a zero crossing; ramps leave kinks.
+Next step: once Sean has merged and released: `git fetch origin --tags`, check the release, then add Done and Check lines to the receipts for VDCore W133, PlotRoad W024, W026, W027, W032, W035 and VDClass W112 (item by item: 1, 2, 3, 6, 7, 8, 9 done; 4 declined by Sean, D035; 5 not the navigator, measured), and move the four cards to Done.
+Open questions: none.
+Waiting on the user: the merge, the release; the `delete_ready.txt` review (3 scratch files).
+Waiting on other repos: the kit (W038, Taken as its W108), DebugTools (W037, W039: no receipts).
+Gotchas found this session: reading an axes' Toolbar after `cla(ax,'reset')` leaves a toolbar behind each time, so steps get slower and slower (test case 90004; time long runs, not only first frames). A hidden figure is not laid out again when it is resized. A figure made by number has this PC's default size (1394 x 840), not a demo's 760 x 720.
+Not checked: the cloud-folder warning on a real OneDrive folder or a Mac (made-up paths only).
 Commit message ready: none pending (all committed).
 Context not carried over: none.

@@ -1,5 +1,5 @@
-# Work queue: Templates   (updated 2026-12-14)
-Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
+# Work queue: Templates   (updated 2026-12-22)
+Next IDs: Q077 · S001 · W046 · D036 · T006 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,41 +12,77 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-16 13:07*
+*As of: 2026-12-22 10:25*
 
-### #1 Templates_2026_12_16 (template v1.6) is released
-*Tonight's work is built, tested hidden and committed on `claude/2026-12-16-demo-panels`: demos as panels with the figure menu (W034, approved on screen, T003), the image rule (W035), bootstrap v1.6 and function template v1.2 (W036), release notes in the README. Left: Sean's merge and release.*
-- **Status:** Now
-- **Goal:** G1
-- **What:** merge the branch into main; publish the GitHub release Templates_2026_12_16 with the notes Claude prepared (handoff and the morning message).
-- **Why:** other repos copy the template from releases; another repo is waiting on the demo navigator and menu (Sean, 01:07).
-- **How:** the merge request (pull request) from `claude/2026-12-16-demo-panels`; then "Draft a new release" on GitHub with the release-notes box.
-- **Then:** Claude writes Done on the receipts to VertexSkeleton (W026) and VDClass (W108), and checks for the kit's and DebugTools' receipts.
-- **Next by:** Sean
-- **Next:** open the pull request (link in the handoff), look at Files changed, Squash and merge; then publish the release with the notes box.
-- **Sean's part:** Light: merge and release, about 10 min.
-- **Duration:** Claude 10 min after the release, Sean 10 min
-- **Can start:** now
-- **As of:** 2026-12-16 05:19
-- **ID:** W040
-
-### #2 The bootstrap warns about cloud-synced folders and names the folder it runs from
+### #1 The bootstrap warns about cloud-synced folders and names the folder it runs from
 *VDCore's request W133 (its priority 1): students lost exam time to repos inside OneDrive and similar folders, and to running an old copy's demo. Taken 13:06. A bootstrap change, so a new bootstrap version with its own tests; warn, don't stop (VDCore's caution, its D220).*
-- **Status:** Next
+- **Status:** Waiting
 - **Goal:** G2
 - **What:** bootstrap v1.7: before installing, warn when the repo's folder is inside a synced folder (naming the service and the fix); print the folder the demo runs from, and say so when MATLAB's current folder differs.
 - **Why:** any IVSG repo can hit both problems; the fix belongs in the one block every repo copies.
 - **How:** start from VDCore's `fcn_VDCore_checkRepoLocation` design (folder names of sync services, the OneDrive environment variables), as local code in the bootstrap block; a test that needs no network; an end-to-end demo run; a first run from an empty folder (CLAUDE.md conventions).
-- **Then:** a template release; Done receipt to VDCore with a Check line.
-- **Next by:** Claude
-- **Next:** after Templates_2026_12_16 is released, start a new `claude/` branch from origin/main and build bootstrap v1.7 (Q068 A: the next release).
-- **Sean's part:** Light: a look at the warning text.
-- **Duration:** Claude about 1.5 h
-- **Can start:** after the release
-- **As of:** 2026-12-16 13:06
+- **Then:** one template release together with cards #2 to #4 (Sean, D034); Done receipt to VDCore with a Check line.
+- **Next by:** Sean
+- **Next:** built and tested hidden on branch `claude/2026-12-16-bootstrap-v17` (`claudeRun_testBootstrapV17`, release check); T005 passed: merge the one pull request, publish the release.
+- **Sean's part:** Light: the merge, the release.
+- **Duration:** Sean 10 min, Claude 10 min (receipts after the release)
+- **Can start:** now
+- **Waits on:** the merge and release (all four cards together)
+- **As of:** 2026-12-22 10:25
 - **ID:** W042
 
-### #3 DebugTools knows Templates took the navigator, and Sean's deprecation plan
+### #2 The demo navigator and menu carry PlotRoad's five fixes
+*PlotRoad found faults on screen in its copies of the v1.6 navigator and menu, fixed them there, and asks for the same here (its W024, W026, W027, W032, W035). Claude read the template's code on 2026-12-22: the code causes are there; the on-screen faults were not reproduced.*
+- **Status:** Waiting
+- **Goal:** G2
+- **What:** map-axes tiles are cleared; Close stops a running demo and Play all; a demo opens beside the menu; tiles can be kept through one panel; only the play loop draws while playing; Play and Pause are two buttons; an optional `FrameFcn` gives smooth frames; narration labels use panel numbers ("Panel 1 (goal):", "Panel 3:"; Sean, D034).
+- **Why:** every repo that copies the released navigator gets these faults.
+- **How:** adapt PlotRoad's four files (demoPanels, demoMenu and their tests), read only, from its local folder (Sean, D034); change the seven demos' labels, the explanation files where they quote them, and the rules in the DemoScripts design file; hidden tests, then a T-step for Sean, since hidden runs cannot show the window and button faults.
+- **Then:** the VDClass items (card #3), then the shared release; Done receipts to PlotRoad.
+- **Next by:** Sean
+- **Next:** built, tested hidden and on screen (T005); goes out with card #1.
+- **Sean's part:** Light: the merge and release.
+- **Duration:** as card #1
+- **Can start:** now
+- **Waits on:** the merge and release
+- **As of:** 2026-12-22 10:25
+- **ID:** W043
+
+### #3 Demos no longer need VDClass's workarounds for the navigator
+*VDClass converted 17 demos to panels and listed the navigator's limits (its W112). Its items 1, 2 and 8 and the band size in item 3 are confirmed by reading the code; its timings are its own.*
+- **Status:** Waiting
+- **Goal:** G2
+- **What:** the plot's look is reset between steps; a step can keep its own title; the legend band holds more rows; a reader's zoom survives the next frame; the narration and progress bar are redrawn only when they change. Declined: a click near a mark still lands on it (Sean, D035). Not the navigator: 4 GB of memory after a long hidden demo (measured 2026-12-22: 540 steps added under 40 MB; MATLAB itself started at 2.1 GB).
+- **Why:** each repo now writes the same workarounds in its own demos.
+- **How:** first a small hidden test: does resetting the look each step undo a reader's zoom, or break a demo that relies on the carry-over? Then the change and its tests.
+- **Then:** the shared release; the receipt answers VDClass item by item.
+- **Next by:** Sean
+- **Next:** built and tested hidden (test cases 20018, 20019, 90004); goes out with card #1.
+- **Sean's part:** Light: the merge and release.
+- **Duration:** as card #1
+- **Can start:** now
+- **Waits on:** the merge and release
+- **As of:** 2026-12-22 10:25
+- **ID:** W044
+
+### #4 A demo with an animation can offer zoom buttons, off by default
+*Also from VDClass's W112 (items 6 and 9). Sean chose to have it in the same release (Q069 C, D034), with the look already settled in VDClass, so without a mockup round (Q073 A, D035).*
+- **Status:** Waiting
+- **Goal:** G2
+- **What:** an optional strip on an animation's panel: zoom out, the zoom shown, zoom in, with room for controls that belong to that panel; and a public way to redraw the current step.
+- **Why:** readers want to zoom an animation, and VDClass's version reads the navigator's private state.
+- **How:** the option, its tests (20020 to 20022), a rule in the DemoScripts design file, and demo 7 as the example.
+- **Then:** the shared release.
+- **Next by:** Sean
+- **Next:** built, tested hidden and on screen (T005); goes out with card #1.
+- **Sean's part:** Light: the merge and release.
+- **Duration:** as card #1
+- **Can start:** now
+- **Waits on:** the merge and release
+- **As of:** 2026-12-22 10:25
+- **ID:** W045
+
+### #5 DebugTools knows Templates took the navigator, and Sean's deprecation plan
 *Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
@@ -63,7 +99,7 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - **As of:** 2026-12-16 00:20
 - **ID:** W037
 
-### #4 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
+### #6 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
 *Request REQ_Templates_W039 sent to DebugTools 05:18 (Q066): an empty list installs nothing, fallbacks without DebugTools, the release check installs it on demand.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
@@ -80,8 +116,8 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - **As of:** 2026-12-16 05:19
 - **ID:** W039
 
-### #5 The kit's two template skills describe template v1.6
-*Request REQ_Templates_W038 sent to the kit 05:18 (Q066): skills `matlab-ivsg-style` and `repo-migration` should describe v1.6 (panels, figure menu, no DebugTools for [], native checks, image naming).*
+### #7 The kit's two template skills describe template v1.6
+*Taken by the kit as its W108 (2026-12-17 17:08). Request REQ_Templates_W038 sent to the kit 05:18 (Q066): skills `matlab-ivsg-style` and `repo-migration` should describe v1.6 (panels, figure menu, no DebugTools for [], native checks, image naming).*
 - **Status:** Blocked
 - **Goal:** G1
 - **What:** the kit's skills say v1.6.
@@ -93,15 +129,17 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - **Sean's part:** Unattended: none (the kit's own session may ask Sean).
 - **Duration:** Claude 5 min
 - **Can start:** when the kit answers
-- **Waits on:** the kit's receipt; best after Sean publishes the release
-- **As of:** 2026-12-16 05:19
+- **Waits on:** the kit's Done line (Taken seen 2026-12-22)
+- **As of:** 2026-12-22 09:37
 - **ID:** W038
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- Q067 (staged unattended, Q065 A; Claude's choice D031, for Sean to keep or reverse): the menu's play-all button shows its triangle as text, "▶ 1 → 6", not a drawn icon, because a MATLAB pushbutton cannot reliably show a picture and text together. (A) Keep it as text (it looked right in Sean's 03:48 screenshot). (B) Draw the triangle and the "1 → N" into one picture.
+- (none open)
+- (Q067, Q072-Q076 answered 2026-12-22 between 9:41 and 9:42 AM: D035.)
+- (Q069-Q071 answered 2026-12-22 between 9:35 and 9:37 AM: D034.)
 - (Q068 answered 2026-12-16 13:06 by Sean's "Let's merge and release now": option A, bootstrap v1.7 (W042) goes in the next release; D033.)
 - (Q044-Q066 answered 2026-12-16 01:47-05:01: D027-D030. Q025-Q043 answered 00:03-00:17: D022-D026.)
 - (Q021 A: D018. Q022 A: D019. Both 2026-12-12.)
@@ -111,6 +149,7 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
+- (T005 passed 2026-12-22 10:40, the v1.7 navigator and menu, on screen: results in the DemoScripts design file's Change log.)
 - (T004 passed 2026-12-16 13:05, Sean: "T004 passes": demo 7, the continuous animation and its marks, on screen.)
 - (T003 passed 2026-12-16 04:21 after its rounds of changes: Sean 04:00 "Demo menu overall ran well. That was only issue seen on that run"; 04:21, the strip with room above Play: "Much better." Results go to the DemoScripts design file's Change log.)
 - (T001, T002 passed 2026-12-08 04:40)
@@ -139,6 +178,7 @@ Next IDs: Q069 · S001 · W043 · D034 · T005 · B001 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-16 W040: Templates_2026_12_16 (template v1.6) merged (PR #18, main 0d8dd84) and released by Sean, 13:12; tag checked by `git fetch --tags`. Done + Check lines on the receipts to VertexSkeleton (W026) and VDClass (W108), 13:13. VertexSkeleton's seen.txt records Templates' receipt at 05:24, after the 05:02 note (Sean's cross-account delivery test: read). The delete_ready.txt review: done by Sean 13:13.
 - 2026-12-16 W041 (Sean 12:38): a continuous animation a reader can jump into: the navigator's `Marks` field (ticks on the progress bar, a click lands on one), drawing time counted toward Seconds, demo 7 `script_demo_Templates_slidingWindow` with its explanation file (D032). Tests hidden all passed; T004 passed on screen 13:05. 7a385b9.
 - 2026-12-16 W036 (unattended, D030): bootstrap v1.6 (an empty dependencies.json installs nothing; fallbacks without DebugTools; the release check installs it on demand), function template v1.2 (native input checks with error IDs), `Documents/Documentation_Templates_Dependencies.md` (how a repo with libraries installs them, tested example). Tests: `claudeRun_testBootstrapV16`, `claudeRun_testFunctionTemplateV11`, `claudeRun_testDemoScriptsTemplates` all passed. b7a3c48.
 - 2026-12-16 W035 (VDClass W108): `Images/README_IMAGES.md` v1.2 and README: images named after their use, never a work item; review pictures stay out; renaming with git mv. ecd1108.
