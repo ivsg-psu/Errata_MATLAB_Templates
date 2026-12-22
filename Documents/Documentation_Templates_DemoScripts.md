@@ -6,7 +6,7 @@
 
 ## Review now
 
-- T005 (below): the menu's Close, and demo 7's smoothness and zoom controls, on screen.
+- Nothing waiting: T005 passed (2026-12-22 10:40; results in the Change log).
 - New in this file for v1.7: section 3, rules 1, 3, 4 and 10, and the new rules 11 and 12.
 
 ## 1. What it is for
@@ -126,13 +126,7 @@ Run with `matlab -batch "<script>" -noFigureWindows -sd "<Project_Templates>\scr
 
 ## Tests for the user
 
-### T005: the v1.7 navigator and menu, on screen (about 5 minutes)
-
-Setup, in MATLAB, from the repo's root folder: `script_demo_Templates`. Why a person: hidden runs draw no windows, so code cannot see blank windows, smoothness or looks.
-
-1. Press "▶ 1 → 7", and during demo 1 press the **menu's** Close (the cross). Does stopping everything at once feel right, and was the menu easy to reach beside the demo?
-2. Start the menu again and run demo 7. On panel 2, press Play and Pause a few times and change the speed down to 0.25x. Is the slide smooth, and do the buttons always look right (never blank)?
-3. Still on panel 2, use the small minus and plus at the plot's top right corner, playing and paused. Are their place, size and look right?
+(none open: T005 passed 2026-12-22; see the Change log)
 
 ## Open questions
 
@@ -158,6 +152,10 @@ Setup, in MATLAB, from the repo's root folder: `script_demo_Templates`. Why a pe
 - 2026-12-16, Claude (unattended, D030): this file rewritten to match the approved code: sections 2 to 7 updated or new (the explanation file, section 6; Claude's hidden checks, section 7).
 - 2026-12-16 12:38, Sean Brennan (W041, D032): another repo has a demo that animates continuously in time, where steps mean little but some moments are worth jumping to. Asked for an exemplar: a sine wave whose amplitude and frequency change at a few moments, a window sliding smoothly along it, the changes clickable on the progress bar, then amplitude and frequency against time. Claude added the panel field `Marks` to the navigator (blue ticks; a click near one lands on it; no per-step dots when they would crowd), counted drawing time toward `Seconds`, and wrote `script_demo_Templates_slidingWindow` with its explanation file. Rule 10 of section 3 is new. Measured on the way (hidden): a frame with a legend took about 95 ms to draw, without one about 45 ms; the 181-frame animation played in 11 s against 9 s of `Seconds` (it took 37 s before).
 - 2026-12-22, Sean Brennan (D034, D035; W043-W045), built unattended by Claude from PlotRoad's requests W024, W026, W027, W032, W035 and VDClass's W112: labels by panel number; the menu's Close; frames by the clock, panel tiles, map tiles; a clean plot at each step; zoom controls with the look Sean settled in VDClass. Declined: a click near a mark still lands on it (Sean, Q076 A). Found on the way: hiding MATLAB's toolbar at each step made every step slower than the last (50 ms to 1.6 s over 180 steps); fixed, and kept as test case 90004. Demo 7 has 91 steps, was 181, since frames between steps now make it smooth.
+- 2026-12-22 10:40, Sean Brennan, T005 (the v1.7 navigator and menu, on screen), passed:
+  - The menu's Close during demo 1 of Play all stops everything: "Confirmed."
+  - Demo 7, panel 2, with Play, Pause and 0.25x: "Confirmed. Smooth, buttons do not blank."
+  - The zoom controls' place and look: "Confirmed. Looks good".
 
 ## Sources
 

@@ -23,11 +23,11 @@ Next IDs: Q077 · S001 · W046 · D036 · T006 · B001 · L012 · R001
 - **How:** start from VDCore's `fcn_VDCore_checkRepoLocation` design (folder names of sync services, the OneDrive environment variables), as local code in the bootstrap block; a test that needs no network; an end-to-end demo run; a first run from an empty folder (CLAUDE.md conventions).
 - **Then:** one template release together with cards #2 to #4 (Sean, D034); Done receipt to VDCore with a Check line.
 - **Next by:** Sean
-- **Next:** built and tested hidden on branch `claude/2026-12-16-bootstrap-v17` (`claudeRun_testBootstrapV17`, release check): run T005, merge the one pull request, publish the release.
-- **Sean's part:** Light: T005 (about 5 min), the merge, the release.
-- **Duration:** Sean 15 min, Claude 10 min (receipts after the release)
+- **Next:** built and tested hidden on branch `claude/2026-12-16-bootstrap-v17` (`claudeRun_testBootstrapV17`, release check); T005 passed: merge the one pull request, publish the release.
+- **Sean's part:** Light: the merge, the release.
+- **Duration:** Sean 10 min, Claude 10 min (receipts after the release)
 - **Can start:** now
-- **Waits on:** T005, then the merge and release (all four cards together)
+- **Waits on:** the merge and release (all four cards together)
 - **As of:** 2026-12-22 10:25
 - **ID:** W042
 
@@ -40,11 +40,11 @@ Next IDs: Q077 · S001 · W046 · D036 · T006 · B001 · L012 · R001
 - **How:** adapt PlotRoad's four files (demoPanels, demoMenu and their tests), read only, from its local folder (Sean, D034); change the seven demos' labels, the explanation files where they quote them, and the rules in the DemoScripts design file; hidden tests, then a T-step for Sean, since hidden runs cannot show the window and button faults.
 - **Then:** the VDClass items (card #3), then the shared release; Done receipts to PlotRoad.
 - **Next by:** Sean
-- **Next:** built and tested hidden; T005 checks on screen what hidden runs cannot show (blank windows and buttons, smoothness).
-- **Sean's part:** Light: T005.
+- **Next:** built, tested hidden and on screen (T005); goes out with card #1.
+- **Sean's part:** Light: the merge and release.
 - **Duration:** as card #1
 - **Can start:** now
-- **Waits on:** T005, then the merge and release
+- **Waits on:** the merge and release
 - **As of:** 2026-12-22 10:25
 - **ID:** W043
 
@@ -74,11 +74,11 @@ Next IDs: Q077 · S001 · W046 · D036 · T006 · B001 · L012 · R001
 - **How:** the option, its tests (20020 to 20022), a rule in the DemoScripts design file, and demo 7 as the example.
 - **Then:** the shared release.
 - **Next by:** Sean
-- **Next:** T005, step 3: judge the controls' place, size and look on screen in demo 7.
-- **Sean's part:** Light: T005.
+- **Next:** built, tested hidden and on screen (T005); goes out with card #1.
+- **Sean's part:** Light: the merge and release.
 - **Duration:** as card #1
 - **Can start:** now
-- **Waits on:** T005, then the merge and release
+- **Waits on:** the merge and release
 - **As of:** 2026-12-22 10:25
 - **ID:** W045
 
@@ -149,7 +149,7 @@ Next IDs: Q077 · S001 · W046 · D036 · T006 · B001 · L012 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- **T005** the v1.7 navigator and menu, on screen, about 5 minutes: `Documents/Documentation_Templates_DemoScripts.md`, "Tests for the user" (stop everything from the menu; demo 7's smoothness and buttons; the zoom controls). Before the merge.
+- (T005 passed 2026-12-22 10:40, the v1.7 navigator and menu, on screen: results in the DemoScripts design file's Change log.)
 - (T004 passed 2026-12-16 13:05, Sean: "T004 passes": demo 7, the continuous animation and its marks, on screen.)
 - (T003 passed 2026-12-16 04:21 after its rounds of changes: Sean 04:00 "Demo menu overall ran well. That was only issue seen on that run"; 04:21, the strip with room above Play: "Much better." Results go to the DemoScripts design file's Change log.)
 - (T001, T002 passed 2026-12-08 04:40)
