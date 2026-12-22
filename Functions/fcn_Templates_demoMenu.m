@@ -122,6 +122,21 @@ function menuResult = fcn_Templates_demoMenu(demoList, options)
 %   % instructions below it.
 % - A speed set in one demo carries to the next demo run from this menu;
 %   % back to 1.0x when the menu closes (Sean, Q056 A)
+%
+% 2026_12_17 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% (This entry was made and tested in PlotRoad's copy of this function, and
+% brought back here on 2026_12_22; PlotRoad's request W026, Templates W043.)
+% - Close always works (PlotRoad bug B005; Sean, 2026-12-17 04:06: "The
+%   % main demo's Quit "X" should always be active, even when demo
+%   % scripts are running"): while a demo runs, Close (or q, or Escape)
+%   % closes that demo's figure, stops Play all and closes the menu;
+%   % before, Close was greyed out and Play all went on to the next demo
+%   % whenever a demo's figure was closed
+% - The menu window's own x does the same, so no demo window is left
+%   % behind (B005)
+% - While the menu is open, its figure is on groot as 'demoMenuFigure', so
+%   % fcn_Templates_demoPanels opens each demo beside the menu, not over it
+%   % (B005)
 
 % TO-DO:
 %
@@ -230,6 +245,7 @@ state.DemoList = demoList;
 state.Shown = false(numDemos,1);
 state.Choice = '';
 state.Running = 0; % the demo running now; 0 for none
+state.QuitRequested = false; % Close pressed while a demo ran (bug B005)
 state.MemoryFile = char(options.MemoryFile);
 % (A file made by something else, such as the old DebugTools menu, which
 % used the same name, is left unread: the marks then start empty and the
@@ -263,7 +279,16 @@ clf(menuFigure);
 fcn_INTERNAL_makeControls(menuFigure, demoList, char(options.MenuTitle));
 setappdata(menuFigure, 'demoMenuState', state);
 set(menuFigure, 'WindowKeyPressFcn', @(figureHandle, keyEvent) fcn_INTERNAL_keyPressed(figureHandle, keyEvent));
+% Closing the menu's window (its own x) also ends a running demo and any
+% Play all, so no demo window is left behind (bug B005)
+set(menuFigure, 'CloseRequestFcn', @(figureHandle, ~) fcn_INTERNAL_closeRequest(figureHandle));
 fcn_INTERNAL_render(menuFigure);
+
+% Demos run from this menu open their figures beside it, not over it, so
+% its Close stays in reach (fcn_Templates_demoPanels reads this; removed
+% when this function returns; bug B005)
+setappdata(groot, 'demoMenuFigure', menuFigure);
+removeMenuFigure = onCleanup(@() fcn_INTERNAL_removeGrootData('demoMenuFigure'));
 
 demosRun = {};
 
@@ -284,12 +309,17 @@ if flagScripted
             delete(menuFigure); % a wrong answer leaves no hidden menu behind
             rethrow(choiceError);
         end
-        if flagQuit
+        if ishghandle(menuFigure)
+            state = getappdata(menuFigure, 'demoMenuState'); % the latest marks, for the output
+        end
+        if flagQuit || ~ishghandle(menuFigure)
             break
         end
     end
-    state = getappdata(menuFigure, 'demoMenuState');
-    delete(menuFigure);
+    if ishghandle(menuFigure)
+        state = getappdata(menuFigure, 'demoMenuState');
+        delete(menuFigure);
+    end
 elseif options.WaitForChoice && ~batchStartupOptionUsed
     % A person answers: wait for a choice, run it here (outside the
     % button's callback), and wait again, until the menu is closed
@@ -445,10 +475,51 @@ if ~ishghandle(menuFigure)
     return
 end
 state = getappdata(menuFigure, 'demoMenuState');
+if strcmp(thisChoice, 'q') && state.Running > 0
+    % Close while a demo runs: end that demo and any Play all, then close
+    % the menu (bug B005)
+    fcn_INTERNAL_requestQuit(menuFigure);
+    return
+end
 state.Choice = thisChoice;
 setappdata(menuFigure, 'demoMenuState', state);
 uiresume(menuFigure);
 end % Ends fcn_INTERNAL_choose
+
+%% fcn_INTERNAL_requestQuit
+function fcn_INTERNAL_requestQuit(menuFigure)
+% Marks that the reader asked to stop, and closes the running demo's
+% figure (a panel demo's figure carries its script name as its Tag), so
+% the demo returns at once; the menu's loops see the mark, run no further
+% demo, and close the menu (bug B005)
+state = getappdata(menuFigure, 'demoMenuState');
+state.QuitRequested = true;
+setappdata(menuFigure, 'demoMenuState', state);
+if state.Running > 0
+    demoFigures = findall(groot, 'Type', 'figure', 'Tag', state.DemoList{state.Running,1});
+    delete(demoFigures);
+end
+uiresume(menuFigure);
+end % Ends fcn_INTERNAL_requestQuit
+
+%% fcn_INTERNAL_closeRequest
+function fcn_INTERNAL_closeRequest(menuFigure)
+% The menu window's own x: ends a running demo (and Play all) first, so no
+% demo window is left behind, then closes the menu (bug B005)
+state = getappdata(menuFigure, 'demoMenuState');
+if ~isempty(state) && state.Running > 0
+    fcn_INTERNAL_requestQuit(menuFigure);
+end
+delete(menuFigure);
+end % Ends fcn_INTERNAL_closeRequest
+
+%% fcn_INTERNAL_removeGrootData
+function fcn_INTERNAL_removeGrootData(dataName)
+% Removes a value this menu left on groot for the demos it runs
+if isappdata(groot, dataName)
+    rmappdata(groot, dataName);
+end
+end % Ends fcn_INTERNAL_removeGrootData
 
 %% fcn_INTERNAL_keyPressed
 function fcn_INTERNAL_keyPressed(menuFigure, keyEvent)
@@ -494,7 +565,7 @@ switch thisChoice
         end
     case 'a'
         for ith_demo = reshape(find(~state.Shown), 1, [])
-            if ~ishghandle(menuFigure)
+            if ~ishghandle(menuFigure) || fcn_INTERNAL_quitRequested(menuFigure)
                 break
             end
             demosRun = fcn_INTERNAL_runDemo(menuFigure, ith_demo, demosRun);
@@ -514,7 +585,18 @@ switch thisChoice
             error('Templates:demoMenu:badChoice','"%s" is not a choice of this menu: a demo''s number, '''' (Enter), a, s or q.', thisChoice);
         end
 end
+% Close pressed while a demo ran: the menu closes now (bug B005)
+if ishghandle(menuFigure) && fcn_INTERNAL_quitRequested(menuFigure)
+    flagQuit = true;
+end
 end % Ends fcn_INTERNAL_doChoice
+
+%% fcn_INTERNAL_quitRequested
+function flagQuitRequested = fcn_INTERNAL_quitRequested(menuFigure)
+% True once Close was pressed while a demo ran (bug B005)
+state = getappdata(menuFigure, 'demoMenuState');
+flagQuitRequested = state.QuitRequested;
+end % Ends fcn_INTERNAL_quitRequested
 
 %% fcn_INTERNAL_runDemo
 function demosRun = fcn_INTERNAL_runDemo(menuFigure, demoNumber, demosRun)
@@ -636,18 +718,21 @@ for ith_demo = 1:numDemos
     end
 end
 
-% The buttons: inactive while a demo runs
+% The buttons: Play all and Start over are inactive while a demo runs;
+% Close always works, and while a demo runs it stops it (bug B005)
 if flagRunning
-    set(findobj(menuFigure, '-regexp', 'Tag', '^demoMenu_(playAll|startOver|close)$'), 'Enable', 'off');
+    set(findobj(menuFigure, '-regexp', 'Tag', '^demoMenu_(playAll|startOver)$'), 'Enable', 'off');
 else
-    set(findobj(menuFigure, '-regexp', 'Tag', '^demoMenu_(playAll|startOver|close)$'), 'Enable', 'on');
+    set(findobj(menuFigure, '-regexp', 'Tag', '^demoMenu_(playAll|startOver)$'), 'Enable', 'on');
 end
+set(findobj(menuFigure, 'Tag', 'demoMenu_close'), 'Enable', 'on');
 
 % The status (bold), then the instructions on their own lines
 shownNumbers = find(state.Shown);
 if flagRunning
     statusLine = sprintf('Status: running demo %.0f.', state.Running);
-    helpLines = 'Press the cross button (or type q) in the demo window to come back to this menu.';
+    helpLines = ['The cross in the demo window (or q there) ends this demo. The cross here (or q here) stops ' ...
+        'every demo and closes this menu.'];
 elseif isempty(shownNumbers)
     statusLine = sprintf('Status: no demo shown yet; next is demo %.0f.', nextDemo);
     helpLines = 'Click a demo, or type its number. Enter runs the next one; a plays all not yet shown; s starts over; q closes.';

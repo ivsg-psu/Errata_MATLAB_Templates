@@ -2,12 +2,12 @@
 
 *Where a repo's demo scripts live, why, how a demo shows its work, how the menu runs them, and how each demo is explained. Written so other repos (and, later, a kit skill) can follow it. Layout from `Documentation_Templates_template.md`.*
 
-**Status:** BUILT. The folder came in template v1.4 (released in Templates_2026_12_12), 2026-12-06, Sean Brennan (drafted with Claude). Template v1.6 (2026-12-16, release Templates_2026_12_16) changed how a demo shows its work: every demo plays as panels through `fcn_Templates_demoPanels`, chosen from a figure menu, `fcn_Templates_demoMenu`, and has an explanation file (W034, from VertexSkeleton's request W026; D023, D024, D027-D030).
+**Status:** BUILT. The folder came in template v1.4 (released in Templates_2026_12_12), 2026-12-06, Sean Brennan (drafted with Claude). Template v1.6 (2026-12-16, release Templates_2026_12_16) changed how a demo shows its work: every demo plays as panels through `fcn_Templates_demoPanels`, chosen from a figure menu, `fcn_Templates_demoMenu`, and has an explanation file (W034, from VertexSkeleton's request W026; D023, D024, D027-D030). Template v1.7 (2026-12-22, not yet released) labels narration by panel number, lets the menu stop a running demo, and adds smooth frames, kept tiles and zoom controls (W043-W045, from PlotRoad's and VDClass's requests; D034, D035).
 
 ## Review now
 
-- Nothing waiting: T003 passed (2026-12-16 04:21-04:47; results in the Change log).
-- This file was rewritten unattended on 2026-12-16 (D030) to match the code Sean approved on screen; sections 3 to 6 are new.
+- T005 (below): the menu's Close, and demo 7's smoothness and zoom controls, on screen.
+- New in this file for v1.7: section 3, rules 1, 3, 4 and 10, and the new rules 11 and 12.
 
 ## 1. What it is for
 
@@ -24,7 +24,7 @@ So demo scripts go in their own folder, `DemoScripts/`, beside `Functions/` (Sea
 2. **On the path:** `'DemoScripts'` is listed in the demo's `repoSettings.ProjectFolders` (EDIT HERE), so its scripts can be run by name.
 3. **Names:** `script_demo_<Repo>_<topic>.m`, where `<topic>` is lowerCamelCase and says what the demo shows (`script_demo_Templates_measurePath`). The short name `<Repo>` keeps names unique when several repos are on the path.
 4. **What is in one:** one demo, on one topic, that a person can read top to bottom. Each script:
-   - starts with a header: its name, what it shows, how to run it (by name, and with `demoStartPanel`), the written-by line, and the line `% IVSG template: demo script v2.0 (YYYY-MM-DD)`;
+   - starts with a header: its name, what it shows, how to run it (by name, and with `demoStartPanel`), the written-by line, and the line `% IVSG template: demo script v2.1 (YYYY-MM-DD)`;
    - has a REVISION HISTORY and a TO-DO, like every template file;
    - checks first that the repo is set up (the repo's function and `fcn_<Repo>_demoPanels` are on the path), and if not, stops with an error that says to run `script_demo_<Repo>` first;
    - uses only the repo's functions and its installed libraries; it installs nothing and changes no path;
@@ -39,24 +39,34 @@ So demo scripts go in their own folder, `DemoScripts/`, beside `Functions/` (Sea
 
 Standard practice for every demo. Sean's rules of 2026-12-06 12:41 still hold (the goal first, one figure that narrates, little in the Command Window); since template v1.6 the figure is a list of panels played by `fcn_Templates_demoPanels` (D023, D027-D029).
 
-1. **One figure, a list of panels.** A panel is one step of the story: the goal, the setup, each step, the summary. A panel may have several steps of its own (an animation's frames; a step per segment). Each panel's drawing function draws the whole scene **up to that panel, from scratch**, so the reader can step back and forward and any panel can be shown again. In the examples, one function, `fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex)`, draws every stage; each panel passes its stage.
+1. **One figure, a list of panels.** A panel is one step of the story: the goal, the setup, each step, the summary. A panel may have several steps of its own (an animation's frames; a step per segment). Each panel's drawing function draws the whole scene **up to that panel, from scratch**, so the reader can step back and forward and any panel can be shown again. In the examples, one function, `fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex)`, draws every stage; each panel passes its stage. Every step gets the plot as new: MATLAB's default limits, scales, ticks, labels and colours, no title (VDClass W112). So each step sets the limits and labels it needs, and never has to undo another step's.
 2. **The results come first.** The script computes every result before it builds the panels, so the panels only draw, the results stay in the base workspace afterward, and a slow step happens once, before the figure (it says so first if it takes more than about 2 seconds; rule 8).
 3. **The figure's layout is the navigator's** (layout L3, D027), the same in every repo:
    - at the top, the goal in bold with "Panel 3 of 6, step 1 of 3", then the panel's narration lines;
-   - in the middle, the plot, its box centered and fixed, so it never moves between panels; a demo calls `legend(demoAxes)` and the navigator puts the legend under the plot, centered, in as few rows as fit (D029);
+   - in the middle, the plot, its box centered and fixed, so it never moves between panels; a demo calls `legend(demoAxes)` and the navigator puts the legend under the plot, centered, in as few rows as fit (D029), with smaller text when there are more than about three rows; a step may give the plot a title of its own, `title(demoAxes, ...)`;
    - at the bottom, under a dark line, a shaded control strip: a status line; a progress bar (a dot per step, a tick between panels, darker up to the current step, a clear box on it; a click jumps to that step); centered under the plot, back one step, Play / Pause (framed, the main button), forward one step, with back one panel and forward one panel set apart; under Play, small slower and faster buttons beside the speed (1.0x); Close (a bold cross) at the bottom right. Icons are drawn by `fcn_Templates_demoIcon`, the same on every computer; hovering over a button shows its words. Keys do the same: arrows step and change panel, space plays or pauses, minus and plus change speed, q or Escape closes.
    - The figure is named for the menu option (`Demo 1: ...`; run on its own, `Demo: ...`), and a rerun reuses it.
-4. **The order of the narration:**
-   1. **The goal**, in the bold top line for the whole demo, and as the first panel's narration ("Goal: ...").
+4. **The order of the narration, labeled by panel number.** Each panel's first line starts with its number as the navigator counts it, so the narration and "Panel 3 of 6" agree: "Panel 1 (goal): ...", "Panel 2 (setup): ...", "Panel 3: ...", "Panel 6 (summary): ..." (D034). The word "step" is kept for the steps within one panel.
+   1. **The goal**, in the bold top line for the whole demo, and as the first panel's narration.
    2. **The setup and assumptions**, where there are any, as the second panel.
-   3. **Each step**, with a visible change in the plot, labeled in the legend, text boxes or both. Narration lines that belong to one step of a panel come from the drawing function (its `stepLines`).
+   3. **Each step of the story**, one panel each, with a visible change in the plot, labeled in the legend, text boxes or both. Narration lines that belong to one step of a panel come from the drawing function (its `stepLines`).
    4. **A summary**, which restates the result and tells the reader what to notice. Its last line says how to end: "Press the × button (or q) to end the demo; the arrow keys step back and forward through it."
 5. **Pace:** each panel says how long a step shows (`secondsPerStep`, 2 s in the examples; an animation's frames may be shorter: smoothSignal's are 0.25 s). There is no minimum (Q032 C): the reader can slow down, pause or step.
 6. **The end:** the demo plays through once and waits on its last panel until the reader closes it. Under `matlab -batch` or with a hidden figure it plays through once without pausing and returns, leaving the figure open for a test.
 7. **Start anywhere:** a reader, or an explanation file, sets `demoStartPanel` before running the script; the script passes it on and clears it.
 8. **Long steps say so** (Sean, 2026-12-07, via the kit's request W018). Before a step that may take more than about 2 seconds, the demo says what it is doing and about how long (one printed line, since the work comes before the figure); a long loop shows its progress. A waitbar is made with `'Visible','off'` when `usejava('desktop')` is false; dialogs are never used there. The menu says about how long each demo takes (section 5).
 9. **Speed carries over:** a speed set in one demo carries to the next demo run from the same menu; a demo run on its own starts at 1.0x (D029).
-10. **Continuous animations** (something moving smoothly in time, a simulation played back; W041, D032). The animation is one panel with one step per frame, so play, pause, speed and the step buttons work as everywhere else. The frames worth jumping to (an event, a change) go in the panel's `Marks` field: each shows as a blue tick on the progress bar, and a click within 8 pixels of one lands exactly on it, paused. When the steps would sit closer than 5 pixels on the bar, the bar shows no dot per step, just a smooth bar. Keep each frame quick: while playing, the navigator counts drawing time toward `Seconds`, so a frame that draws in less than `Seconds` keeps the pace. **Draw no legend in an animation's frames**: building one costs about 60 ms (hidden run), several times the rest of a frame; label things in the plot and give the legend in a still panel before it. Example: `script_demo_Templates_slidingWindow`.
+10. **Continuous animations** (something moving smoothly in time, a simulation played back; W041, D032). The animation is one panel with many steps, so play, pause, speed and the step buttons work as everywhere else. **Smooth at every speed:** give the panel a `FrameFcn`, `frameLines = FrameFcn(demoAxes, stepIndex, fraction)`; while playing, the navigator calls it again and again between one step and the next, with how far its clock has gone (0 to 1). It only moves what moves (limits, a marker's data), and draws nothing new. Without it each step is one still picture, so slow speeds jump (PlotRoad: scored 2 of 10 at 0.25x without, 7 with). The steps can then be further apart in time. The steps worth jumping to (an event, a change) go in the panel's `Marks` field: each shows as a blue tick on the progress bar, and a click within 8 pixels of one lands exactly on it, paused. When the steps would sit closer than 5 pixels on the bar, the bar shows no dot per step, just a smooth bar. Keep each frame quick: while playing, the navigator counts drawing time toward `Seconds`, so a frame that draws in less than `Seconds` keeps the pace. **Draw no legend in an animation's frames**: building one costs about 60 ms (hidden run), several times the rest of a frame; label things in the plot and give the legend in a still panel before it. Example: `script_demo_Templates_slidingWindow`.
+    - **Zoom controls, off by default** (Sean, 2026-12-17: most demos have no animation): `AnimationControls = true` on the animation's panel shows a small zoom out, the zoom, and zoom in at the plot's top right corner, and takes MATLAB's own toolbar off that plot. The zoom is kept from frame to frame, also one made with the mouse, and ends with the panel. It works on the main axes, not on tiles.
+    - **A panel's own controls** (check boxes, buttons) go inside the plot, along its bottom: each a `uicontrol` of the figure, made once, with the Tag `'demoPanels_panelControl'`. They are deleted when the panel changes. To have the step drawn again after a click: `redrawStep = getappdata(gcbf, 'demoPanelsRedraw'); redrawStep();`.
+11. **Tiles and maps.** A step that needs several plots, or a map, hides `demoAxes` and makes its own axes in the figure. Tagged `'demoPanels_tile'`, they are deleted before every step; map axes (`geoaxes`) too. Tagged `'demoPanels_panelTile'`, they are kept through one panel and deleted when it changes: an animation makes its map once and then only moves what moves.
+12. **Making an animation fast, above all on a map** (PlotRoad's measurements, hidden runs, R2025b: 79 to 42 ms a frame). In this order:
+    1. Frames by the clock first (rule 10).
+    2. Then measure the parts of one frame: each view alone, each object alone.
+    3. Change one thing at a time, and keep only what saves 10% or more.
+    4. What helped there: link the legend to a stand-in, `scatter(ax, NaN, NaN, ...)`, not to a plot that grows (15 to 28 ms); read `geolimits` once, not every frame (22 ms); move the map's camera along the route once before playing, behind a waitbar, so its tiles are loaded (jumps of 0.6 to 1.8 s).
+    5. What did not help there: hiding axes toolbars, turning off interactions, legend `AutoUpdate` off, `drawnow limitrate`.
+    6. Time a long run, not just the first frames: something left behind at each step shows only later (the navigator's test case 90004).
 
 ## 4. The examples in this repo
 
@@ -68,10 +78,10 @@ Standard practice for every demo. Sean's rules of 2026-12-06 12:41 still hold (t
 | `script_demo_Templates_resamplePath.m` | resampling a path to points evenly spaced along it | goal; setup; s at each point; the new points; the shorter straight gaps; summary | `..._DemoExplanation_resamplePath.md` |
 | `script_demo_Templates_smoothSignal.m` | smoothing a noisy signal with a moving average | goal; setup; measurements; one window; the window sliding (an animation, 21 frames); the error; summary | `..._DemoExplanation_smoothSignal.md` |
 | `script_demo_Templates_closestPoint.m` | the point on a path closest to a given point | goal; setup; each segment's closest point (3 steps); the nearest; its distance along the path; summary | `..._DemoExplanation_closestPoint.md` |
-| `script_demo_Templates_slidingWindow.m` | a continuous animation a reader can jump into (rule 10) | setup: the whole signal; a window sliding along it (181 frames, 4 marks); summary: amplitude and frequency over time | `..._DemoExplanation_slidingWindow.md` |
+| `script_demo_Templates_slidingWindow.m` | a continuous animation a reader can jump into (rule 10) | setup: the whole signal; a window sliding along it (91 steps, 4 marks, smooth frames between, zoom controls); summary: amplitude and frequency over time | `..._DemoExplanation_slidingWindow.md` |
 
 The local functions every example has, copied as they are into a new demo:
-- `fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)`: one panel, with the fields the navigator reads (`Lines`, `Nsteps`, `Seconds`, `DrawFcn`). A demo with marks adds a fifth input, `markSteps`, for the optional `Marks` field (slidingWindow).
+- `fcn_INTERNAL_makePanel(lines, numSteps, secondsPerStep, drawFunction)`: one panel, with the fields the navigator reads (`Lines`, `Nsteps`, `Seconds`, `DrawFcn`). A demo with an animation adds inputs for the optional fields `Marks`, `FrameFcn` and `AnimationControls` (slidingWindow).
 - `fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex)`: the demo's own drawing, up to a stage, into cleared axes; returns `stepLines`.
 - In the path demos, `fcn_INTERNAL_labelPoints(demoAxes, pathXY)`: point names outside each corner, so no name sits on the path line.
 
@@ -81,7 +91,7 @@ The main demo, `script_demo_<Repo>.m`, ends with a menu of the demo scripts, in 
 
 1. **One list, in one place:** the EDIT HERE cell array `demoList`, one row per demo: the script's name (in `DemoScripts/`), its title, and about how long it takes (`'about 15 s'`). A new demo is one new row; nothing else changes. A second EDIT HERE line, `flagShowDemoMenu = true;`, set to `false`, skips the menu (to only install).
 2. **What the reader sees:** the title, `<RepoShortName> demos`; one row per demo, left-justified, "Demo <n>: <title> (<about how long>)", so the numbers read as names, not an order the demos must follow; at each row's left, a green check once shown or a grey "?" before. Done rows are dark grey. A bold blue outline marks the next demo, or the one running, which also gets a blinking green run arrow. Under a dark line: play all (a triangle and "1 → N", always the whole list; it skips demos already shown), start over (the circle-arrow icon), and Close (a bold cross) at the bottom right. Then a bold status line, and the instructions on the lines below it.
-3. **What choosing a demo does:** sets `demoMenuChoice` in the base workspace to the demo's number (the demo names its figure `Demo <n>: ...`); runs the script in the base workspace, so its results stay there; marks it shown; prints the one command that runs it outside the menu. The menu runs each demo from its own waiting loop, never inside a button's callback, so a demo that waits for its figure never runs inside the menu's callback. A demo that stops with an error prints the error, and the menu goes on.
+3. **What choosing a demo does:** sets `demoMenuChoice` in the base workspace to the demo's number (the demo names its figure `Demo <n>: ...`); runs the script in the base workspace, so its results stay there; marks it shown; prints the one command that runs it outside the menu. The menu runs each demo from its own waiting loop, never inside a button's callback, so a demo that waits for its figure never runs inside the menu's callback. A demo that stops with an error prints the error, and the menu goes on. A demo's figure opens beside the menu, not over it. **The menu's Close always works:** while a demo runs, Close (or q, Escape, or the menu window's own x) closes that demo's figure, runs no further demo, and closes the menu; closing only the demo's figure goes on as before (PlotRoad W026).
 4. **Keys:** a demo's number runs it; Enter runs the next demo not yet shown (once all are shown, Enter closes the menu); a plays all not yet shown; s starts over; q or Escape closes. Enter again and again leads the reader through every demo (Sean, T002).
 5. **No one at the keyboard:** under `matlab -batch` the menu is skipped with one line saying so, unless a test lists the answers first: `setenv('MATLABFLAG_TEMPLATES_DEMO_MENU_RESPONSES','3|q')` runs demo 3, then closes (`''` between two bars is Enter). Answers given that way never read or write the memory file. The test clears the list afterward.
 6. **Memory:** the menu keeps the shown marks between runs in `Data/answersSoFar_<Repo>_demo.mat` (by script name), which `.gitignore` keeps out of git (`Data/answersSoFar_*.mat`). A file left by the old DebugTools menu is read as no marks, with no warning, and rewritten at the first change.
@@ -103,7 +113,7 @@ Every demo has one (Sean, Q034 B): `Documents/Documentation_<Repo>_DemoExplanati
 ## 7. How Claude checks the demos (hidden)
 
 Run with `matlab -batch "<script>" -noFigureWindows -sd "<Project_Templates>\scratch"`:
-- `claudeRun_testPanelDemosTemplates`: every demo prints nothing, opens one figure, plays to its last panel, ends on the summary and closing line, keeps point labels off the path line, redraws every step going backwards and from scratch in a fresh figure, keeps the plot box fixed at every step, clears `demoStartPanel`, reuses its figure; Code Analyzer 0 messages.
+- `claudeRun_testPanelDemosTemplates`: every demo prints nothing, opens one figure, plays to its last panel, ends on the summary and closing line, labels every panel with its number, keeps point labels off the path line, redraws every step going backwards and from scratch in a fresh figure, keeps the plot box fixed at every step, clears `demoStartPanel`, reuses its figure; Code Analyzer 0 messages.
 - `claudeRun_testDemoScriptsTemplates`: the main demo; the figure menu driven by answers given in advance (every demo by number; start over, a demo, then Enter through the rest and Enter closes); the memory file left alone; no call to the DebugTools menu.
 - `claudeRun_testDemoPanelsTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoIconTemplates`: the three functions' own test scripts, with only `Functions/` on the path.
 
@@ -116,7 +126,13 @@ Run with `matlab -batch "<script>" -noFigureWindows -sd "<Project_Templates>\scr
 
 ## Tests for the user
 
-(none open: T003 passed 2026-12-16; see the Change log)
+### T005: the v1.7 navigator and menu, on screen (about 5 minutes)
+
+Setup, in MATLAB, from the repo's root folder: `script_demo_Templates`. Why a person: hidden runs draw no windows, so code cannot see blank windows, smoothness or looks.
+
+1. Press "▶ 1 → 7", and during demo 1 press the **menu's** Close (the cross). Does stopping everything at once feel right, and was the menu easy to reach beside the demo?
+2. Start the menu again and run demo 7. On panel 2, press Play and Pause a few times and change the speed down to 0.25x. Is the slide smooth, and do the buttons always look right (never blank)?
+3. Still on panel 2, use the small minus and plus at the plot's top right corner, playing and paused. Are their place, size and look right?
 
 ## Open questions
 
@@ -141,6 +157,7 @@ Run with `matlab -batch "<script>" -noFigureWindows -sd "<Project_Templates>\scr
   - Result: T003 passed.
 - 2026-12-16, Claude (unattended, D030): this file rewritten to match the approved code: sections 2 to 7 updated or new (the explanation file, section 6; Claude's hidden checks, section 7).
 - 2026-12-16 12:38, Sean Brennan (W041, D032): another repo has a demo that animates continuously in time, where steps mean little but some moments are worth jumping to. Asked for an exemplar: a sine wave whose amplitude and frequency change at a few moments, a window sliding smoothly along it, the changes clickable on the progress bar, then amplitude and frequency against time. Claude added the panel field `Marks` to the navigator (blue ticks; a click near one lands on it; no per-step dots when they would crowd), counted drawing time toward `Seconds`, and wrote `script_demo_Templates_slidingWindow` with its explanation file. Rule 10 of section 3 is new. Measured on the way (hidden): a frame with a legend took about 95 ms to draw, without one about 45 ms; the 181-frame animation played in 11 s against 9 s of `Seconds` (it took 37 s before).
+- 2026-12-22, Sean Brennan (D034, D035; W043-W045), built unattended by Claude from PlotRoad's requests W024, W026, W027, W032, W035 and VDClass's W112: labels by panel number; the menu's Close; frames by the clock, panel tiles, map tiles; a clean plot at each step; zoom controls with the look Sean settled in VDClass. Declined: a click near a mark still lands on it (Sean, Q076 A). Found on the way: hiding MATLAB's toolbar at each step made every step slower than the last (50 ms to 1.6 s over 180 steps); fixed, and kept as test case 90004. Demo 7 has 91 steps, was 181, since frames between steps now make it smooth.
 
 ## Sources
 

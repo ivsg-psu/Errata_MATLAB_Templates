@@ -182,3 +182,20 @@ T004 passed 13:05 (Sean: "T004 passes"; 13:06 "Looks great! very well done, Clau
 ## D033 · 2026-12-16 13:06 ET · Sean Brennan
 "Let's merge and release now. Then please prep for shutdown / handoff" (said while Q068 was staged: VDCore's request W133, a bootstrap warning for cloud-synced folders). Read as Q068 A: Templates_2026_12_16 is released as it stands (W034-W036, W041); bootstrap v1.7 (W042) goes in the next release.
 Affects: W040, W042; receipt to VDCore W133.
+
+## D034 · 2026-12-22 (answered between 9:35 and 9:37 AM ET) · Sean Brennan
+Clicked answers about the next release:
+1. Q069: "C: Everything together": one release with the cloud-folder warning (W042), the navigator and menu fixes (W043, W044) and the optional zoom strip (W045). Claude had recommended leaving the strip for later; it needs a mockup round first, so this release takes longest.
+2. Q070: "B: Read the local folder": Claude adapts PlotRoad's tested fixes from its local folder, read only, four files. The path is still to come (Q072).
+3. Q071: "A: Use panel numbers": the seven example demos and the demo rules label narration "Panel 1 (goal):", "Panel 2 (setup):", "Panel 3:", matching the count at the top of the figure. This confirms here what Sean chose in PlotRoad.
+Affects: W042-W045; the DemoScripts, their explanation files, Documentation_Templates_DemoScripts.md section 3 rule 4.
+
+## D035 · 2026-12-22 (answered between 9:41 and 9:42 AM ET) · Sean Brennan
+"Please run unattended if possible. Ask questions now should that help. We'll push all changes together into one merge when done." Then, by clicks and one typed path:
+1. Q072: PlotRoad's repo folder, given by Sean in the chat (recorded in CLAUDE.local.md): read only, four files (demoPanels, demoMenu and their tests).
+2. Q073: "A: Use VDClass's look": the zoom strip is built without a mockup round, at the plot's top-right corner, MATLAB's own toolbar hidden on that panel, off by default; Sean judges it in the on-screen test.
+3. Q067: "A: Keep it as text": the menu's play-all button stays as it is.
+4. Q074: "A: Include it": `.claude/settings.json` is committed as it stands, in its own commit.
+5. Q075: "A: Yes, for these tests": the hidden tests may download DebugTools from its GitHub releases.
+6. Q076: "A: Keep as is": a click within 8 pixels of a mark lands on it; that item of VDClass's request is declined, with the reason.
+Affects: W042-W045; receipts to PlotRoad and VDClass.
