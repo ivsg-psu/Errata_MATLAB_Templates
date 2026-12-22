@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-22)
-Next IDs: Q077 · S001 · W046 · D036 · T006 · B001 · L012 · R001
+Next IDs: Q077 · S001 · W047 · D036 · T006 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,7 +12,7 @@ Next IDs: Q077 · S001 · W046 · D036 · T006 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-22 10:41*
+*As of: 2026-12-22 11:28*
 
 ### #1 DebugTools knows Templates took the navigator, and Sean's deprecation plan
 *Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
@@ -64,6 +64,23 @@ Next IDs: Q077 · S001 · W046 · D036 · T006 · B001 · L012 · R001
 - **Waits on:** the kit's Done line (Taken seen 2026-12-22)
 - **As of:** 2026-12-22 09:37
 - **ID:** W038
+
+### #4 The kit's two template skills describe template v1.7
+*Request REQ_Templates_W046 sent to the kit 2026-12-22 11:28 (Sean: "Send the request"). The installed skills still say v1.5; the request suggests one edit that answers W038 too.*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** skills `matlab-ivsg-style` and `repo-migration` describe v1.7, and no longer say DebugTools is always installed.
+- **Why:** sessions in other repos follow those skills; an old description leads them to copy an old template.
+- **How:** the kit's receipt, then its Check line found in the installed skills.
+- **Then:** Claude closes the card, and W038 if the same edit answers it.
+- **Next by:** _Kit
+- **Next:** the kit reads and answers the request.
+- **Sean's part:** Unattended: none (the kit's own session may ask Sean).
+- **Duration:** Claude 5 min
+- **Can start:** when the kit answers
+- **Waits on:** the kit's receipt
+- **As of:** 2026-12-22 11:28
+- **ID:** W046
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
