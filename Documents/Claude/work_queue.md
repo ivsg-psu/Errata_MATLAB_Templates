@@ -12,7 +12,7 @@ Next IDs: Q077 · S001 · W047 · D036 · T006 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-22 11:28*
+*As of: 2026-12-22 12:55*
 
 ### #1 DebugTools knows Templates took the navigator, and Sean's deprecation plan
 *Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
@@ -47,40 +47,6 @@ Next IDs: Q077 · S001 · W047 · D036 · T006 · B001 · L012 · R001
 - **Waits on:** DebugTools' receipt
 - **As of:** 2026-12-16 05:19
 - **ID:** W039
-
-### #3 The kit's two template skills describe template v1.6
-*Taken by the kit as its W108 (2026-12-17 17:08). Request REQ_Templates_W038 sent to the kit 05:18 (Q066): skills `matlab-ivsg-style` and `repo-migration` should describe v1.6 (panels, figure menu, no DebugTools for [], native checks, image naming).*
-- **Status:** Blocked
-- **Goal:** G1
-- **What:** the kit's skills say v1.6.
-- **Why:** sessions in other repos follow those skills; an old description leads them to copy an old template.
-- **How:** the kit's receipt, then its Check line found in the installed skills.
-- **Then:** Claude closes the card.
-- **Next by:** _Kit
-- **Next:** the kit answers with Done and a Check line.
-- **Sean's part:** Unattended: none (the kit's own session may ask Sean).
-- **Duration:** Claude 5 min
-- **Can start:** when the kit answers
-- **Waits on:** the kit's Done line (Taken seen 2026-12-22)
-- **As of:** 2026-12-22 09:37
-- **ID:** W038
-
-### #4 The kit's two template skills describe template v1.7
-*Request REQ_Templates_W046 sent to the kit 2026-12-22 11:28 (Sean: "Send the request"). The installed skills still say v1.5; the request suggests one edit that answers W038 too.*
-- **Status:** Blocked
-- **Goal:** G1
-- **What:** skills `matlab-ivsg-style` and `repo-migration` describe v1.7, and no longer say DebugTools is always installed.
-- **Why:** sessions in other repos follow those skills; an old description leads them to copy an old template.
-- **How:** the kit's receipt, then its Check line found in the installed skills.
-- **Then:** Claude closes the card, and W038 if the same edit answers it.
-- **Next by:** _Kit
-- **Next:** the kit reads and answers the request.
-- **Sean's part:** Unattended: none (the kit's own session may ask Sean).
-- **Duration:** Claude 5 min
-- **Can start:** when the kit answers
-- **Waits on:** the kit's receipt
-- **As of:** 2026-12-22 11:28
-- **ID:** W046
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -127,6 +93,7 @@ Next IDs: Q077 · S001 · W047 · D036 · T006 · B001 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-22 W038, W046: the kit's receipts say Done (Kit commit 38f7923); both Check lines found in the installed skills 12:55. The skills name no current template version any more: they read this repo's `IVSG template release` line and follow the README's "Updating an existing repo" and "Release notes". So the README's update steps are now what other repos' sessions follow: keep them complete at each release. A new request to the kit is needed only when a release changes one of the skills' own MUST or SHOULD rules.
 - 2026-12-22 W042, W043, W044, W045 (D034, D035): release Templates_2026_12_22 (template v1.7), merged by Sean as 7c63c40 (PR #19) and published 10:41; its content matches the tested branch. Receipts Done to VDCore (W133), PlotRoad (W024, W026, W027, W032, W035) and VDClass (W112, item by item).
   - W042: bootstrap v1.7, the running folder and the cloud-synced folder warning; `claudeRun_testBootstrapV17`.
   - W043: PlotRoad's navigator and menu fixes, smooth frames, labels by panel number.
