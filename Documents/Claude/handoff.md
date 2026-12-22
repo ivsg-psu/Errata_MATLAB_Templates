@@ -4,7 +4,7 @@ Files touched (uncommitted): none after the records commit on `claude/2026-12-22
 Running now: nothing.
 Next step: none of Templates' own. Check the mailbox for DebugTools' answers.
 Open questions: none.
-Waiting on the user: the `delete_ready.txt` review (3 scratch files).
+Waiting on the user: nothing (`delete_ready.txt` reviewed and empty, 2026-12-22 12:58).
 Waiting on other repos: DebugTools (W037, W039: no receipts).
 Gotchas found this session: reading an axes' Toolbar after `cla(ax,'reset')` leaves a toolbar behind each time, so steps get slower and slower (test case 90004; time long runs, not only first frames). A hidden figure is not laid out again when it is resized. A figure made by number has this PC's default size (1394 x 840), not a demo's 760 x 720.
 Not checked: the cloud-folder warning on a real OneDrive folder or a Mac (made-up paths only).
