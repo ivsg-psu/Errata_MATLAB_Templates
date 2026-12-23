@@ -123,7 +123,7 @@ The following are the top level directories within the repository:
 
 This repo needs no libraries: its dependencies.json is `[]`, so script_demo_Templates installs nothing and runs on its own folders and MATLAB (since bootstrap v1.6).
 
-A repo made from the template lists the libraries it uses in dependencies.json at its root. List only the repos it uses directly: each library lists its own dependencies in its own dependencies.json, and the installer installs those too. When the list is not empty, the installer first installs [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) (used for the folder setup and for the installer itself), then the list, into ./Utilities; never list DebugTools. How it works step by step, what changes in a repo with libraries, and a tested worked example: Documents/Documentation_Templates_Dependencies.md. An example with one dependency:
+A repo made from the template lists the libraries it uses in dependencies.json at its root. List only the repos it uses directly: each library lists its own dependencies in its own dependencies.json, and the installer installs those too. When the list is not empty, the installer first installs [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) (used for the folder setup and for the installer itself), then the list, into ./Utilities. If the repo's own code calls DebugTools functions, replace those calls with MATLAB's own functions where practical; if it still needs DebugTools, list it like any other library. How it works step by step, what changes in a repo with libraries, and a tested worked example: Documents/Documentation_Templates_Dependencies.md. An example with one dependency:
 
 ```json
 [
@@ -169,12 +169,13 @@ Template versions are kept at two levels:
 A file is current when its version matches the one listed for the repo's release; for example, under release v1.3 a function marked `function v1.0` is current. To bring an older repo up to date, compare its version lines with this repo's, then set its release line:
 
 * **IVSG BOOTSTRAP block** of the demo script: copy the newer block over the old one, from its BEGIN line to its END line. Copy Installer/fcn_DebugTools_autoInstallRepos.m with it.
-* **From bootstrap v1.2 or older to v1.3:** move the repo's direct dependencies from the demo's `repoSettings.Dependency...` lines into a new dependencies.json at the repo root (`[]` if none besides DebugTools), then delete those lines.
+* **From bootstrap v1.2 or older to v1.3:** move the repo's direct dependencies from the demo's `repoSettings.Dependency...` lines into a new dependencies.json at the repo root (`[]` if none; DebugTools only if the repo's own code needs it, see <a href="#dependencies">Dependencies</a>), then delete those lines.
 * **The rest of the demo script, the functions and the tests:** move the repo's own settings and code into the newer layout by hand. The revision history in each file says what changed in each template version.
 * **The demo script's revision history:** move the entry of every release already made into <a href="#release-notes">Release notes</a>, word for word, and leave one line for each in the demo script. Only changes not yet released stay there in full (see <a href="#making-a-release">Making a release</a>).
 * **Images:** keep in Images/ only the images the README and Documents/ use, and rename any named otherwise (after a work item such as W031, or a test's output name) after its use, `<DocTopic>_<what>.png` (see Images/README_IMAGES.md). Rename with `git mv old new`, update every link to it in the same commit, and check that every image link still opens. Move scratch and review pictures out of the repo.
 * **From template v1.5 to v1.6 (demos as panels, the figure menu):** copy Functions/fcn_Templates_demoPanels.m, fcn_Templates_demoMenu.m and fcn_Templates_demoIcon.m with their test scripts, renamed fcn_&lt;Repo&gt;_..., replace the demo script's section "The demo menu", rewrite each demo in DemoScripts as panels (see the six examples), and write one Documents/Documentation_&lt;Repo&gt;_DemoExplanation_&lt;topic&gt;.md per demo. Rules: Documents/Documentation_Templates_DemoScripts.md.
 * **From template v1.6 to v1.7:** copy the bootstrap block, and the line `repoSettings.StartFolder = pwd;` just before `cd(filepath);` near the top of the demo script; copy the newer fcn_Templates_demoPanels.m and fcn_Templates_demoMenu.m with their test scripts, renamed as before; label each demo's narration by panel number ("Panel 1 (goal):", "Panel 3:"); take out any code that puts the plot's look back at the start of a step, since each step now starts clean.
+* **From template v1.7 to v1.8:** copy the bootstrap block, and Installer/fcn_DebugTools_autoInstallRepos.m with it; search the repo's functions, tests and demos for `fcn_DebugTools_` calls, replace them with MATLAB's own functions where practical, and list DebugTools in dependencies.json if any stay; if the repo has a copy of the demoPanels test script that holds case 90004, copy the newer one.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
@@ -283,6 +284,26 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+### Templates_2026_12_23: Template v1.8
+
+One rule for DebugTools: use it when needed, but no more. A small release.
+
+* **When a repo lists DebugTools.** A repo whose own code (functions, tests, demos) calls DebugTools functions first replaces those calls with MATLAB's own functions, where that is practical. A repo with no dependencies works as an uploaded folder, for example for a student who gives it to an AI agent. If it still needs DebugTools, it lists it in dependencies.json like any other library. This replaces "never list DebugTools". Details: `Documents/Documentation_Templates_Dependencies.md`, section 1.
+* **Bootstrap v1.8: DebugTools is named once.** When a repo lists DebugTools, the start-up line named it twice ("DebugTools, DebugTools"). What is installed has not changed.
+* **A test that could fail by chance.** Case 90004 in the test of fcn_Templates_demoPanels, which checks that an animation does not get slower as it goes on, now counts what each step leaves behind, where it only timed the steps.
+
+**How to update a repo to v1.8:** see <a href="#updating-an-existing-repo">Updating an existing repo</a>, "From template v1.7 to v1.8".
+
+**What may break:** nothing. A repo on bootstrap v1.7 installs the same libraries, so there is no hurry to update.
+
+File versions in release v1.8 (only the changes from v1.7; the rest as listed under v1.7 and older):
+
+| File | Version line |
+|---|---|
+| Demo script (script_demo_&lt;Repo&gt;.m), with IVSG BOOTSTRAP v1.8 | main demo v1.9 (2026-12-23) |
+| script_test_fcn_&lt;Repo&gt;_demoPanels.m | test script v1.2 (unchanged kind; see its revision history) |
+| Installer/fcn_DebugTools_autoInstallRepos.m | copy from DebugTools_2026_12_23 |
 
 ### Templates_2026_12_22: Template v1.7
 

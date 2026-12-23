@@ -8,8 +8,8 @@
 % If you have questions or comments, please contact Sean Brennan at
 % sbrennan@psu.edu
 %
-% IVSG template: main demo v1.8 (2026-12-22)
-% IVSG template release: v1.7 (2026-12-22)
+% IVSG template: main demo v1.9 (2026-12-23)
+% IVSG template release: v1.8 (2026-12-23)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -63,6 +63,11 @@
 %   % warning for cloud-synced folders, a menu that can always be stopped,
 %   % smoother animations; see README.md, "Release notes", release
 %   % Templates_2026_12_22
+%
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.8 (bootstrap v1.8, main demo v1.9): when a repo lists
+%   % DebugTools; see README.md, "Release notes", release
+%   % Templates_2026_12_23
 
 % TO-DO:
 %
@@ -247,7 +252,7 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-%% IVSG BOOTSTRAP v1.7 (2026-12-22) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.8 (2026-12-23) BEGIN %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Copy this block verbatim from Errata_MATLAB_Templates. Do not edit it:
 % everything a repo changes is in "Settings for this repo (EDIT HERE)" at
 % the top of this file. A newer version of this block is copied over the
@@ -374,16 +379,21 @@ fcn_INTERNAL_checkWorkingPath(pwd);
 %% Install dependencies
 % The repos this repo needs are listed in dependencies.json at its root.
 % Only direct dependencies are listed there: each library lists its own,
-% and the installer installs those too. DebugTools is never listed: when
-% the list is not empty, the installer installs DebugTools first, then the
-% list. When the list is empty ([]), nothing is installed at all, and the
-% repo runs on its own folders and MATLAB (bootstrap v1.6).
+% and the installer installs those too. When the list is not empty, the
+% installer installs DebugTools first, then the list. When the list is
+% empty ([]), nothing is installed at all, and the repo runs on its own
+% folders and MATLAB (bootstrap v1.6). So a repo whose own code calls
+% DebugTools functions lists DebugTools like any other library, or better,
+% replaces those calls with MATLAB's own functions (bootstrap v1.8).
 [dependencyURLs, dependencySubfolders, dependencyNames] = fcn_INTERNAL_readDependencyList(fullfile(pwd,'dependencies.json'));
 if isempty(dependencyNames)
 	fprintf(1,'This %s repo needs no libraries (dependencies.json is empty): nothing to install.\n', repoSettings.RepoShortName);
 else
+	% DebugTools is named first, and only once if it is listed too. It is
+	% known by its URL, as in the installer
+	flagIsDebugTools = contains(dependencyURLs, 'DebugTools', 'IgnoreCase', true);
 	fprintf(1,'This %s repo needs (dependencies.json): %s\n', repoSettings.RepoShortName, ...
-		strjoin([{'DebugTools'}, dependencyNames], ', '));
+		strjoin([{'DebugTools'}, dependencyNames(~flagIsDebugTools)], ', '));
 	fcn_INTERNAL_installLibraries(dependencyURLs, dependencySubfolders);
 end
 
@@ -650,4 +660,4 @@ for ith_repo = 1:length(dependencyList)
 end
 end % Ends fcn_INTERNAL_readDependencyList
 
-%% IVSG BOOTSTRAP v1.7 (2026-12-22) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% IVSG BOOTSTRAP v1.8 (2026-12-23) END %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

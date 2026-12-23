@@ -52,6 +52,11 @@
 % - BUG case 90003: closing the figure while a step is being drawn is not
 %   % an error; BUG case 90004: steps do not get slower as an animation
 %   % goes on
+%
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - BUG case 90004: counts the objects the steps leave behind, in place of
+%   % only timing them, which could fail the case with nothing wrong
+%   % (Templates B001, W050)
 
 % TO-DO:
 %
@@ -1140,21 +1145,30 @@ figNum = 90004;
 titleString = sprintf('BUG case: Steps do not get slower as an animation goes on');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 
-numSteps = 150;
+% The check counts what a step leaves behind, as time alone is a poor
+% measure: a step can take twice as long for a while with nothing wrong.
+% (findall also finds hidden objects, such as MATLAB's own toolbars.)
+numSteps = 40;
 panels = struct('Lines', {{'A long animation'}}, 'Nsteps', numSteps, 'Seconds', 0.1, ...
     'DrawFcn', @(axesHandle, stepIndex) fcn_INTERNAL_drawMovingView(axesHandle, 0.05*stepIndex), 'AnimationControls', true);
 demoFigure = fcn_Templates_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
 stepSeconds = zeros(1, numSteps-1);
+numObjects = zeros(1, numSteps-1);
 for ith_step = 1:numSteps-1
     stepTimer = tic;
     fcn_INTERNAL_press(demoFigure, 'demoPanels_nextStep');
     stepSeconds(ith_step) = toc(stepTimer);
+    numObjects(ith_step) = numel(findall(demoFigure));
 end
-% (medians, so one slow step does not matter; the first 10 warm up)
-earlyStep = median(stepSeconds(11:40));
-lateStep = median(stepSeconds(end-29:end));
+fprintf(1,'   objects in the figure: %.0f after step 5, %.0f after step %.0f\n', numObjects(5), numObjects(end), numSteps);
+assert(numObjects(end) == numObjects(5), 'steps leave objects behind, so the animation gets slower as it goes on');
+
+% A wide limit on the time too, for a slowdown with some other cause
+% (medians, so one slow step does not matter)
+earlyStep = median(stepSeconds(3:12));
+lateStep = median(stepSeconds(end-9:end));
 fprintf(1,'   one step: %.0f ms early, %.0f ms late\n', 1000*earlyStep, 1000*lateStep);
-assert(lateStep < 2*earlyStep, 'steps get slower as the animation goes on');
+assert(lateStep < 4*earlyStep, 'steps get slower as the animation goes on');
 close(demoFigure);
 
 %% Fail conditions

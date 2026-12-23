@@ -2,7 +2,7 @@
 
 *Where a repo's demo scripts live, why, how a demo shows its work, how the menu runs them, and how each demo is explained. Written so other repos (and, later, a kit skill) can follow it. Layout from `Documentation_Templates_template.md`.*
 
-**Status:** BUILT. The folder came in template v1.4 (released in Templates_2026_12_12), 2026-12-06, Sean Brennan (drafted with Claude). Template v1.6 (2026-12-16, release Templates_2026_12_16) changed how a demo shows its work: every demo plays as panels through `fcn_Templates_demoPanels`, chosen from a figure menu, `fcn_Templates_demoMenu`, and has an explanation file (W034, from VertexSkeleton's request W026; D023, D024, D027-D030). Template v1.7 (2026-12-22, not yet released) labels narration by panel number, lets the menu stop a running demo, and adds smooth frames, kept tiles and zoom controls (W043-W045, from PlotRoad's and VDClass's requests; D034, D035).
+**Status:** BUILT. The folder came in template v1.4 (released in Templates_2026_12_12), 2026-12-06, Sean Brennan (drafted with Claude). Template v1.6 (2026-12-16, release Templates_2026_12_16) changed how a demo shows its work: every demo plays as panels through `fcn_Templates_demoPanels`, chosen from a figure menu, `fcn_Templates_demoMenu`, and has an explanation file (W034, from VertexSkeleton's request W026; D023, D024, D027-D030). Template v1.7 (2026-12-22, release Templates_2026_12_22) labels narration by panel number, lets the menu stop a running demo, and adds smooth frames, kept tiles and zoom controls (W043-W045, from PlotRoad's and VDClass's requests; D034, D035).
 
 ## Review now
 
