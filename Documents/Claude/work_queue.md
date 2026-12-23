@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-23)
-Next IDs: Q078 · S001 · W047 · D036 · T006 · B001 · L012 · R001
+Next IDs: Q079 · S001 · W050 · D037 · T006 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,32 +12,65 @@ Next IDs: Q078 · S001 · W047 · D036 · T006 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-23 01:24*
+*As of: 2026-12-23 01:30*
 
-### #1 A repo that calls DebugTools but no other library knows how to get it installed
-*Request REQ_Templates_W039 (sent 2026-12-16 05:18) was taken as DebugTools W069, 2026-12-22 13:33. DebugTools expects no trouble in a repo with no Utilities/ (read from its code, not run), and asks this question back.*
+### #1 The release check says when a repo uses DebugTools without listing it
+*REQ_Templates_W039 was taken as DebugTools W069 (2026-12-22 13:33), with a question back. Sean answered it (D036), and REQ_Templates_W047 carries the answer to DebugTools.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
-- **What:** one rule for such a repo, in `Documents/Documentation_Templates_Dependencies.md`, and the answer sent to DebugTools.
-- **Why:** the document contradicts itself: section 1 says never list DebugTools; section 5 says to list the library a repo's own functions need. With `[]`, such a repo stops on a computer without DebugTools.
-- **How:** Sean answers Q077; Claude corrects the document (and the start-up line that names DebugTools twice, at the next bootstrap version), then sends DebugTools the answer.
-- **Then:** DebugTools builds its release check to match; its Done receipt closes the card.
-- **Next by:** Sean
-- **Next:** Sean answers Q077.
-- **Sean's part:** Sean light: one click.
-- **Duration:** Claude 15 min for the document and the answer
-- **Can start:** when Q077 is answered
-- **Waits on:** Q077, then DebugTools' Done receipt
-- **As of:** 2026-12-23 01:24
-- **ID:** W039
+- **What:** DebugTools' release check warns when a repo's own code calls DebugTools and its `dependencies.json` does not list it.
+- **Why:** today such a repo passes the check, then stops on a computer without DebugTools.
+- **How:** DebugTools changes its check under its W069; its receipts arrive in Templates' mailbox.
+- **Then:** Claude checks the release named in the receipts and closes both items.
+- **Next by:** DebugTools
+- **Next:** DebugTools reads REQ_Templates_W047 and finishes its W069.
+- **Sean's part:** Unattended: none.
+- **Duration:** Claude 5 min
+- **Can start:** when DebugTools answers
+- **Waits on:** DebugTools' Done receipts (W039, W047)
+- **As of:** 2026-12-23 01:30
+- **ID:** W039, W047
+
+### #2 The kit's skills give the new rule for listing DebugTools
+*REQ_Templates_W049 sent to the kit 2026-12-23 01:31: three lines in its skills still say never to list DebugTools (D036 replaced that).*
+- **Status:** Blocked
+- **Goal:** a working template to copy (G1)
+- **What:** the three lines corrected in the installed skills.
+- **Why:** sessions moving other repos to the template follow these skills.
+- **How:** the kit's receipt arrives in Templates' mailbox.
+- **Then:** Claude checks the installed skills and closes the card.
+- **Next by:** the kit
+- **Next:** the kit reads and answers the request.
+- **Sean's part:** Unattended: none.
+- **Duration:** Claude 5 min
+- **Can start:** when the kit answers
+- **Waits on:** the kit's receipt
+- **As of:** 2026-12-23 01:31
+- **ID:** W049
+
+### #3 The start-up line names DebugTools once
+*Found 2026-12-16; matters more now that some repos will list DebugTools (D036).*
+- **Status:** Someday
+- **Goal:** a working template to copy (G1)
+- **What:** in the bootstrap, a listed DebugTools is named once in the "needs (dependencies.json)" line, and the comment "DebugTools is never listed" follows D036.
+- **Why:** harmless, but "DebugTools, DebugTools" looks like a mistake to a reader.
+- **How:** a small edit in the next bootstrap version, with a test; not worth a bootstrap version of its own, since every repo copies the block.
+- **Then:** it goes out with the next Templates release.
+- **Next by:** Claude
+- **Next:** include it when the bootstrap next changes.
+- **Sean's part:** Unattended: none.
+- **Duration:** Claude 15 min
+- **Can start:** with the next bootstrap change
+- **Waits on:** nothing
+- **As of:** 2026-12-23 01:30
+- **ID:** W048
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q077** (W039, asked 2026-12-23): A repo's own code calls DebugTools but uses no other library. With `[]` in `dependencies.json`, nothing installs DebugTools and that code stops. What should the template tell such a repo to do?
-  - A (recommended): list DebugTools in `dependencies.json`, like any library. Works today (tested example in the Dependencies document); the start-up line names it twice until a small bootstrap fix.
-  - B: never list it; replace the DebugTools calls with MATLAB's own functions. Fewest dependencies, but work in each such repo.
+- (none open)
+- (Q077 was unclear and was replaced by Q078, answered 2026-12-23 1:30 AM: D036.)
 - (Q067, Q072-Q076 answered 2026-12-22 between 9:41 and 9:42 AM: D035.)
 - (Q069-Q071 answered 2026-12-22 between 9:35 and 9:37 AM: D034.)
 - (Q068 answered 2026-12-16 13:06 by Sean's "Let's merge and release now": option A, bootstrap v1.7 (W042) goes in the next release; D033.)

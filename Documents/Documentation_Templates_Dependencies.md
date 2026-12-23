@@ -24,7 +24,11 @@ A repo lists the GitHub repos it uses directly in `dependencies.json`, at its ro
 - **URL:** its GitHub repo. The installer asks GitHub for that repo's newest full release.
 - **Subfolders:** the library's folders to put on the MATLAB path.
 - **Only direct dependencies:** each library lists its own in its own `dependencies.json`, and the installer installs those too.
-- **Never DebugTools:** whenever the list is not empty, the installer installs DebugTools first by itself. (Listed anyway, it is installed once, but the start-up line names it twice: "needs (dependencies.json): DebugTools, DebugTools".)
+- **DebugTools: use it when needed, but no more** (Sean Brennan, 2026-12-23, Q078 A). This holds for a repo whose own code (functions, tests, demos) calls `fcn_DebugTools_...` functions:
+  1. **First, replace those calls** with MATLAB's own functions where that is practical (for input checks: function template v1.2, as `fcn_Templates_calculatePathLength` shows). A repo with no dependencies works as an uploaded folder, for example when a student gives it to an AI agent that cannot install libraries.
+  2. **If it still needs DebugTools, list it** in `dependencies.json` like any other library (section 4 shows the entry), whether or not it lists others. With `[]`, nothing installs it, and the first such call stops with "Unrecognized function" on a computer without DebugTools.
+  - What does not count as calling it: the IVSG BOOTSTRAP block and the release check. They use DebugTools only when it is there, or install it for the check.
+  - Bootstrap v1.7 names a listed DebugTools twice at start-up ("needs (dependencies.json): DebugTools, DebugTools"); it is installed only once, so this is harmless.
 - **No libraries:** the file holds `[]`, as this template's does.
 
 ## 2. What the demo script does at start-up (IVSG BOOTSTRAP v1.7)
@@ -69,7 +73,7 @@ The hidden test in section 6 makes this repo, in a temporary folder: a copy of T
   "Subfolders": ["Functions"]}]
 ```
 
-(DebugTools stands in for a library here, because it is small and every repo can reach it; in a real repo, list the libraries you use instead.) Running `script_demo_Templates` there printed, on 2026-12-16:
+(This is also the exact entry for a repo that needs DebugTools, section 1. For other libraries, add an entry for each.) Running `script_demo_Templates` there printed, on 2026-12-16:
 
 ```
 This Templates repo needs (dependencies.json): DebugTools, DebugTools
@@ -89,7 +93,7 @@ and left `Utilities/DebugTools_2026_12_14/` with DebugTools on the path.
 
 ## 5. Moving a repo to bootstrap v1.7
 
-Copy the newer block over the old one, from its BEGIN line to its END line, and `Installer/fcn_DebugTools_autoInstallRepos.m` with it (README, "Updating an existing repo"). Also copy one line above the block, in the demo's section "Make sure we are running out of root directory", just before its `cd(filepath);`: `repoSettings.StartFolder = pwd;`. Without it everything works, but the demo cannot say that MATLAB's current folder was a different one. A repo whose `dependencies.json` is `[]` then installs nothing; if its own functions still call DebugTools (`fcn_DebugTools_checkInputsToFunctions`, for example), either move them to native input checks (function template v1.2, as `fcn_Templates_calculatePathLength` shows), or list the library they need.
+Copy the newer block over the old one, from its BEGIN line to its END line, and `Installer/fcn_DebugTools_autoInstallRepos.m` with it (README, "Updating an existing repo"). Also copy one line above the block, in the demo's section "Make sure we are running out of root directory", just before its `cd(filepath);`: `repoSettings.StartFolder = pwd;`. Without it everything works, but the demo cannot say that MATLAB's current folder was a different one. A repo whose `dependencies.json` is `[]` then installs nothing, so search its code for `fcn_DebugTools_` first and follow section 1: replace those calls, or list DebugTools.
 
 ## 6. How it is checked
 
@@ -114,6 +118,7 @@ Claude's hidden test, `claudeRun_testBootstrapV17` (in `Project_Templates\scratc
 
 - 2026-12-16, Sean Brennan (Q060, Q063 A; drafted unattended by Claude, D030): written with bootstrap v1.6, so the template keeps a clear, tested example of a repo with libraries.
 - 2026-12-22, Sean Brennan (D034; W042, from VDCore's request W133; built unattended by Claude): bootstrap v1.7, the check of where the repo is (section 2, step 1).
+- 2026-12-23, Sean Brennan (D036, Q078 A; W039, from DebugTools' question; drafted with Claude): one rule for DebugTools in section 1, "use it when needed, but no more". It replaces "never DebugTools", which section 5 contradicted.
 
 ## Sources
 

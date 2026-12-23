@@ -199,3 +199,9 @@ Affects: W042-W045; the DemoScripts, their explanation files, Documentation_Temp
 5. Q075: "A: Yes, for these tests": the hidden tests may download DebugTools from its GitHub releases.
 6. Q076: "A: Keep as is": a click within 8 pixels of a mark lands on it; that item of VDClass's request is declined, with the reason.
 Affects: W042-W045; receipts to PlotRoad and VDClass.
+
+## D036 · 2026-12-23 (answered between 1:29 and 1:30 AM ET) · Sean Brennan
+Q078: "A: Replace, else list": a repo whose own code calls DebugTools first replaces those calls with MATLAB's own functions where practical; if it still needs DebugTools, it lists it in `dependencies.json`. Templates itself stays at `[]`. ← Q077 (unclear, replaced by Q078), Q078
+Why, in Sean's words: "Our goal: use DebugTools when needed, but no more. A serious issue with including dependencies is that it makes it difficult to use AI agents by uploading a folder. This is typical behavior for students who are license-limited and thus cannot access, for example, Claude Code. Several students already asked if they could have dependency-free versions of codes. But if Templates is using DebugTools, then yes, we should add it as a dependency."
+Checked by Claude: nothing in Templates' `Functions/` or `DemoScripts/` calls DebugTools; the main demo uses it only when it is there, or installs it for the release check.
+Affects: W039, W047, W048; `Documents/Documentation_Templates_Dependencies.md` sections 1, 4 and 5; README "Dependencies" and "Updating an existing repo".
