@@ -12,9 +12,9 @@ Next IDs: Q080 · S001 · W051 · D037 · T006 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-23 04:48*
+*As of: 2026-12-23 06:15*
 
-(No open cards.)
+(No open cards. All 20 requests in the mailbox have receipts, and every request Templates sent is Done.)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -59,12 +59,12 @@ Next IDs: Q080 · S001 · W051 · D037 · T006 · B002 · L013 · R001
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Item notes
-- W033 (Blocked, on the kit) Waiting on _Kit: REQ_Templates_W033 (sent 2026-12-14 1:18 PM): skills `matlab-ivsg-style` and `repo-migration` should describe template v1.5 — done when: the kit's receipt says Done and its Check line is found in the installed skills.
+- (none open; W033's old note removed 2026-12-23: it was done 2026-12-16, see Done.)
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
 - 2026-12-23 W048 (Sean 04:24: "GO W048"): release Templates_2026_12_23 (template v1.8, bootstrap v1.8: a listed DebugTools is named once), with W050 and the DebugTools rule (D036). Merged by Sean as d4ae2c2 (PR #20, MRG004) and published 04:48; GitHub shows it as the latest full release, and its content equals the tested commit dd731ce. Tests, all passed 04:34: `claudeRun_testBootstrapV18`, `claudeRun_testBootstrapV18network`, `claudeRun_testDemoScriptsTemplates`, `claudeRun_releaseCheckTemplates`.
-- 2026-12-23 B001, W050 (Sean 03:43: "Fix it"): test case 90004 (`script_test_fcn_Templates_demoPanels.m`) could fail with nothing wrong: it only timed steps, and a step takes up to twice as long for a while at about steps 120-240 (600 steps timed: 52 ms at first, 47 ms at the end; cause of the rise unknown). A longer timed run was tried first and dropped: it caught the old toolbar fault only narrowly (2.3 times, limit 2). Now it counts the figure's objects: equal after steps 5 and 40 (129), against 263 and 1011 with the old fault put back in a temporary copy; a wide time limit (4 times) stays as a backstop. Tests: `claudeRun_checkCase90004` ALL CHECKS PASSED; `claudeRun_testDemoPanelsTemplates` ALL TESTS PASSED, Code Analyzer 0 messages. Goes out with the next release (its line in the demo's history and README release notes is written then).
+- 2026-12-23 B001, W050 (Sean 03:43: "Fix it"): test case 90004 (`script_test_fcn_Templates_demoPanels.m`) could fail with nothing wrong: it only timed steps, and a step takes up to twice as long for a while at about steps 120-240 (600 steps timed: 52 ms at first, 47 ms at the end; cause of the rise unknown). A longer timed run was tried first and dropped: it caught the old toolbar fault only narrowly (2.3 times, limit 2). Now it counts the figure's objects: equal after steps 5 and 40 (129), against 263 and 1011 with the old fault put back in a temporary copy; a wide time limit (4 times) stays as a backstop. Tests: `claudeRun_checkCase90004` ALL CHECKS PASSED; `claudeRun_testDemoPanelsTemplates` ALL TESTS PASSED, Code Analyzer 0 messages. Released in Templates_2026_12_23.
 - 2026-12-23 W039, W047: DebugTools' receipts say Done, release DebugTools_2026_12_23; its release notes on GitHub say the release check warns when a repo calls DebugTools without listing it. Templates' own release check ran with that release 03:18 (`claudeRun_releaseCheckTemplates`): every check PASSED, no warnings, all 4 test scripts passed; the installer updated itself to DebugTools_2026_12_23. Its headings rule is in `CLAUDE.md`, Gotchas.
 - 2026-12-23 W049: the kit's receipt says Done (Kit commit 6f63228); the new rule read in the installed skills 03:14 (`matlab-ivsg-style/reference.md` §1 and §4, `repo-migration/SKILL.md` line 31 and `reference.md` §2).
 - 2026-12-23 W037: DebugTools' receipt says Done, release DebugTools_2026_12_22. Templates owns the navigator; `fcn_DebugTools_checkInputsToFunctions` keeps working, marked "NOT FOR NEW CODE" (line found in the released file on GitHub, 01:24). DebugTools knows of no change needed for ending the hand-out of template pieces.

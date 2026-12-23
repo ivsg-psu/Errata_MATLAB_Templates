@@ -17,7 +17,7 @@
 - Bookkeeping only (records in `Documents/Claude/`, no significant code): commit on the current `claude/` branch and do not ask Sean to merge; it goes in with the next code work (L002).
 
 ## Purpose
-The IVSG template for MATLAB code repos, used by hundreds of other repos. It sets how every repo's functions, test scripts, demo, data and install look, and its style. It is itself a small working repo: its demo runs, installs DebugTools, and its one example function passes its tests. New repos are copied from it; existing repos move to its newer versions (skill `repo-migration`). The kit's skill `matlab-ivsg-style` names this repo as the source of truth.
+The IVSG template for MATLAB code repos, used by hundreds of other repos. It sets how every repo's functions, test scripts, demo, data and install look, and its style. It is itself a small working repo: its demo runs with no libraries, and its functions pass their tests. New repos are copied from it; existing repos move to its newer versions (skill `repo-migration`). The kit's skill `matlab-ivsg-style` names this repo as the source of truth.
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (handoff and queue are printed at session start by the hook in `.claude/settings.json`).
