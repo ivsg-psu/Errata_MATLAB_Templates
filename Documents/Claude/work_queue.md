@@ -12,23 +12,23 @@ Next IDs: Q079 · S001 · W051 · D037 · T006 · B002 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-23 03:56*
+*As of: 2026-12-23 04:34*
 
-### #1 The start-up line names DebugTools once
-*Found 2026-12-16; matters more now that some repos will list DebugTools (D036).*
-- **Status:** Someday
+### #1 Template v1.8 is released (DebugTools named once, and the rule for listing it)
+*Sean 2026-12-23 04:24: "GO W048". Built and tested on `claude/2026-12-22-records`, with W050 and the DebugTools rule (D036).*
+- **Status:** Sean light
 - **Goal:** a working template to copy (G1)
-- **What:** in the bootstrap, a listed DebugTools is named once in the "needs (dependencies.json)" line, and the comment "DebugTools is never listed" follows D036.
-- **Why:** harmless, but "DebugTools, DebugTools" looks like a mistake to a reader.
-- **How:** a small edit in the next bootstrap version, with a test; not worth a bootstrap version of its own, since every repo copies the block.
-- **Then:** it goes out with the next Templates release.
-- **Next by:** Claude
-- **Next:** include it when the bootstrap next changes.
-- **Sean's part:** Unattended: none.
-- **Duration:** Claude 15 min
-- **Can start:** with the next bootstrap change
-- **Waits on:** nothing
-- **As of:** 2026-12-23 01:30
+- **What:** bootstrap v1.8 names a listed DebugTools once; its comment follows D036; release Templates_2026_12_23.
+- **Why:** `main` still says never to list DebugTools, while the kit's skills and DebugTools already follow D036.
+- **How:** tests, all passed 04:34: `claudeRun_testBootstrapV18` (6 lists, no network), `claudeRun_testBootstrapV18network` (first install in an empty copy), `claudeRun_testDemoScriptsTemplates` (Code Analyzer 0 messages on 16 files), `claudeRun_releaseCheckTemplates`.
+- **Then:** Claude checks the release and closes the card.
+- **Next by:** Sean
+- **Next:** Sean merges MRG004, then publishes the release.
+- **Sean's part:** Sean light: one merge, one release.
+- **Duration:** Sean 5 min
+- **Can start:** now
+- **Waits on:** Sean's merge and release
+- **As of:** 2026-12-23 04:34
 - **ID:** W048
 
 ## Waiting on the user
