@@ -12,26 +12,9 @@ Next IDs: Q079 · S001 · W051 · D037 · T006 · B002 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-23 03:20*
+*As of: 2026-12-23 03:56*
 
-### #1 The slow-steps test does not fail by chance
-*Found 2026-12-23 03:18 in the release check: case 90004 of `script_test_fcn_Templates_demoPanels.m` passed with 40 ms early, 73 ms late (it fails at twice the early time).*
-- **Status:** Ready
-- **Goal:** a working template to copy (G1)
-- **What:** the case measures "late" at steps 120-149, where a temporary rise sits; it should measure past it.
-- **Why:** the navigator is fine, but the test can fail without a fault, here and in every repo that copied it.
-- **How:** measured with `claudeRun_probeStepDrift`, 600 steps, medians per 60: 52, 55, 70, 73, 46, 47, 44, 46, 48, 47 ms; the same drawing without the navigator stayed at 21-24 ms. So no growth, and a rise at about steps 120-240 of unknown cause. Fix: 300 steps, "late" = the last 30; then check that it still fails with the old toolbar fault put back in a scratch copy.
-- **Then:** it goes out with the next Templates release.
-- **Next by:** Sean
-- **Next:** Sean says whether to fix it now.
-- **Sean's part:** Sean light: one click.
-- **Duration:** Claude 10 min
-- **Can start:** on Sean's yes
-- **Waits on:** nothing
-- **As of:** 2026-12-23 03:20
-- **ID:** B001, W050
-
-### #2 The start-up line names DebugTools once
+### #1 The start-up line names DebugTools once
 *Found 2026-12-16; matters more now that some repos will list DebugTools (D036).*
 - **Status:** Someday
 - **Goal:** a working template to copy (G1)
@@ -94,6 +77,7 @@ Next IDs: Q079 · S001 · W051 · D037 · T006 · B002 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-23 B001, W050 (Sean 03:43: "Fix it"): test case 90004 (`script_test_fcn_Templates_demoPanels.m`) could fail with nothing wrong: it only timed steps, and a step takes up to twice as long for a while at about steps 120-240 (600 steps timed: 52 ms at first, 47 ms at the end; cause of the rise unknown). A longer timed run was tried first and dropped: it caught the old toolbar fault only narrowly (2.3 times, limit 2). Now it counts the figure's objects: equal after steps 5 and 40 (129), against 263 and 1011 with the old fault put back in a temporary copy; a wide time limit (4 times) stays as a backstop. Tests: `claudeRun_checkCase90004` ALL CHECKS PASSED; `claudeRun_testDemoPanelsTemplates` ALL TESTS PASSED, Code Analyzer 0 messages. Goes out with the next release (its line in the demo's history and README release notes is written then).
 - 2026-12-23 W039, W047: DebugTools' receipts say Done, release DebugTools_2026_12_23; its release notes on GitHub say the release check warns when a repo calls DebugTools without listing it. Templates' own release check ran with that release 03:18 (`claudeRun_releaseCheckTemplates`): every check PASSED, no warnings, all 4 test scripts passed; the installer updated itself to DebugTools_2026_12_23. Its headings rule is in `CLAUDE.md`, Gotchas.
 - 2026-12-23 W049: the kit's receipt says Done (Kit commit 6f63228); the new rule read in the installed skills 03:14 (`matlab-ivsg-style/reference.md` §1 and §4, `repo-migration/SKILL.md` line 31 and `reference.md` §2).
 - 2026-12-23 W037: DebugTools' receipt says Done, release DebugTools_2026_12_22. Templates owns the navigator; `fcn_DebugTools_checkInputsToFunctions` keeps working, marked "NOT FOR NEW CODE" (line found in the released file on GitHub, 01:24). DebugTools knows of no change needed for ending the hand-out of template pieces.
