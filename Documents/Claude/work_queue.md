@@ -1,5 +1,5 @@
-# Work queue: Templates   (updated 2026-12-22)
-Next IDs: Q077 · S001 · W047 · D036 · T006 · B001 · L012 · R001
+# Work queue: Templates   (updated 2026-12-23)
+Next IDs: Q078 · S001 · W047 · D036 · T006 · B001 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,47 +12,32 @@ Next IDs: Q077 · S001 · W047 · D036 · T006 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-22 12:55*
+*As of: 2026-12-23 01:24*
 
-### #1 DebugTools knows Templates took the navigator, and Sean's deprecation plan
-*Request REQ_Templates_W037 sent to DebugTools at 00:19: Templates carries the navigator; Sean plans to end DebugTools' handing out of template pieces and its input checking.*
+### #1 A repo that calls DebugTools but no other library knows how to get it installed
+*Request REQ_Templates_W039 (sent 2026-12-16 05:18) was taken as DebugTools W069, 2026-12-22 13:33. DebugTools expects no trouble in a repo with no Utilities/ (read from its code, not run), and asks this question back.*
 - **Status:** Blocked
 - **Goal:** request to DebugTools (G2)
-- **What:** DebugTools' receipt, Taken or Declined.
-- **Why:** VertexSkeleton offered DebugTools the same navigator; without word, DebugTools may build it twice.
-- **How:** the receipt arrives in Templates' mailbox; the start-up hook lists it.
-- **Then:** Claude notes it here and closes the card.
-- **Next by:** DebugTools
-- **Next:** DebugTools reads and answers the request.
-- **Sean's part:** Unattended: none.
-- **Duration:** Claude 5 min
-- **Can start:** when DebugTools answers
-- **Waits on:** DebugTools' receipt
-- **As of:** 2026-12-16 00:20
-- **ID:** W037
-
-### #2 DebugTools knows bootstrap v1.6 calls it only for listed dependencies
-*Request REQ_Templates_W039 sent to DebugTools 05:18 (Q066): an empty list installs nothing, fallbacks without DebugTools, the release check installs it on demand.*
-- **Status:** Blocked
-- **Goal:** request to DebugTools (G2)
-- **What:** DebugTools' receipt, Taken or Declined, and any way its installer or release check would behave differently in a repo with no Utilities/.
-- **Why:** DebugTools plans its deprecations (W037) and should know which of its functions the template still calls.
-- **How:** the receipt arrives in Templates' mailbox.
-- **Then:** Claude notes it and closes the card.
-- **Next by:** DebugTools
-- **Next:** DebugTools reads and answers the request.
-- **Sean's part:** Unattended: none.
-- **Duration:** Claude 5 min
-- **Can start:** when DebugTools answers
-- **Waits on:** DebugTools' receipt
-- **As of:** 2026-12-16 05:19
+- **What:** one rule for such a repo, in `Documents/Documentation_Templates_Dependencies.md`, and the answer sent to DebugTools.
+- **Why:** the document contradicts itself: section 1 says never list DebugTools; section 5 says to list the library a repo's own functions need. With `[]`, such a repo stops on a computer without DebugTools.
+- **How:** Sean answers Q077; Claude corrects the document (and the start-up line that names DebugTools twice, at the next bootstrap version), then sends DebugTools the answer.
+- **Then:** DebugTools builds its release check to match; its Done receipt closes the card.
+- **Next by:** Sean
+- **Next:** Sean answers Q077.
+- **Sean's part:** Sean light: one click.
+- **Duration:** Claude 15 min for the document and the answer
+- **Can start:** when Q077 is answered
+- **Waits on:** Q077, then DebugTools' Done receipt
+- **As of:** 2026-12-23 01:24
 - **ID:** W039
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none open)
+- **Q077** (W039, asked 2026-12-23): A repo's own code calls DebugTools but uses no other library. With `[]` in `dependencies.json`, nothing installs DebugTools and that code stops. What should the template tell such a repo to do?
+  - A (recommended): list DebugTools in `dependencies.json`, like any library. Works today (tested example in the Dependencies document); the start-up line names it twice until a small bootstrap fix.
+  - B: never list it; replace the DebugTools calls with MATLAB's own functions. Fewest dependencies, but work in each such repo.
 - (Q067, Q072-Q076 answered 2026-12-22 between 9:41 and 9:42 AM: D035.)
 - (Q069-Q071 answered 2026-12-22 between 9:35 and 9:37 AM: D034.)
 - (Q068 answered 2026-12-16 13:06 by Sean's "Let's merge and release now": option A, bootstrap v1.7 (W042) goes in the next release; D033.)
@@ -93,6 +78,7 @@ Next IDs: Q077 · S001 · W047 · D036 · T006 · B001 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-23 W037: DebugTools' receipt says Done, release DebugTools_2026_12_22. Templates owns the navigator; `fcn_DebugTools_checkInputsToFunctions` keeps working, marked "NOT FOR NEW CODE" (line found in the released file on GitHub, 01:24). DebugTools knows of no change needed for ending the hand-out of template pieces.
 - 2026-12-22 W038, W046: the kit's receipts say Done (Kit commit 38f7923); both Check lines found in the installed skills 12:55. The skills name no current template version any more: they read this repo's `IVSG template release` line and follow the README's "Updating an existing repo" and "Release notes". So the README's update steps are now what other repos' sessions follow: keep them complete at each release. A new request to the kit is needed only when a release changes one of the skills' own MUST or SHOULD rules.
 - 2026-12-22 W042, W043, W044, W045 (D034, D035): release Templates_2026_12_22 (template v1.7), merged by Sean as 7c63c40 (PR #19) and published 10:41; its content matches the tested branch. Receipts Done to VDCore (W133), PlotRoad (W024, W026, W027, W032, W035) and VDClass (W112, item by item).
   - W042: bootstrap v1.7, the running folder and the cloud-synced folder warning; `claudeRun_testBootstrapV17`.
