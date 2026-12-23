@@ -62,6 +62,7 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 
 ## Gotchas
 - The bootstrap's functions are local functions of the demo script, so a test pulls their code out of the demo; match `^function` at line start, or the `%% function <name>` comment above it is taken instead (2026-12-06, W001 test).
+- Keep these headings in the main demo exactly: `%% IVSG BOOTSTRAP ... BEGIN`, `%% IVSG BOOTSTRAP ... END` and `%% Check if repo is ready for release`. DebugTools' release check finds by them the parts it leaves out when it looks for unlisted DebugTools calls (DebugTools_2026_12_23, W047).
 - `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
 - New `claude/` branches: as in skill `git-workflow` §3 step 1 (`git switch --no-track -c …`, KIT-D053). Found here first: without `--no-track` a Push from GitHub Desktop goes straight to `main` (2026-12-06 14:52, L004).
 - The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).

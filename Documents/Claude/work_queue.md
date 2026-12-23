@@ -12,43 +12,9 @@ Next IDs: Q079 · S001 · W050 · D037 · T006 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-23 01:30*
+*As of: 2026-12-23 03:14*
 
-### #1 The release check says when a repo uses DebugTools without listing it
-*REQ_Templates_W039 was taken as DebugTools W069 (2026-12-22 13:33), with a question back. Sean answered it (D036), and REQ_Templates_W047 carries the answer to DebugTools.*
-- **Status:** Blocked
-- **Goal:** request to DebugTools (G2)
-- **What:** DebugTools' release check warns when a repo's own code calls DebugTools and its `dependencies.json` does not list it.
-- **Why:** today such a repo passes the check, then stops on a computer without DebugTools.
-- **How:** DebugTools changes its check under its W069; its receipts arrive in Templates' mailbox.
-- **Then:** Claude checks the release named in the receipts and closes both items.
-- **Next by:** DebugTools
-- **Next:** DebugTools reads REQ_Templates_W047 and finishes its W069.
-- **Sean's part:** Unattended: none.
-- **Duration:** Claude 5 min
-- **Can start:** when DebugTools answers
-- **Waits on:** DebugTools' Done receipts (W039, W047)
-- **As of:** 2026-12-23 01:30
-- **ID:** W039, W047
-
-### #2 The kit's skills give the new rule for listing DebugTools
-*REQ_Templates_W049 sent to the kit 2026-12-23 01:31: three lines in its skills still say never to list DebugTools (D036 replaced that).*
-- **Status:** Blocked
-- **Goal:** a working template to copy (G1)
-- **What:** the three lines corrected in the installed skills.
-- **Why:** sessions moving other repos to the template follow these skills.
-- **How:** the kit's receipt arrives in Templates' mailbox.
-- **Then:** Claude checks the installed skills and closes the card.
-- **Next by:** the kit
-- **Next:** the kit reads and answers the request.
-- **Sean's part:** Unattended: none.
-- **Duration:** Claude 5 min
-- **Can start:** when the kit answers
-- **Waits on:** the kit's receipt
-- **As of:** 2026-12-23 01:31
-- **ID:** W049
-
-### #3 The start-up line names DebugTools once
+### #1 The start-up line names DebugTools once
 *Found 2026-12-16; matters more now that some repos will list DebugTools (D036).*
 - **Status:** Someday
 - **Goal:** a working template to copy (G1)
@@ -111,6 +77,8 @@ Next IDs: Q079 · S001 · W050 · D037 · T006 · B001 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-23 W039, W047: DebugTools' receipts say Done, release DebugTools_2026_12_23; its release notes on GitHub say the release check warns when a repo calls DebugTools without listing it. Not run here yet: Templates' own release check with that release. Its headings rule is in `CLAUDE.md`, Gotchas.
+- 2026-12-23 W049: the kit's receipt says Done (Kit commit 6f63228); the new rule read in the installed skills 03:14 (`matlab-ivsg-style/reference.md` §1 and §4, `repo-migration/SKILL.md` line 31 and `reference.md` §2).
 - 2026-12-23 W037: DebugTools' receipt says Done, release DebugTools_2026_12_22. Templates owns the navigator; `fcn_DebugTools_checkInputsToFunctions` keeps working, marked "NOT FOR NEW CODE" (line found in the released file on GitHub, 01:24). DebugTools knows of no change needed for ending the hand-out of template pieces.
 - 2026-12-22 W038, W046: the kit's receipts say Done (Kit commit 38f7923); both Check lines found in the installed skills 12:55. The skills name no current template version any more: they read this repo's `IVSG template release` line and follow the README's "Updating an existing repo" and "Release notes". So the README's update steps are now what other repos' sessions follow: keep them complete at each release. A new request to the kit is needed only when a release changes one of the skills' own MUST or SHOULD rules.
 - 2026-12-22 W042, W043, W044, W045 (D034, D035): release Templates_2026_12_22 (template v1.7), merged by Sean as 7c63c40 (PR #19) and published 10:41; its content matches the tested branch. Receipts Done to VDCore (W133), PlotRoad (W024, W026, W027, W032, W035) and VDClass (W112, item by item).
