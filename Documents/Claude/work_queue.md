@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-23)
-Next IDs: Q079 · S001 · W050 · D037 · T006 · B001 · L012 · R001
+Next IDs: Q079 · S001 · W051 · D037 · T006 · B002 · L012 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,9 +12,26 @@ Next IDs: Q079 · S001 · W050 · D037 · T006 · B001 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-23 03:14*
+*As of: 2026-12-23 03:20*
 
-### #1 The start-up line names DebugTools once
+### #1 The slow-steps test does not fail by chance
+*Found 2026-12-23 03:18 in the release check: case 90004 of `script_test_fcn_Templates_demoPanels.m` passed with 40 ms early, 73 ms late (it fails at twice the early time).*
+- **Status:** Ready
+- **Goal:** a working template to copy (G1)
+- **What:** the case measures "late" at steps 120-149, where a temporary rise sits; it should measure past it.
+- **Why:** the navigator is fine, but the test can fail without a fault, here and in every repo that copied it.
+- **How:** measured with `claudeRun_probeStepDrift`, 600 steps, medians per 60: 52, 55, 70, 73, 46, 47, 44, 46, 48, 47 ms; the same drawing without the navigator stayed at 21-24 ms. So no growth, and a rise at about steps 120-240 of unknown cause. Fix: 300 steps, "late" = the last 30; then check that it still fails with the old toolbar fault put back in a scratch copy.
+- **Then:** it goes out with the next Templates release.
+- **Next by:** Sean
+- **Next:** Sean says whether to fix it now.
+- **Sean's part:** Sean light: one click.
+- **Duration:** Claude 10 min
+- **Can start:** on Sean's yes
+- **Waits on:** nothing
+- **As of:** 2026-12-23 03:20
+- **ID:** B001, W050
+
+### #2 The start-up line names DebugTools once
 *Found 2026-12-16; matters more now that some repos will list DebugTools (D036).*
 - **Status:** Someday
 - **Goal:** a working template to copy (G1)
@@ -77,7 +94,7 @@ Next IDs: Q079 · S001 · W050 · D037 · T006 · B001 · L012 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
-- 2026-12-23 W039, W047: DebugTools' receipts say Done, release DebugTools_2026_12_23; its release notes on GitHub say the release check warns when a repo calls DebugTools without listing it. Not run here yet: Templates' own release check with that release. Its headings rule is in `CLAUDE.md`, Gotchas.
+- 2026-12-23 W039, W047: DebugTools' receipts say Done, release DebugTools_2026_12_23; its release notes on GitHub say the release check warns when a repo calls DebugTools without listing it. Templates' own release check ran with that release 03:18 (`claudeRun_releaseCheckTemplates`): every check PASSED, no warnings, all 4 test scripts passed; the installer updated itself to DebugTools_2026_12_23. Its headings rule is in `CLAUDE.md`, Gotchas.
 - 2026-12-23 W049: the kit's receipt says Done (Kit commit 6f63228); the new rule read in the installed skills 03:14 (`matlab-ivsg-style/reference.md` §1 and §4, `repo-migration/SKILL.md` line 31 and `reference.md` §2).
 - 2026-12-23 W037: DebugTools' receipt says Done, release DebugTools_2026_12_22. Templates owns the navigator; `fcn_DebugTools_checkInputsToFunctions` keeps working, marked "NOT FOR NEW CODE" (line found in the released file on GitHub, 01:24). DebugTools knows of no change needed for ending the hand-out of template pieces.
 - 2026-12-22 W038, W046: the kit's receipts say Done (Kit commit 38f7923); both Check lines found in the installed skills 12:55. The skills name no current template version any more: they read this repo's `IVSG template release` line and follow the README's "Updating an existing repo" and "Release notes". So the README's update steps are now what other repos' sessions follow: keep them complete at each release. A new request to the kit is needed only when a release changes one of the skills' own MUST or SHOULD rules.
