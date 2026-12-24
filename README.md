@@ -176,6 +176,7 @@ A file is current when its version matches the one listed for the repo's release
 * **From template v1.5 to v1.6 (demos as panels, the figure menu):** copy Functions/fcn_Templates_demoPanels.m, fcn_Templates_demoMenu.m and fcn_Templates_demoIcon.m with their test scripts, renamed fcn_&lt;Repo&gt;_..., replace the demo script's section "The demo menu", rewrite each demo in DemoScripts as panels (see the six examples), and write one Documents/Documentation_&lt;Repo&gt;_DemoExplanation_&lt;topic&gt;.md per demo. Rules: Documents/Documentation_Templates_DemoScripts.md.
 * **From template v1.6 to v1.7:** copy the bootstrap block, and the line `repoSettings.StartFolder = pwd;` just before `cd(filepath);` near the top of the demo script; copy the newer fcn_Templates_demoPanels.m and fcn_Templates_demoMenu.m with their test scripts, renamed as before; label each demo's narration by panel number ("Panel 1 (goal):", "Panel 3:"); take out any code that puts the plot's look back at the start of a step, since each step now starts clean.
 * **From template v1.7 to v1.8:** copy the bootstrap block, and Installer/fcn_DebugTools_autoInstallRepos.m with it; search the repo's functions, tests and demos for `fcn_DebugTools_` calls, replace them with MATLAB's own functions where practical, and list DebugTools in dependencies.json if any stay; if the repo has a copy of the demoPanels test script that holds case 90004, copy the newer one.
+* **From template v1.8 to v1.9:** copy the newer fcn_Templates_demoPanels.m with its test script, renamed as before. The bootstrap block has not changed.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
@@ -284,6 +285,25 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+### Templates_2026_12_24: Template v1.9
+
+Color bars in demos. A small release with two fixes to the demo navigator, fcn_Templates_demoPanels. From a request by PlotRoad.
+
+* **A color bar no longer shrinks the plot.** When a demo's steps had a color bar, each step made the plot narrower than the last, until almost nothing was left. Now every step starts from the same plot size.
+* **Resizing keeps the color bar in view.** After the figure was resized with a color bar shown, the bar's label could be cut off at the figure's edge. Now the step is drawn again, with room for the bar.
+
+**How to update a repo to v1.9:** see <a href="#updating-an-existing-repo">Updating an existing repo</a>, "From template v1.8 to v1.9".
+
+**What may break:** a demo that moves or resizes the plot's own axes in one step, and counts on them staying so in the next, must now do it in every step.
+
+File versions in release v1.9: as listed under v1.8 and older. The bootstrap block and every version line are unchanged; these files changed (for the first two, see their revision histories, 2026_12_24):
+
+| File | Version line |
+|---|---|
+| fcn_&lt;Repo&gt;_demoPanels.m | function v1.2 (unchanged kind) |
+| script_test_fcn_&lt;Repo&gt;_demoPanels.m | test script v1.2 (unchanged kind) |
+| Installer/fcn_DebugTools_autoInstallRepos.m | copy from DebugTools_2026_12_23c (it updates itself) |
 
 ### Templates_2026_12_23: Template v1.8
 

@@ -1,10 +1,10 @@
-# Handoff — 2026-12-24 02:19 ET
-Was doing: W051 (PlotRoad's request W040), a color bar made a demo's plot narrower at every step; fixed, with a second fault (the bar's label cut off after a resize). State: tested, on the branch, not merged or released.
-Files touched (uncommitted): none once the commit of this handoff is made. Branch `claude/2026-12-23-records` holds the fix and the earlier records.
+# Handoff — 2026-12-24 02:22 ET
+Was doing: W051 (PlotRoad's request W040), a color bar made a demo's plot narrower at every step; fixed, with a second fault (the bar's label cut off after a resize). Going out as Templates_2026_12_24, template v1.9 (D037). State: release notes written, release check passed 02:22, waiting for Sean's merge (MRG005) and release.
+Files touched (uncommitted): none once the commit of this handoff is made. Branch `claude/2026-12-23-records`.
 Running now: nothing.
-Next step: Sean answers Q080. (A) release now: write the README release notes and version lines for Templates_2026_12_24, run the release check (`claudeRun_releaseCheckTemplates`), ask for the merge, then the release; then add Done to `RCPT_Templates_for_PlotRoad_W040.md`. (B) wait: nothing until the next code work.
-Open questions: Q080.
-Waiting on the user: Q080.
+Next step: after Sean's merge and release: `git fetch origin`, check `origin/main` holds the tested content and that GitHub shows Templates_2026_12_24 as the latest release; then add Done to `RCPT_Templates_for_PlotRoad_W040.md`, move W051's card to Done, and start a new branch from `origin/main`.
+Open questions: none.
+Waiting on the user: the merge (MRG005) and the release.
 Waiting on other repos: nothing. PlotRoad's receipt says Taken (W051), Done is owed at the release.
 Idea, not sent: a kit hook that refuses a commit on `main` (L012), since GitHub Desktop and Claude share this checkout.
 Gotchas found this session: axes placed while they hold a color bar take the whole box from then on, even after a reset; place them only without one. Case 20017 counts frames by the clock and failed once (2 frames, limit 3) while another MATLAB ran beside it, then passed alone: run `claudeRun_testDemoPanelsTemplates` on its own.

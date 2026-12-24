@@ -9,7 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.9 (2026-12-23)
-% IVSG template release: v1.8 (2026-12-23)
+% IVSG template release: v1.9 (2026-12-24)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -70,10 +70,8 @@
 %   % Templates_2026_12_23
 %
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% (Not released yet)
-% - In fcn_Templates_demoPanels, a color bar no longer makes a demo's plot
-%   % narrower at every step, and its label is no longer cut off after the
-%   % figure is resized (PlotRoad's request W040; Templates W051)
+% - Template v1.9: color bars in demos (fcn_Templates_demoPanels); see
+%   % README.md, "Release notes", release Templates_2026_12_24
 
 % TO-DO:
 %

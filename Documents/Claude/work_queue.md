@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-24)
-Next IDs: Q081 · S001 · W052 · D037 · T006 · B002 · L013 · R001
+Next IDs: Q081 · S001 · W052 · D038 · T006 · B002 · L013 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,7 +12,7 @@ Next IDs: Q081 · S001 · W052 · D037 · T006 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 02:19*
+*As of: 2026-12-24 02:22*
 
 ### #1 A demo's plot keeps its size when it has a color bar, in a Templates release
 *PlotRoad found that the demo navigator made the plot narrower at every step that has a color bar. Claude reproduced it, fixed it, and fixed a second fault found on the way: after the figure is resized, the color bar's label was cut off. Both are tested and on the branch; the release is left.*
@@ -23,18 +23,19 @@ Next IDs: Q081 · S001 · W052 · D037 · T006 · B002 · L013 · R001
 - **How:** Each step starts from the plot box the layout keeps, never from the axes as the last step left them. A resize with a color bar shown draws the step again.
 - **Then:** Claude adds Done and the release name to PlotRoad's receipt.
 - **Next by:** Sean
-- **Next:** Answer Q080 (release now, or wait for more changes).
-- **Sean's part:** Light: answer Q080; then one merge and one release on GitHub
-- **Duration:** Claude 15 min, Sean 5 min
+- **Next:** Merge the branch `claude/2026-12-23-records` (MRG005), then publish the release Templates_2026_12_24; its notes are ready and the release check passed (02:22).
+- **Sean's part:** Light: one merge and one release on GitHub
+- **Duration:** Claude 5 min, Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-24 02:19
+- **As of:** 2026-12-24 02:22
 - **ID:** W051
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q080** (asked 2026-12-24): When should the color bar fix in the demo navigator go out as a Templates release? (W051; PlotRoad waits for it, and already has its own copy fixed.) (A) Now: Claude writes the release notes for Templates_2026_12_24, then Sean merges and releases. (B) Wait: the fix stays on the branch until the next code change.
+- (none open)
+- (Q080 answered 2026-12-24 02:20, "Release now": D037.)
 - (Q077 was unclear and was replaced by Q078, answered 2026-12-23 1:30 AM: D036.)
 - (Q067, Q072-Q076 answered 2026-12-22 between 9:41 and 9:42 AM: D035.)
 - (Q069-Q071 answered 2026-12-22 between 9:35 and 9:37 AM: D034.)
