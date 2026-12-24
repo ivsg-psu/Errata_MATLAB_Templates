@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-24)
-Next IDs: Q081 · S001 · W052 · D038 · T006 · B002 · L013 · R001
+Next IDs: Q082 · S001 · W053 · D038 · T006 · B002 · L013 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,15 +12,29 @@ Next IDs: Q081 · S001 · W052 · D038 · T006 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 02:26*
+*As of: 2026-12-24 02:28*
 
-(No open cards. Every request in the mailbox has a receipt, and every request Templates sent is Done.)
+### #1 The naming rule says whether a function's name may start with its topic
+*VDClass has families of functions whose names start with their topic, not a verb, and asks for that as a second allowed form. The rule now allows only names that start with a verb. Templates' own demoPanels, demoMenu and demoIcon already start with their topic.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** Decide on a second form, `fcn_<Repo>_<familyStem><Topic>`, beside `fcn_<Repo>_<verbNoun>`; if yes, change the wording in the README ("/Functions folder").
+- **Why:** Names that share a stem stay together in a folder listing and in tab completion; as written, the rule calls them wrong. A second form also makes the rule looser for hundreds of repos.
+- **How:** A wording change only: no function is renamed.
+- **Then:** Claude asks the kit to change its skill `matlab-ivsg-style` (MUST 1) to match, and answers VDClass's receipt.
+- **Next by:** Sean
+- **Next:** Answer Q081.
+- **Sean's part:** Light: one answer
+- **Duration:** Claude 10 min, Sean 1 min
+- **Can start:** now
+- **As of:** 2026-12-24 02:28
+- **ID:** W052
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none open)
+- **Q081** (asked 2026-12-24): May a function's name start with its topic, as in `fcn_VD_maneuverEnvelopesKeepOutZone`, beside the present verb-first form? (W052, VDClass's request W060) (A) Yes, for families: allowed when several related functions share the stem; all others stay verb-first. (B) Yes, for any function. (C) No: verb-first only; the families in VDClass, and demoPanels, demoMenu and demoIcon here, stay as recorded exceptions.
 - (Q080 answered 2026-12-24 02:20, "Release now": D037.)
 - (Q077 was unclear and was replaced by Q078, answered 2026-12-23 1:30 AM: D036.)
 - (Q067, Q072-Q076 answered 2026-12-22 between 9:41 and 9:42 AM: D035.)
