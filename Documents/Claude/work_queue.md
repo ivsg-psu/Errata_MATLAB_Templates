@@ -12,23 +12,9 @@ Next IDs: Q081 · S001 · W052 · D038 · T006 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 02:22*
+*As of: 2026-12-24 02:26*
 
-### #1 A demo's plot keeps its size when it has a color bar, in a Templates release
-*PlotRoad found that the demo navigator made the plot narrower at every step that has a color bar. Claude reproduced it, fixed it, and fixed a second fault found on the way: after the figure is resized, the color bar's label was cut off. Both are tested and on the branch; the release is left.*
-- **Status:** Now
-- **Goal:** G2
-- **What:** Release the fixed `Functions/fcn_Templates_demoPanels.m` and its test (case 90005).
-- **Why:** Any repo whose demos show a color bar loses its plot after a few steps; PlotRoad asked for the fix in a release.
-- **How:** Each step starts from the plot box the layout keeps, never from the axes as the last step left them. A resize with a color bar shown draws the step again.
-- **Then:** Claude adds Done and the release name to PlotRoad's receipt.
-- **Next by:** Sean
-- **Next:** Merge the branch `claude/2026-12-23-records` (MRG005), then publish the release Templates_2026_12_24; its notes are ready and the release check passed (02:22).
-- **Sean's part:** Light: one merge and one release on GitHub
-- **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** now
-- **As of:** 2026-12-24 02:22
-- **ID:** W051
+(No open cards. Every request in the mailbox has a receipt, and every request Templates sent is Done.)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -78,6 +64,7 @@ Next IDs: Q081 · S001 · W052 · D038 · T006 · B002 · L013 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-24 W051 (PlotRoad's request W040; D037, Sean 02:20: "Release now"): release Templates_2026_12_24 (template v1.9): a color bar no longer makes a demo's plot narrower at every step, and its label is no longer cut off after a resize (the second fault found here). Merged by Sean as 35f4d87 (PR #21, MRG005) and published 02:26; GitHub shows it as the latest full release, and its content equals the tested commit 4bc2d59. Tests: case 90005 failed before each fix and passes after; `claudeRun_testDemoPanelsTemplates`, `claudeRun_testPanelDemosTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoScriptsTemplates`, `claudeRun_releaseCheckTemplates` passed. Not checked on screen. Receipt to PlotRoad: Done.
 - 2026-12-23 W048 (Sean 04:24: "GO W048"): release Templates_2026_12_23 (template v1.8, bootstrap v1.8: a listed DebugTools is named once), with W050 and the DebugTools rule (D036). Merged by Sean as d4ae2c2 (PR #20, MRG004) and published 04:48; GitHub shows it as the latest full release, and its content equals the tested commit dd731ce. Tests, all passed 04:34: `claudeRun_testBootstrapV18`, `claudeRun_testBootstrapV18network`, `claudeRun_testDemoScriptsTemplates`, `claudeRun_releaseCheckTemplates`.
 - 2026-12-23 B001, W050 (Sean 03:43: "Fix it"): test case 90004 (`script_test_fcn_Templates_demoPanels.m`) could fail with nothing wrong: it only timed steps, and a step takes up to twice as long for a while at about steps 120-240 (600 steps timed: 52 ms at first, 47 ms at the end; cause of the rise unknown). A longer timed run was tried first and dropped: it caught the old toolbar fault only narrowly (2.3 times, limit 2). Now it counts the figure's objects: equal after steps 5 and 40 (129), against 263 and 1011 with the old fault put back in a temporary copy; a wide time limit (4 times) stays as a backstop. Tests: `claudeRun_checkCase90004` ALL CHECKS PASSED; `claudeRun_testDemoPanelsTemplates` ALL TESTS PASSED, Code Analyzer 0 messages. Released in Templates_2026_12_23.
 - 2026-12-23 W039, W047: DebugTools' receipts say Done, release DebugTools_2026_12_23; its release notes on GitHub say the release check warns when a repo calls DebugTools without listing it. Templates' own release check ran with that release 03:18 (`claudeRun_releaseCheckTemplates`): every check PASSED, no warnings, all 4 test scripts passed; the installer updated itself to DebugTools_2026_12_23. Its headings rule is in `CLAUDE.md`, Gotchas.
