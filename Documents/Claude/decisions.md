@@ -210,3 +210,8 @@ Affects: W039, W047, W048; `Documents/Documentation_Templates_Dependencies.md` s
 Q080: "Release now": the color bar fixes in the demo navigator go out as Templates_2026_12_24 (template v1.9), without waiting for other changes. ← Q080
 Why: any repo that copies the current navigator gets the fault; PlotRoad asked for it in a release.
 Affects: W051; README "Release notes"; the receipt to PlotRoad.
+
+## D038 · 2026-12-24 02:28 ET · Sean Brennan
+Q081: "A: Yes, for families": a family of related functions may use `fcn_<Repo>_<familyStem><Topic>`, with its test scripts named the same way; all other functions stay `fcn_<Repo>_<verbNoun>`. A family is three or more functions (Claude's limit, stated with the option, so that the rule can be checked). ← Q081, VDClass's request W060
+Why: names that share a stem stay together in a folder listing and in tab completion; Templates' own demoPanels, demoMenu and demoIcon already do this.
+Affects: W052, W053; README "/Functions folder"; the kit's skill `matlab-ivsg-style` MUST 1.
