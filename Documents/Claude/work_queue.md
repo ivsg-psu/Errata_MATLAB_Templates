@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-24)
-Next IDs: Q082 · S001 · W054 · D039 · T006 · B002 · L013 · R001
+Next IDs: Q084 · S001 · W056 · D039 · T006 · B002 · L013 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,7 +12,7 @@ Next IDs: Q082 · S001 · W054 · D039 · T006 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 02:29*
+*As of: 2026-12-24 15:16*
 
 ### #1 The naming rule for function families goes out in a Templates release
 *VDClass asked that families of functions may have names that start with their topic, not a verb. Sean said yes, for families (2026-12-24). The README wording is changed on the branch `claude/2026-12-24-records`; only the release is left.*
@@ -40,19 +40,54 @@ Next IDs: Q082 · S001 · W054 · D039 · T006 · B002 · L013 · R001
 - **How:** Request in the kit's mailbox, with proposed words.
 - **Then:** Claude checks the installed skill and closes this card.
 - **Next by:** Kit
-- **Next:** Take the request and change the skill.
+- **Next:** Change the skill (taken as the kit's W114, 2026-12-24 14:52).
 - **Sean's part:** Unattended: none here
 - **Duration:** Claude 2 min, Sean 0 min
 - **Can start:** when the kit's receipt says Done
-- **Waits on:** the kit's receipt
-- **As of:** 2026-12-24 02:29
+- **Waits on:** Done on the kit's receipt
+- **As of:** 2026-12-24 15:16
 - **ID:** W053
+
+### #3 The demo player's timing test passes on a busy computer, in a Templates release
+*AStar and Greedy reported that test case 20017 fails now and then with nothing wrong. Claude reproduced it and repaired the test on the branch `claude/2026-12-24-records`; only the release is left.*
+- **Status:** Waiting
+- **Goal:** G2
+- **What:** Release the repaired case 20017 in `Functions/script_test_fcn_Templates_demoPanels.m`: if a step gets fewer than 3 frames, the steps are made twice as long and played again, from 0.3 s up to 4.8 s.
+- **Why:** The old case failed when the computer drew slowly, which can stop another repo's release check.
+- **How:** Tested 2026-12-24 (`claudeRun_checkCases20017and20018`): a run with [0 3 2 1] frames, which failed before, now passes at 0.6 s; two faults put into a copy of the player (no frames, one frame per step) still fail it.
+- **Then:** Claude adds Done to the receipts of AStar (W015) and Greedy (W007).
+- **Next by:** Sean
+- **Next:** Answer Q082 (release now, or with the next code change).
+- **Sean's part:** Light: one click, then the merge and release
+- **Duration:** Claude 15 min, Sean 5 min
+- **Can start:** when Q082 is answered
+- **Waits on:** Q082
+- **As of:** 2026-12-24 15:16
+- **ID:** W054
+
+### #4 The clean-plot test does not depend on the computer's default figure size, in a Templates release
+*Dijkstra reported that test case 20018 fails when run alone. The cause is a short default figure (703 x 423 pixels): a plot's own title then reaches about 5 pixels into the text above it. The test is repaired on the branch; whether the player should also leave more room in short figures is Sean's to decide.*
+- **Status:** Waiting
+- **Goal:** G2
+- **What:** Release the repaired case 20018, which now opens its figure at a demo's own size (760 x 720). If Sean says so (Q083), also give the title more room in the player when a figure is short.
+- **Why:** The case passed or failed by the computer's default figure size, which differed between two runs on the same day.
+- **How:** Tested 2026-12-24: at a 703 x 423 default the old case fails and the new one passes. Room between title and text, measured: 1.2 pixels at 760 x 720; 2.6 to 4.8 pixels of overlap at 420 to 600 pixels tall.
+- **Then:** Claude adds Done to Dijkstra's receipt (W008).
+- **Next by:** Sean
+- **Next:** Answer Q083 (more room in short figures, or leave it), and Q082.
+- **Sean's part:** Light: one click
+- **Duration:** Claude 20 min, Sean 1 min
+- **Can start:** when Q082 and Q083 are answered
+- **Waits on:** Q082, Q083
+- **As of:** 2026-12-24 15:16
+- **ID:** W055
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none open)
+- **Q082** When should the two repaired tests of the demo player (cases 20017 and 20018, W054 and W055) and the new README naming rule (W052) be released? A: with the next code change (no merge now; AStar, Greedy and Dijkstra wait). B: now, as a small Templates release.
+- **Q083** Should the demo player leave more room for a plot's own title when its figure is shorter than 720 pixels (W055)? Today the title reaches 3 to 5 pixels into the text box above it there; that shows only when that text fills its box. A: yes, keep the same room in pixels as at 720 (demos at the usual size do not change). B: no, leave it.
 - (Q081 answered 2026-12-24 02:28, "A: Yes, for families": D038.)
 - (Q080 answered 2026-12-24 02:20, "Release now": D037.)
 - (Q077 was unclear and was replaced by Q078, answered 2026-12-23 1:30 AM: D036.)
