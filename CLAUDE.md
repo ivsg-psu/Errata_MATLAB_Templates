@@ -17,7 +17,7 @@
 - Bookkeeping only (records in `Documents/Claude/`, no significant code): commit on the current `claude/` branch and do not ask Sean to merge; it goes in with the next code work (L002).
 
 ## Purpose
-The IVSG template for MATLAB code repos, used by hundreds of other repos. It sets how every repo's functions, test scripts, demo, data and install look, and its style. It is itself a small working repo: its demo runs, installs DebugTools, and its one example function passes its tests. New repos are copied from it; existing repos move to its newer versions (skill `repo-migration`). The kit's skill `matlab-ivsg-style` names this repo as the source of truth.
+The IVSG template for MATLAB code repos, used by hundreds of other repos. It sets how every repo's functions, test scripts, demo, data and install look, and its style. It is itself a small working repo: its demo runs with no libraries, and its functions pass their tests. New repos are copied from it; existing repos move to its newer versions (skill `repo-migration`). The kit's skill `matlab-ivsg-style` names this repo as the source of truth.
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (handoff and queue are printed at session start by the hook in `.claude/settings.json`).
@@ -31,7 +31,7 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
-- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_23, copied in by the installer on 2026-12-23). Never edited here; the installer also copies itself in at each install.
+- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_23c, copied in by the installer on 2026-12-24). Never edited here; the installer also copies itself in at each install.
 - `DemoScripts/`: demo scripts (`script_demo_Templates_<topic>.m`), run by the demo's menu; no test pairs. Purpose and rules: `Documents/Documentation_Templates_DemoScripts.md`.
 - `dependencies.json` (root): the repo's direct dependencies; `[]` here, so since bootstrap v1.6 nothing is installed and there is no `Utilities/` (the release check installs DebugTools on demand). A repo with libraries: `Documents/Documentation_Templates_Dependencies.md`.
 - `Functions/fcn_Templates_demoPanels.m`, `_demoMenu.m`, `_demoIcon.m`: the demo navigator, menu and icons (template v1.6); copied into other repos renamed `fcn_<Repo>_...`. Rules: `Documents/Documentation_Templates_DemoScripts.md`; one `Documentation_Templates_DemoExplanation_<topic>.md` per demo.
@@ -65,5 +65,6 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - Keep these headings in the main demo exactly: `%% IVSG BOOTSTRAP ... BEGIN`, `%% IVSG BOOTSTRAP ... END` and `%% Check if repo is ready for release`. DebugTools' release check finds by them the parts it leaves out when it looks for unlisted DebugTools calls (DebugTools_2026_12_23, W047).
 - `ExpectedRelease` is 2025b: on another MATLAB release the demo waits on `pause`; hidden runs use `pause('off')` (2026-12-06).
 - New `claude/` branches: as in skill `git-workflow` §3 step 1 (`git switch --no-track -c …`, KIT-D053). Found here first: without `--no-track` a Push from GitHub Desktop goes straight to `main` (2026-12-06 14:52, L004).
+- GitHub Desktop and Claude share this checkout, so the branch can change while Claude works. Right before every commit, run `git branch --show-current` on its own and commit only if it answers a `claude/` branch (2026-12-23, L012: a records commit landed on local `main`).
 - The session's permission mode can move to acceptEdits mid-session, so edits stop asking without notice (D003).
 - Times in messages, the git log and commit-file names: read the clock before writing them. Within 5 minutes of the true time is good enough and needs no slip report: the times are for ordering messages against other sessions' work and for pointing back to a message (L003). Off by more: correct it and say so.

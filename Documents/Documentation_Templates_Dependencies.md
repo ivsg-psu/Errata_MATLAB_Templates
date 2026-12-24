@@ -125,4 +125,4 @@ Claude's hidden tests, `claudeRun_testBootstrapV18` and, for item 3, `claudeRun_
 ## Sources
 
 - `script_demo_Templates.m`, IVSG BOOTSTRAP v1.8 block.
-- `Installer/fcn_DebugTools_autoInstallRepos.m` (copy from DebugTools_2026_12_23), its header.
+- `Installer/fcn_DebugTools_autoInstallRepos.m` (copy from DebugTools_2026_12_23c), its header.

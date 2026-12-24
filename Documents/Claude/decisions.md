@@ -205,3 +205,8 @@ Q078: "A: Replace, else list": a repo whose own code calls DebugTools first repl
 Why, in Sean's words: "Our goal: use DebugTools when needed, but no more. A serious issue with including dependencies is that it makes it difficult to use AI agents by uploading a folder. This is typical behavior for students who are license-limited and thus cannot access, for example, Claude Code. Several students already asked if they could have dependency-free versions of codes. But if Templates is using DebugTools, then yes, we should add it as a dependency."
 Checked by Claude: nothing in Templates' `Functions/` or `DemoScripts/` calls DebugTools; the main demo uses it only when it is there, or installs it for the release check.
 Affects: W039, W047, W048; `Documents/Documentation_Templates_Dependencies.md` sections 1, 4 and 5; README "Dependencies" and "Updating an existing repo".
+
+## D037 · 2026-12-24 02:20 ET · Sean Brennan
+Q080: "Release now": the color bar fixes in the demo navigator go out as Templates_2026_12_24 (template v1.9), without waiting for other changes. ← Q080
+Why: any repo that copies the current navigator gets the fault; PlotRoad asked for it in a release.
+Affects: W051; README "Release notes"; the receipt to PlotRoad.

@@ -1,5 +1,5 @@
-# Work queue: Templates   (updated 2026-12-23)
-Next IDs: Q079 · S001 · W051 · D037 · T006 · B002 · L012 · R001
+# Work queue: Templates   (updated 2026-12-24)
+Next IDs: Q081 · S001 · W052 · D038 · T006 · B002 · L013 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,30 +12,30 @@ Next IDs: Q079 · S001 · W051 · D037 · T006 · B002 · L012 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-23 04:34*
+*As of: 2026-12-24 02:22*
 
-### #1 Template v1.8 is released (DebugTools named once, and the rule for listing it)
-*Sean 2026-12-23 04:24: "GO W048". Built and tested on `claude/2026-12-22-records`, with W050 and the DebugTools rule (D036).*
-- **Status:** Sean light
-- **Goal:** a working template to copy (G1)
-- **What:** bootstrap v1.8 names a listed DebugTools once; its comment follows D036; release Templates_2026_12_23.
-- **Why:** `main` still says never to list DebugTools, while the kit's skills and DebugTools already follow D036.
-- **How:** tests, all passed 04:34: `claudeRun_testBootstrapV18` (6 lists, no network), `claudeRun_testBootstrapV18network` (first install in an empty copy), `claudeRun_testDemoScriptsTemplates` (Code Analyzer 0 messages on 16 files), `claudeRun_releaseCheckTemplates`.
-- **Then:** Claude checks the release and closes the card.
+### #1 A demo's plot keeps its size when it has a color bar, in a Templates release
+*PlotRoad found that the demo navigator made the plot narrower at every step that has a color bar. Claude reproduced it, fixed it, and fixed a second fault found on the way: after the figure is resized, the color bar's label was cut off. Both are tested and on the branch; the release is left.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** Release the fixed `Functions/fcn_Templates_demoPanels.m` and its test (case 90005).
+- **Why:** Any repo whose demos show a color bar loses its plot after a few steps; PlotRoad asked for the fix in a release.
+- **How:** Each step starts from the plot box the layout keeps, never from the axes as the last step left them. A resize with a color bar shown draws the step again.
+- **Then:** Claude adds Done and the release name to PlotRoad's receipt.
 - **Next by:** Sean
-- **Next:** Sean merges MRG004, then publishes the release.
-- **Sean's part:** Sean light: one merge, one release.
-- **Duration:** Sean 5 min
+- **Next:** Merge the branch `claude/2026-12-23-records` (MRG005), then publish the release Templates_2026_12_24; its notes are ready and the release check passed (02:22).
+- **Sean's part:** Light: one merge and one release on GitHub
+- **Duration:** Claude 5 min, Sean 5 min
 - **Can start:** now
-- **Waits on:** Sean's merge and release
-- **As of:** 2026-12-23 04:34
-- **ID:** W048
+- **As of:** 2026-12-24 02:22
+- **ID:** W051
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - (none open)
+- (Q080 answered 2026-12-24 02:20, "Release now": D037.)
 - (Q077 was unclear and was replaced by Q078, answered 2026-12-23 1:30 AM: D036.)
 - (Q067, Q072-Q076 answered 2026-12-22 between 9:41 and 9:42 AM: D035.)
 - (Q069-Q071 answered 2026-12-22 between 9:35 and 9:37 AM: D034.)
@@ -70,14 +70,16 @@ Next IDs: Q079 · S001 · W051 · D037 · T006 · B002 · L012 · R001
 - L009 (Sean Brennan, 2026-12-16 01:46) "For next rounds, please re-show the button profiles (fast) before updating the demo (slow), until button profiles are final. The button profiles need edits, not the demos." Then (02:10) the same for the main menu: "Let's do mock-ups of this also, to lock in styling before actual use." → proposed layer: skill (`matlab-ivsg-style` or a GUI-design note): for any user-facing layout, show a mockup and get it approved before changing code or rerunning slow demos. Applied here from 01:46 (mockups L1-L3, M1-M2).
 - L010 (Sean Brennan, 2026-12-16 03:46) "It's unclear what function Sean is supposed to call to check at this point." and "Mentioning the specific subfunction in the chat was confusing." Said after Claude's 3:43 AM report named the helper fcn_Templates_demoIcon among the changes, and Sean tried running it. → proposed layer: global ("Questions from Claude" / T-steps): a request to check something gives the one command to run and what to look at; helper functions are not named in a check request unless the user is to run them. Applied here from 03:46.
 - L011 (Sean Brennan, 2026-12-16 04:31) "Please use MATLAB for time test, it's fine" and (04:32) "Use of MATLAB avoids permission requests". Said after the PowerShell clock command (`Get-Date`, pre-approved by the kit) began asking for permission in this session. → proposed layer: global ("Time"): where the MATLAB MCP tool is available, read the clock with `fprintf('%s\n', char(datetime('now','Format','yyyy_MM_dd_HHmm  h:mm a')));` in the shared MATLAB (creates no variable); PowerShell `Get-Date` stays the fallback. Applied here from 04:32.
+- L012 (Claude, 2026-12-23 04:49): GitHub Desktop and Claude share one checkout. Sean switched to `main` to pull while Claude was editing records, so Claude's next commit (530e2b6) landed on local `main`. Not pushed; moved to `claude/2026-12-23-records` and `main` set back to `origin/main` with Sean's OK (Q079 A). Rule: run `git branch --show-current` on its own right before every commit, wait for its answer, and commit only on a `claude/` branch. → proposed layer: skill (`git-workflow` §2) or a kit hook that refuses a commit on `main`. Applied here now: `CLAUDE.md`, Gotchas.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
 ## Item notes
-- W033 (Blocked, on the kit) Waiting on _Kit: REQ_Templates_W033 (sent 2026-12-14 1:18 PM): skills `matlab-ivsg-style` and `repo-migration` should describe template v1.5 — done when: the kit's receipt says Done and its Check line is found in the installed skills.
+- (none open; W033's old note removed 2026-12-23: it was done 2026-12-16, see Done.)
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
-- 2026-12-23 B001, W050 (Sean 03:43: "Fix it"): test case 90004 (`script_test_fcn_Templates_demoPanels.m`) could fail with nothing wrong: it only timed steps, and a step takes up to twice as long for a while at about steps 120-240 (600 steps timed: 52 ms at first, 47 ms at the end; cause of the rise unknown). A longer timed run was tried first and dropped: it caught the old toolbar fault only narrowly (2.3 times, limit 2). Now it counts the figure's objects: equal after steps 5 and 40 (129), against 263 and 1011 with the old fault put back in a temporary copy; a wide time limit (4 times) stays as a backstop. Tests: `claudeRun_checkCase90004` ALL CHECKS PASSED; `claudeRun_testDemoPanelsTemplates` ALL TESTS PASSED, Code Analyzer 0 messages. Goes out with the next release (its line in the demo's history and README release notes is written then).
+- 2026-12-23 W048 (Sean 04:24: "GO W048"): release Templates_2026_12_23 (template v1.8, bootstrap v1.8: a listed DebugTools is named once), with W050 and the DebugTools rule (D036). Merged by Sean as d4ae2c2 (PR #20, MRG004) and published 04:48; GitHub shows it as the latest full release, and its content equals the tested commit dd731ce. Tests, all passed 04:34: `claudeRun_testBootstrapV18`, `claudeRun_testBootstrapV18network`, `claudeRun_testDemoScriptsTemplates`, `claudeRun_releaseCheckTemplates`.
+- 2026-12-23 B001, W050 (Sean 03:43: "Fix it"): test case 90004 (`script_test_fcn_Templates_demoPanels.m`) could fail with nothing wrong: it only timed steps, and a step takes up to twice as long for a while at about steps 120-240 (600 steps timed: 52 ms at first, 47 ms at the end; cause of the rise unknown). A longer timed run was tried first and dropped: it caught the old toolbar fault only narrowly (2.3 times, limit 2). Now it counts the figure's objects: equal after steps 5 and 40 (129), against 263 and 1011 with the old fault put back in a temporary copy; a wide time limit (4 times) stays as a backstop. Tests: `claudeRun_checkCase90004` ALL CHECKS PASSED; `claudeRun_testDemoPanelsTemplates` ALL TESTS PASSED, Code Analyzer 0 messages. Released in Templates_2026_12_23.
 - 2026-12-23 W039, W047: DebugTools' receipts say Done, release DebugTools_2026_12_23; its release notes on GitHub say the release check warns when a repo calls DebugTools without listing it. Templates' own release check ran with that release 03:18 (`claudeRun_releaseCheckTemplates`): every check PASSED, no warnings, all 4 test scripts passed; the installer updated itself to DebugTools_2026_12_23. Its headings rule is in `CLAUDE.md`, Gotchas.
 - 2026-12-23 W049: the kit's receipt says Done (Kit commit 6f63228); the new rule read in the installed skills 03:14 (`matlab-ivsg-style/reference.md` §1 and §4, `repo-migration/SKILL.md` line 31 and `reference.md` §2).
 - 2026-12-23 W037: DebugTools' receipt says Done, release DebugTools_2026_12_22. Templates owns the navigator; `fcn_DebugTools_checkInputsToFunctions` keeps working, marked "NOT FOR NEW CODE" (line found in the released file on GitHub, 01:24). DebugTools knows of no change needed for ending the hand-out of template pieces.

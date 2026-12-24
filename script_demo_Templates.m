@@ -9,7 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.9 (2026-12-23)
-% IVSG template release: v1.8 (2026-12-23)
+% IVSG template release: v1.9 (2026-12-24)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -68,6 +68,10 @@
 % - Template v1.8 (bootstrap v1.8, main demo v1.9): when a repo lists
 %   % DebugTools; see README.md, "Release notes", release
 %   % Templates_2026_12_23
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.9: color bars in demos (fcn_Templates_demoPanels); see
+%   % README.md, "Release notes", release Templates_2026_12_24
 
 % TO-DO:
 %
