@@ -68,6 +68,12 @@
 % - Template v1.8 (bootstrap v1.8, main demo v1.9): when a repo lists
 %   % DebugTools; see README.md, "Release notes", release
 %   % Templates_2026_12_23
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% (Not released yet)
+% - In fcn_Templates_demoPanels, a color bar no longer makes a demo's plot
+%   % narrower at every step, and its label is no longer cut off after the
+%   % figure is resized (PlotRoad's request W040; Templates W051)
 
 % TO-DO:
 %
