@@ -108,7 +108,7 @@ The following are the top level directories within the repository:
  <li>/DemoScripts folder: Demo scripts, named script_demo_&lt;Repo&gt;_&lt;topic&gt;, that show the functions at work, each as panels a reader can step through; the demo script's menu runs them. They are not functions and have no test scripts; each has an explanation file, Documents/Documentation_&lt;Repo&gt;_DemoExplanation_&lt;topic&gt;.md. Purpose and rules: Documents/Documentation_Templates_DemoScripts.md.</li>
  <li>/Data folder: Small data files used by the library, with README_DATA.md describing them. Large data does not go here (see /LargeData).</li>
  <li>/Documents folder: Descriptions of the functionality and usage of the functions and scripts in the repository.</li>
- <li>/Functions folder: All functions of the library, each named fcn_&lt;Repo&gt;_&lt;verbNoun&gt; and each with a test script named script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.</li>
+ <li>/Functions folder: All functions of the library, each named fcn_&lt;Repo&gt;_&lt;verbNoun&gt; and each with a test script named script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;. A family of three or more related functions may instead start with the words they share, so that they stay together in a folder listing and in tab completion: fcn_&lt;Repo&gt;_&lt;familyStem&gt;&lt;Topic&gt; (for example fcn_Templates_demoPanels, fcn_Templates_demoMenu and fcn_Templates_demoIcon), with the test script named the same way.</li>
  <li>/Images folder: Long-term home of the images this README and the Markdown documents in /Documents use, each named after its use (for example DemoExplanation_findHalfway_lastPanel.png), never after a work item. Scratch and review pictures do not go here. Rules: Images/README_IMAGES.md.</li>
  <li>/Installer folder: The installer function that the demo script uses to download and install the dependencies, when dependencies.json lists any. It is a verbatim copy of fcn_DebugTools_autoInstallRepos from DebugTools. This repo lists none, but keeps the folder so every repo made from it has the installer (see Documents/Documentation_Templates_Dependencies.md).</li>
  <li>/LargeData folder: Data files too large for GitHub. Not part of the repo (it is in .gitignore); it is backed up internally.</li>
@@ -177,6 +177,7 @@ A file is current when its version matches the one listed for the repo's release
 * **From template v1.6 to v1.7:** copy the bootstrap block, and the line `repoSettings.StartFolder = pwd;` just before `cd(filepath);` near the top of the demo script; copy the newer fcn_Templates_demoPanels.m and fcn_Templates_demoMenu.m with their test scripts, renamed as before; label each demo's narration by panel number ("Panel 1 (goal):", "Panel 3:"); take out any code that puts the plot's look back at the start of a step, since each step now starts clean.
 * **From template v1.7 to v1.8:** copy the bootstrap block, and Installer/fcn_DebugTools_autoInstallRepos.m with it; search the repo's functions, tests and demos for `fcn_DebugTools_` calls, replace them with MATLAB's own functions where practical, and list DebugTools in dependencies.json if any stay; if the repo has a copy of the demoPanels test script that holds case 90004, copy the newer one.
 * **From template v1.8 to v1.9:** copy the newer fcn_Templates_demoPanels.m with its test script, renamed as before. The bootstrap block has not changed.
+* **From template v1.9 to v1.10:** copy the newer fcn_Templates_demoPanels.m with its test script, renamed as before. The bootstrap block has not changed, and no function needs a new name.
 
 <a href="#errata_matlab_templates">Back to top</a>
 
@@ -285,6 +286,26 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+### Templates_2026_12_24b: Template v1.10
+
+Fewer false test failures, and room for a plot's own title. A small release for the demo navigator, fcn_Templates_demoPanels, and its test script. From requests by AStar, Greedy, Dijkstra and VDClass.
+
+* **The timing test passes on a slow or busy computer.** Case 20017 failed now and then with nothing wrong, when the computer drew slowly. It now plays the steps again, more slowly, before it reports a failure.
+* **The clean-plot test no longer depends on the computer's screen.** Case 20018 could fail when it was run alone, because MATLAB's default figure was short. It now sets its own figure size.
+* **A plot's own title has room in short figures.** In a figure less than 720 pixels tall, the title could touch the text above the plot. The plot now ends slightly lower there. In a very short figure (about 420 pixels), four lines of text above the plot can still touch the title. Demos at the usual size look the same.
+* **Names for families of functions.** Three or more related functions may start with the words they share, such as fcn_Templates_demoPanels and fcn_Templates_demoMenu, instead of a verb. See <a href="#directories">Directories</a>, /Functions folder.
+
+**How to update a repo to v1.10:** see <a href="#updating-an-existing-repo">Updating an existing repo</a>, "From template v1.9 to v1.10".
+
+**What may break:** nothing known. In a figure less than 720 pixels tall, a demo's plot is slightly shorter than before.
+
+File versions in release v1.10: as listed under v1.9 and older. The bootstrap block and every version line are unchanged; these files changed (see their revision histories, 2026_12_24):
+
+| File | Version line |
+|---|---|
+| fcn_&lt;Repo&gt;_demoPanels.m | function v1.2 (unchanged kind) |
+| script_test_fcn_&lt;Repo&gt;_demoPanels.m | test script v1.2 (unchanged kind) |
 
 ### Templates_2026_12_24: Template v1.9
 
