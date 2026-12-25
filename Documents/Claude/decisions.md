@@ -215,3 +215,9 @@ Affects: W051; README "Release notes"; the receipt to PlotRoad.
 Q081: "A: Yes, for families": a family of related functions may use `fcn_<Repo>_<familyStem><Topic>`, with its test scripts named the same way; all other functions stay `fcn_<Repo>_<verbNoun>`. A family is three or more functions (Claude's limit, stated with the option, so that the rule can be checked). ← Q081, VDClass's request W060
 Why: names that share a stem stay together in a folder listing and in tab completion; Templates' own demoPanels, demoMenu and demoIcon already do this.
 Affects: W052, W053; README "/Functions folder"; the kit's skill `matlab-ivsg-style` MUST 1.
+
+## D039 · 2026-12-24 (answered between 3:16 PM and 7:11 PM ET) · Sean Brennan
+1. Q082: "A: With next code change": the repaired demo-player tests (cases 20017, 20018) and the README naming rule wait for the next code change; no merge or release now. ← Q082, requests AStar W015, Greedy W007, Dijkstra W008
+2. Q083: "A: Yes, add room": in a figure shorter than 720 pixels, the demo player keeps the same room in pixels for a plot's own title as at 720; the usual size does not change. ← Q083
+Claude's reading: the small layout change of Q083 does not itself count as that "next code change", since Sean chose both answers together.
+Affects: W052, W054, W055; `Functions/fcn_Templates_demoPanels.m` and its test script.

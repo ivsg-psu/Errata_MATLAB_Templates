@@ -345,6 +345,9 @@ function demoFigure = fcn_Templates_demoPanels(panels, options)
 %   % step left them (PlotRoad's request W040; Templates W051)
 % - Resizing the figure while a color bar is shown keeps room for the bar:
 %   % the step is drawn again (before, the bar's label was cut off)
+% - In a figure less than 720 pixels tall, the plot box ends a little lower,
+%   % so a step's own title no longer reaches into the narration (Dijkstra's
+%   % request W008; Templates W055, Sean's Q083 A)
 
 % TO-DO:
 %
@@ -857,7 +860,11 @@ set(findobj(demoFigure, 'Tag', 'demoPanels_close'), 'Position', [figureWidth-56 
 % centered rows (fcn_INTERNAL_placeLegend), then the strip.
 legendBandHeight = 48;
 axesBottom = (stripHeight + 2 + legendBandHeight + 46)/figureHeight;
-axesTop = 0.77; % the narration ends at 0.80: room for a step's own title
+% Above the box: the narration ends at 0.80, and a step's own title needs
+% about 20 pixels under it. In a figure 720 pixels tall or more, 0.77
+% leaves that; in a shorter one the box ends lower, to keep the same 21.6
+% pixels (0.03 of 720)
+axesTop = min(0.77, 0.80 - 21.6/figureHeight);
 if ~isempty(state) && axesBottom < axesTop - 0.05
     plotBox = [0.10 axesBottom 0.80 axesTop-axesBottom];
     setappdata(demoFigure, 'demoPanelsPlotBox', plotBox); % each step starts from it (fcn_INTERNAL_render)

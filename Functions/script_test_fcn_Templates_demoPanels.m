@@ -65,8 +65,8 @@
 %   % longer steps before saying a step had too few frames (AStar's request
 %   % W015, Greedy's request W007; Templates W054)
 % - TEST 20018: uses a demo's own figure size, not this computer's default,
-%   % which may be too short for the title check (Dijkstra's request W008;
-%   % Templates W055)
+%   % which may be too short for the title check, and checks the title's
+%   % room in shorter figures too (Dijkstra's request W008; Templates W055)
 
 % TO-DO:
 %
@@ -803,14 +803,7 @@ mainAxes = getappdata(demoFigure, 'demoPanelsState').Axes;
 plotBox = get(mainAxes, 'InnerPosition');
 assert(strcmp(get(get(mainAxes,'Title'),'String'), 'A title of its own'), 'the step''s own title was erased');
 % The title sits below the narration's box
-drawnow;
-titleHandle = get(mainAxes, 'Title');
-set(titleHandle, 'Units', 'pixels');
-axesPixels = getpixelposition(mainAxes);
-titleTop = axesPixels(2) + titleHandle.Extent(2) + titleHandle.Extent(4);
-narrationPosition = get(findall(demoFigure,'Tag','demoPanels_narration'), 'Position');
-figurePixels = getpixelposition(demoFigure);
-assert(titleTop <= narrationPosition(2)*figurePixels(4) + 2, 'the title reaches into the narration');
+assert(fcn_INTERNAL_titleRoom(demoFigure) >= -2, 'the title reaches into the narration');
 % The next panel: none of it is left, and the plot box has not moved
 fcn_INTERNAL_press(demoFigure, 'demoPanels_nextPanel');
 assert(strcmp(get(mainAxes,'YScale'),'linear') && strcmp(get(mainAxes,'YDir'),'normal'));
@@ -822,6 +815,17 @@ assert(max(abs(get(mainAxes,'InnerPosition') - plotBox)) < 1E-9, 'the plot box m
 % Make sure plot opened up
 assert(~isempty(findobj(demoFigure,'Type','axes')));
 close(demoFigure);
+
+% In figures shorter than a demo's own, the title has room too
+for figureHeight = [600 500 423]
+    demoFigure = figure(figNum);
+    set(demoFigure, 'Position', [100 100 703 figureHeight]);
+    fcn_Templates_demoPanels(panels, AutoPlay=false, WaitAtEnd=false, FigNum=figNum);
+    titleRoom = fcn_INTERNAL_titleRoom(demoFigure);
+    fprintf(1,'   figure %.0f pixels tall: %.1f pixels between the title and the narration\n', demoFigure.Position(4), titleRoom);
+    assert(titleRoom >= 0, 'the title reaches into the narration in a short figure');
+    close(demoFigure);
+end
 
 %% TEST case: A legend with four rows stays clear of the x label
 figNum = 20019;
@@ -1396,6 +1400,21 @@ xlabel(axesHandle, 'an x label');
 title(axesHandle, 'A title of its own');
 stepLines = {};
 end % Ends fcn_INTERNAL_drawChangedLook
+
+%% fcn_INTERNAL_titleRoom
+function titleRoom = fcn_INTERNAL_titleRoom(demoFigure)
+% The pixels between the top of the plot's own title and the bottom of the
+% narration's box; negative if the title reaches into the box
+drawnow;
+mainAxes = getappdata(demoFigure, 'demoPanelsState').Axes;
+titleHandle = get(mainAxes, 'Title');
+set(titleHandle, 'Units', 'pixels');
+axesPixels = getpixelposition(mainAxes);
+titleTop = axesPixels(2) + titleHandle.Extent(2) + titleHandle.Extent(4);
+narrationPosition = get(findall(demoFigure,'Tag','demoPanels_narration'), 'Position');
+figurePixels = getpixelposition(demoFigure);
+titleRoom = narrationPosition(2)*figurePixels(4) - titleTop;
+end % Ends fcn_INTERNAL_titleRoom
 
 %% fcn_INTERNAL_drawManyEntries
 function stepLines = fcn_INTERNAL_drawManyEntries(axesHandle)
