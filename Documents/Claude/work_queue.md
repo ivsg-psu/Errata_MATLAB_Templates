@@ -12,26 +12,9 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 21:16*
+*As of: 2026-12-24 21:35*
 
-### #1 The naming rule for function families goes out in a Templates release
-*VDClass asked that families of functions may have names that start with their topic, not a verb. Sean said yes, for families (2026-12-24). The README wording is changed on the branch `claude/2026-12-24-records`; only the release is left.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** Release the new wording in the README ("/Functions folder"): three or more related functions may use `fcn_<Repo>_<familyStem><Topic>`.
-- **Why:** Names that share a stem stay together in a folder listing and in tab completion; VDClass's families broke the old wording.
-- **How:** It goes along with the next code change; wording alone is not worth a merge or a release (Sean's rule of 2026-12-11).
-- **Then:** Claude names it in that release's notes and adds Done to VDClass's receipt.
-- **Next by:** Sean
-- **Next:** Merge MRG006 and publish Templates_2026_12_24b (D040).
-- **Sean's part:** Light: one merge and one release, shared by W052, W054 and W055
-- **Duration:** Claude 5 min, Sean 5 min for all three
-- **Can start:** now
-- **Waits on:** Sean's merge and release
-- **As of:** 2026-12-24 21:16
-- **ID:** W052
-
-### #2 The kit's style skill allows the same family names
+### #1 The kit's style skill allows the same family names
 *The kit's skill for MATLAB style repeats the naming rule, with verb-first names only. Claude asked the kit to change it.*
 - **Status:** Blocked
 - **Goal:** G1
@@ -48,41 +31,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **As of:** 2026-12-24 15:16
 - **ID:** W053
 
-### #3 The demo player's timing test passes on a busy computer, in a Templates release
-*AStar and Greedy reported that test case 20017 fails now and then with nothing wrong. Claude reproduced it and repaired the test on the branch `claude/2026-12-24-records`; only the release is left.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** Release the repaired case 20017 in `Functions/script_test_fcn_Templates_demoPanels.m`: if a step gets fewer than 3 frames, the steps are made twice as long and played again, from 0.3 s up to 4.8 s.
-- **Why:** The old case failed when the computer drew slowly, which can stop another repo's release check.
-- **How:** Tested 2026-12-24 (`claudeRun_checkCases20017and20018`): a run with [0 3 2 1] frames, which failed before, now passes at 0.6 s; two faults put into a copy of the player (no frames, one frame per step) still fail it.
-- **Then:** Claude adds Done to the receipts of AStar (W015), Greedy (W007) and Dijkstra (W014, the same fault, taken 21:05).
-- **Next by:** Sean
-- **Next:** Merge MRG006 and publish Templates_2026_12_24b (D040).
-- **Sean's part:** Light: one merge and one release, shared by W052, W054 and W055
-- **Duration:** Claude 5 min, Sean 5 min for all three
-- **Can start:** now
-- **Waits on:** Sean's merge and release
-- **As of:** 2026-12-24 21:16
-- **ID:** W054
-
-### #4 A plot's own title has room in short figures too, in a Templates release
-*Dijkstra reported that test case 20018 fails when run alone. The cause was a short default figure (703 x 423 pixels): a plot's own title then reached about 5 pixels into the text above it. The test and the player are both repaired on the branch; only the release is left.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** Release the repaired case 20018, which now opens its figure at a demo's own size (760 x 720) and also checks three shorter ones, and the player's new layout: in a figure under 720 pixels tall the plot ends a little lower, which keeps 21.6 pixels for the title.
-- **Why:** The case passed or failed by the computer's default figure size, which differed between two runs on the same day.
-- **How:** Tested 2026-12-24: at a 703 x 423 default the old case fails and the new one passes. Between title and text in figures 423 to 600 pixels tall: 2.6 to 4.8 pixels of overlap before, 1.4 to 4.3 pixels of room now (`claudeRun_checkTitleRoom`); the layout at 760 x 720 is unchanged. Those distances are to the text's box, not to the text: pictures (21:14) show that in a 423-pixel figure four lines of text run out of their box and still touch the title; at 600 pixels four lines are clear. The release notes say so. On screen: T006.
-- **Then:** Claude adds Done to Dijkstra's receipt (W008).
-- **Next by:** Sean
-- **Next:** Merge MRG006 and publish Templates_2026_12_24b (D040).
-- **Sean's part:** Light: one merge and one release, shared by W052, W054 and W055
-- **Duration:** Claude 5 min, Sean 5 min for all three
-- **Can start:** now
-- **Waits on:** Sean's merge and release
-- **As of:** 2026-12-24 21:16
-- **ID:** W055
-
-### #5 DebugTools' release check says plainly when a test failed
+### #2 DebugTools' release check says plainly when a test failed
 *Dijkstra noticed that the release check prints no count of failures. Claude confirmed it with a test made to fail: the check still ended with "Done testing the repo for release!" and no error.*
 - **Status:** Blocked
 - **Goal:** G1
@@ -99,7 +48,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **As of:** 2026-12-24 21:16
 - **ID:** W056
 
-### #6 The kit decides on a hook that refuses commits on main
+### #3 The kit decides on a hook that refuses commits on main
 *Claude once committed on local `main` because GitHub Desktop had switched the branch (L012). Sean asked for the idea to be sent to the kit (D040).*
 - **Status:** Blocked
 - **Goal:** G1
@@ -116,24 +65,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **As of:** 2026-12-24 21:16
 - **ID:** W057
 
-### #7 The title and the color bar look right on screen
-*Both were tested in hidden runs only. Dragging a window's edge by hand cannot be done there.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Sean runs one script, T006, and drags the window while it plays.
-- **Why:** Hidden runs show positions, not how it looks and feels.
-- **How:** Hidden pictures at 423, 600 and 720 pixels looked at first (21:14): the color bar and its label stay in view after a widening.
-- **Then:** Claude closes the card, or repairs what Sean sees.
-- **Next by:** Sean
-- **Next:** Run T006.
-- **Sean's part:** Light: 2 min
-- **Duration:** Claude 0 min, Sean 2 min
-- **Can start:** now
-- **Waits on:** T006
-- **As of:** 2026-12-24 21:16
-- **ID:** W058
-
-### #8 The cloud-folder warning shows in a real OneDrive folder
+### #4 The cloud-folder warning shows in a real OneDrive folder
 *The demo warns when a repo sits in a synced folder. It was tested with made-up folder names, and on 2026-12-24 with this computer's real OneDrive folder name; never by running a repo there.*
 - **Status:** Waiting
 - **Goal:** G1
@@ -170,7 +102,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- **T006** (W058) Does it look right? In MATLAB: `run('C:\Users\snb10\Desktop\Claude\Project_Templates\scratch\showTitleAndColorBar_T006.m')`. Panel 1: is the plot's own title clear of the text above it? Panel 2 plays for 40 s: drag the window's edges; do the color bar and its label stay in view, and does it feel smooth?
+- (T006 passed 2026-12-24 21:35, Sean: "TOO6 - pass": the plot's own title, and a color bar while the window is dragged, on screen.)
 - **T007** (W061) Is the OneDrive warning clear to a student? Clone `https://github.com/ivsg-psu/Errata_MATLAB_Templates` into `C:\Users\snb10\OneDrive\Templates_OneDriveTest` (never move a working repo there), run its `script_demo_Templates.m`, and read the warning that names OneDrive. Then close the menu and delete that folder.
 - (T005 passed 2026-12-22 10:40, the v1.7 navigator and menu, on screen: results in the DemoScripts design file's Change log.)
 - (T004 passed 2026-12-16 13:05, Sean: "T004 passes": demo 7, the continuous animation and its marks, on screen.)
@@ -202,6 +134,11 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-24 W052, W054, W055, W058 (D040, Sean 20:59: "Let's merge to close out nearly all cards now"): release Templates_2026_12_24b (template v1.10). Merged by Sean as 84d862d (PR #22, MRG006) and published 21:33; GitHub shows it as the latest full release, and its content equals the pushed commit 837ddaf. Tests, hidden: `claudeRun_releaseCheckTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoScriptsTemplates` passed about 21:04; only a README sentence and records changed after them.
+  - W052: README, names for families of three or more functions. Receipt Done to VDClass (W060).
+  - W054: case 20017 plays again with longer steps (0.3 s up to 4.8 s) before it fails; two faults put in on purpose are still caught (`claudeRun_checkCases20017and20018`). Receipts Done to AStar (W015), Greedy (W007), Dijkstra (W014).
+  - W055: case 20018 sets its own figure size; the player keeps room for a plot's own title in figures under 720 pixels tall (`claudeRun_checkTitleRoom`). Known limit, in the release notes: at about 420 pixels, four lines of text still touch the title. Receipt Done to Dijkstra (W008).
+  - W058: T006 passed on screen 21:35 (title room, and the W051 color bar while dragging).
 - 2026-12-24 W060 (why demo steps get slower for a while): it is most likely the computer, not the player. Four hidden runs, each with two or three animations of 320 steps, usually 21 to 27 ms a step: no spell at steps 120-240 every time; slow spells (up to about 1.7 times over 20 steps) came at different steps in each run, also with a view that stands still, and mostly while a plain calculation without graphics slowed too (up to 1.5 times). What slows the processor is not known, and the full doubling of 2026-12-23 was not seen again. `claudeRun_probeSlowStepsW060`, `claudeRun_probeSlowSteps2W060`. No change to the player.
 - 2026-12-24 W059 (why the default figure size differs between hidden runs): MATLAB takes it from the screen. On this 3440 x 1440 screen it is 1394 x 840, the same in 3 runs, with and without `-noFigureWindows`. Dijkstra's 703 x 423 (request of 03:24 AM) is very nearly half in both directions, so MATLAB then most likely saw a screen of half the size (display scaling of 200%, or another display). Not proven: that state was not seen again. `claudeRun_probeFigureSizeW059` shows it if it comes back. The tests no longer depend on it.
 - 2026-12-24 W051 (PlotRoad's request W040; D037, Sean 02:20: "Release now"): release Templates_2026_12_24 (template v1.9): a color bar no longer makes a demo's plot narrower at every step, and its label is no longer cut off after a resize (the second fault found here). Merged by Sean as 35f4d87 (PR #21, MRG005) and published 02:26; GitHub shows it as the latest full release, and its content equals the tested commit 4bc2d59. Tests: case 90005 failed before each fix and passes after; `claudeRun_testDemoPanelsTemplates`, `claudeRun_testPanelDemosTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoScriptsTemplates`, `claudeRun_releaseCheckTemplates` passed. Not checked on screen. Receipt to PlotRoad: Done.
