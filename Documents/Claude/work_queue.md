@@ -23,7 +23,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **How:** A scratch copy with the count is tested on the failing case (`claudeRun_failingReleaseCheckW056`). Templates' release check of 2026-12-24 21:04 was read line by line: no failure in it.
 - **Then:** Claude runs Templates' release check with the new DebugTools release and closes this card.
 - **Next by:** DebugTools
-- **Next:** Answer the request.
+- **Next:** Release the count (taken as DebugTools' W076, 2026-12-24 23:00).
 - **Sean's part:** Unattended: none here
 - **Duration:** Claude 5 min, Sean 0 min
 - **Can start:** when DebugTools' receipt says Done
