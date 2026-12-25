@@ -12,26 +12,9 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 21:43*
+*As of: 2026-12-24 22:54*
 
-### #1 The kit's style skill allows the same family names
-*The kit's skill for MATLAB style repeats the naming rule, with verb-first names only. Claude asked the kit to change it.*
-- **Status:** Blocked
-- **Goal:** G1
-- **What:** Waiting on _Kit: REQ_Templates_W053, new wording in the skill `matlab-ivsg-style`, MUST 1.
-- **Why:** Until then, Claude's sessions in other repos would report family names as errors.
-- **How:** Request in the kit's mailbox, with proposed words.
-- **Then:** Claude checks the installed skill and closes this card.
-- **Next by:** Kit
-- **Next:** Change the skill (taken as the kit's W114, 2026-12-24 14:52).
-- **Sean's part:** Unattended: none here
-- **Duration:** Claude 2 min, Sean 0 min
-- **Can start:** when the kit's receipt says Done
-- **Waits on:** Done on the kit's receipt
-- **As of:** 2026-12-24 15:16
-- **ID:** W053
-
-### #2 DebugTools' release check says plainly when a test failed
+### #1 DebugTools' release check says plainly when a test failed
 *Dijkstra noticed that the release check prints no count of failures. Claude confirmed it with a test made to fail: the check still ended with "Done testing the repo for release!" and no error.*
 - **Status:** Blocked
 - **Goal:** G1
@@ -48,7 +31,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **As of:** 2026-12-24 21:16
 - **ID:** W056
 
-### #3 The kit decides on a hook that refuses commits on main
+### #2 The kit decides on a hook that refuses commits on main
 *Claude once committed on local `main` because GitHub Desktop had switched the branch (L012). Sean asked for the idea to be sent to the kit (D040).*
 - **Status:** Blocked
 - **Goal:** G1
@@ -57,12 +40,12 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **How:** Request in the kit's mailbox.
 - **Then:** Claude records the kit's answer and closes this card.
 - **Next by:** Kit
-- **Next:** Answer the request.
+- **Next:** See whether a present hook covers part of it, then build it or decline (taken as the kit's W116, 2026-12-24 22:46).
 - **Sean's part:** Unattended: none here
 - **Duration:** Claude 2 min, Sean 0 min
-- **Can start:** when the kit's receipt arrives
-- **Waits on:** the kit's receipt
-- **As of:** 2026-12-24 21:16
+- **Can start:** when the kit's receipt says Done or Declined
+- **Waits on:** Done or Declined on the kit's receipt
+- **As of:** 2026-12-24 22:54
 - **ID:** W057
 
 ## Waiting on the user
@@ -117,6 +100,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-24 W053: the kit's style skill allows names for families of three or more functions (its W114, Kit commit 53fe910); the new words read in the installed skill `matlab-ivsg-style`, MUST 1, 22:54.
 - 2026-12-24 W061: the cloud-folder warning (bootstrap v1.7) shows in a real OneDrive folder and reads well: T007 passed 21:43, Sean: "good warning". Not tested: a Mac, and the other cloud services in their real folders.
 - 2026-12-24 W052, W054, W055, W058 (D040, Sean 20:59: "Let's merge to close out nearly all cards now"): release Templates_2026_12_24b (template v1.10). Merged by Sean as 84d862d (PR #22, MRG006) and published 21:33; GitHub shows it as the latest full release, and its content equals the pushed commit 837ddaf. Tests, hidden: `claudeRun_releaseCheckTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoScriptsTemplates` passed about 21:04; only a README sentence and records changed after them.
   - W052: README, names for families of three or more functions. Receipt Done to VDClass (W060).
