@@ -12,7 +12,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 21:35*
+*As of: 2026-12-24 21:43*
 
 ### #1 The kit's style skill allows the same family names
 *The kit's skill for MATLAB style repeats the naming rule, with verb-first names only. Claude asked the kit to change it.*
@@ -65,23 +65,6 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **As of:** 2026-12-24 21:16
 - **ID:** W057
 
-### #4 The cloud-folder warning shows in a real OneDrive folder
-*The demo warns when a repo sits in a synced folder. It was tested with made-up folder names, and on 2026-12-24 with this computer's real OneDrive folder name; never by running a repo there.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** T007: a throwaway clone in Sean's OneDrive, and the demo run there.
-- **Why:** It is the one part a hidden test has not shown. A Mac stays untested.
-- **How:** `claudeRun_checkT006AndOneDrive`: Windows names `C:\Users\snb10\OneDrive`, and a repo inside it is reported as OneDrive; this repo's own folder is not.
-- **Then:** Claude closes the card; Sean deletes the throwaway clone.
-- **Next by:** Sean
-- **Next:** Run T007.
-- **Sean's part:** Light: 3 min
-- **Duration:** Claude 0 min, Sean 3 min
-- **Can start:** now
-- **Waits on:** T007
-- **As of:** 2026-12-24 21:16
-- **ID:** W061
-
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
@@ -103,7 +86,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 ### Tests to run
 *T-step ranges and the design file they are in.*
 - (T006 passed 2026-12-24 21:35, Sean: "TOO6 - pass": the plot's own title, and a color bar while the window is dragged, on screen.)
-- **T007** (W061) Is the OneDrive warning clear to a student? Clone `https://github.com/ivsg-psu/Errata_MATLAB_Templates` into `C:\Users\snb10\OneDrive\Templates_OneDriveTest` (never move a working repo there), run its `script_demo_Templates.m`, and read the warning that names OneDrive. Then close the menu and delete that folder.
+- (T007 passed 2026-12-24 21:43, Sean: "T007 pass - good warning": the demo run from a throwaway clone in Sean's OneDrive.)
 - (T005 passed 2026-12-22 10:40, the v1.7 navigator and menu, on screen: results in the DemoScripts design file's Change log.)
 - (T004 passed 2026-12-16 13:05, Sean: "T004 passes": demo 7, the continuous animation and its marks, on screen.)
 - (T003 passed 2026-12-16 04:21 after its rounds of changes: Sean 04:00 "Demo menu overall ran well. That was only issue seen on that run"; 04:21, the strip with room above Play: "Much better." Results go to the DemoScripts design file's Change log.)
@@ -134,6 +117,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-24 W061: the cloud-folder warning (bootstrap v1.7) shows in a real OneDrive folder and reads well: T007 passed 21:43, Sean: "good warning". Not tested: a Mac, and the other cloud services in their real folders.
 - 2026-12-24 W052, W054, W055, W058 (D040, Sean 20:59: "Let's merge to close out nearly all cards now"): release Templates_2026_12_24b (template v1.10). Merged by Sean as 84d862d (PR #22, MRG006) and published 21:33; GitHub shows it as the latest full release, and its content equals the pushed commit 837ddaf. Tests, hidden: `claudeRun_releaseCheckTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoScriptsTemplates` passed about 21:04; only a README sentence and records changed after them.
   - W052: README, names for families of three or more functions. Receipt Done to VDClass (W060).
   - W054: case 20017 plays again with longer steps (0.3 s up to 4.8 s) before it fails; two faults put in on purpose are still caught (`claudeRun_checkCases20017and20018`). Receipts Done to AStar (W015), Greedy (W007), Dijkstra (W014).
