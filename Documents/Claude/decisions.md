@@ -221,3 +221,8 @@ Affects: W052, W053; README "/Functions folder"; the kit's skill `matlab-ivsg-st
 2. Q083: "A: Yes, add room": in a figure shorter than 720 pixels, the demo player keeps the same room in pixels for a plot's own title as at 720; the usual size does not change. ← Q083
 Claude's reading: the small layout change of Q083 does not itself count as that "next code change", since Sean chose both answers together.
 Affects: W052, W054, W055; `Functions/fcn_Templates_demoPanels.m` and its test script.
+
+## D040 · 2026-12-24 20:59 ET · Sean Brennan
+"Let's merge to close out nearly all cards now." Release W052, W054 and W055 now, as Templates_2026_12_24b (template v1.10). Supersedes D039 item 1 (wait for the next code change).
+In the same message: then check Dijkstra's remark on the release check (W056), look at the title room and color bars on screen (W058), investigate the figure size and the slower steps in hidden runs (W059, W060), send the kit the idea of a hook that refuses commits on `main` (W057), and test the cloud-folder warning with Sean's OneDrive "if the setup is clear" (W061).
+Affects: W052, W054, W055, W056-W061.
