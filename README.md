@@ -293,7 +293,7 @@ Fewer false test failures, and room for a plot's own title. A small release for 
 
 * **The timing test passes on a slow or busy computer.** Case 20017 failed now and then with nothing wrong, when the computer drew slowly. It now plays the steps again, more slowly, before it reports a failure.
 * **The clean-plot test no longer depends on the computer's screen.** Case 20018 could fail when it was run alone, because MATLAB's default figure was short. It now sets its own figure size.
-* **A plot's own title has room in short figures.** In a figure less than 720 pixels tall, the title could touch the text above the plot. The plot now ends slightly lower there. Demos at the usual size look the same.
+* **A plot's own title has room in short figures.** In a figure less than 720 pixels tall, the title could touch the text above the plot. The plot now ends slightly lower there. In a very short figure (about 420 pixels), four lines of text above the plot can still touch the title. Demos at the usual size look the same.
 * **Names for families of functions.** Three or more related functions may start with the words they share, such as fcn_Templates_demoPanels and fcn_Templates_demoMenu, instead of a verb. See <a href="#directories">Directories</a>, /Functions folder.
 
 **How to update a repo to v1.10:** see <a href="#updating-an-existing-repo">Updating an existing repo</a>, "From template v1.9 to v1.10".
