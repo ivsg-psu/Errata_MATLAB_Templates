@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-24)
-Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
+Next IDs: Q084 · S001 · W062 · D042 · T008 · B002 · L013 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,24 +12,9 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 23:48*
+*As of: 2026-12-25 00:15*
 
-### #1 The kit decides on a hook that refuses commits on main
-*Claude once committed on local `main` because GitHub Desktop had switched the branch (L012). Sean asked for the idea to be sent to the kit (D040).*
-- **Status:** Blocked
-- **Goal:** G1
-- **What:** Waiting on _Kit: REQ_Templates_W057.
-- **Why:** Today only a written rule prevents it.
-- **How:** Request in the kit's mailbox.
-- **Then:** Claude records the kit's answer and closes this card.
-- **Next by:** Kit
-- **Next:** See whether a present hook covers part of it, then build it or decline (taken as the kit's W116, 2026-12-24 22:46).
-- **Sean's part:** Unattended: none here
-- **Duration:** Claude 2 min, Sean 0 min
-- **Can start:** when the kit's receipt says Done or Declined
-- **Waits on:** Done or Declined on the kit's receipt
-- **As of:** 2026-12-24 22:54
-- **ID:** W057
+(no open cards)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
@@ -83,6 +68,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-25 W057 (D041): the idea of a hook that refuses commits on `main` is with the kit, taken as its W116, not built yet. Closed here on Sean's word: the kit's result changes nothing in Templates. Until the hook exists, the written rule stands (`CLAUDE.md`, Gotchas, L012).
 - 2026-12-24 W056: DebugTools' release check ends with a count of passed and failed test sections, names the failed ones, and returns the results (release DebugTools_2026_12_24, its W076). Checked here about 23:47: with a test made to fail it says so last (`claudeRun_failingReleaseCheckW056`); Templates' own check: 119 sections run, 119 passed (`claudeRun_releaseCheckTemplates`, which now also stops on a failure). The installer updated itself to this release.
 - 2026-12-24 W053: the kit's style skill allows names for families of three or more functions (its W114, Kit commit 53fe910); the new words read in the installed skill `matlab-ivsg-style`, MUST 1, 22:54.
 - 2026-12-24 W061: the cloud-folder warning (bootstrap v1.7) shows in a real OneDrive folder and reads well: T007 passed 21:43, Sean: "good warning". Not tested: a Mac, and the other cloud services in their real folders.

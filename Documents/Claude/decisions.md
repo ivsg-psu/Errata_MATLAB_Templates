@@ -226,3 +226,8 @@ Affects: W052, W054, W055; `Functions/fcn_Templates_demoPanels.m` and its test s
 "Let's merge to close out nearly all cards now." Release W052, W054 and W055 now, as Templates_2026_12_24b (template v1.10). Supersedes D039 item 1 (wait for the next code change).
 In the same message: then check Dijkstra's remark on the release check (W056), look at the title room and color bars on screen (W058), investigate the figure size and the slower steps in hidden runs (W059, W060), send the kit the idea of a hook that refuses commits on `main` (W057), and test the cloud-folder warning with Sean's OneDrive "if the setup is clear" (W061).
 Affects: W052, W054, W055, W056-W061.
+
+## D041 · 2026-12-25 00:15 ET · Sean Brennan
+"Let's mark W067 as done in Templates. There's nothing in that reply or in Kit's work that changes code or templates within Kit, so it's silly to leave that card open simply for a verification that, effectively, won't change anything in Templates." (Sean corrected the number right after: "W057".)
+Why: a card that only waits to verify another repo's work, with no effect on Templates, is not open work here.
+Affects: W057.
