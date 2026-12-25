@@ -12,26 +12,9 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-24 22:54*
+*As of: 2026-12-24 23:48*
 
-### #1 DebugTools' release check says plainly when a test failed
-*Dijkstra noticed that the release check prints no count of failures. Claude confirmed it with a test made to fail: the check still ended with "Done testing the repo for release!" and no error.*
-- **Status:** Blocked
-- **Goal:** G1
-- **What:** Waiting on DebugTools: REQ_Templates_W056, a count of passed and failed test sections at the end, with the failed names.
-- **Why:** Every repo's release check, Templates' own too, can hide a failure in a long printout.
-- **How:** A scratch copy with the count is tested on the failing case (`claudeRun_failingReleaseCheckW056`). Templates' release check of 2026-12-24 21:04 was read line by line: no failure in it.
-- **Then:** Claude runs Templates' release check with the new DebugTools release and closes this card.
-- **Next by:** DebugTools
-- **Next:** Release the count (taken as DebugTools' W076, 2026-12-24 23:00).
-- **Sean's part:** Unattended: none here
-- **Duration:** Claude 5 min, Sean 0 min
-- **Can start:** when DebugTools' receipt says Done
-- **Waits on:** DebugTools' receipt
-- **As of:** 2026-12-24 21:16
-- **ID:** W056
-
-### #2 The kit decides on a hook that refuses commits on main
+### #1 The kit decides on a hook that refuses commits on main
 *Claude once committed on local `main` because GitHub Desktop had switched the branch (L012). Sean asked for the idea to be sent to the kit (D040).*
 - **Status:** Blocked
 - **Goal:** G1
@@ -100,6 +83,7 @@ Next IDs: Q084 · S001 · W062 · D041 · T008 · B002 · L013 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-24 W056: DebugTools' release check ends with a count of passed and failed test sections, names the failed ones, and returns the results (release DebugTools_2026_12_24, its W076). Checked here about 23:47: with a test made to fail it says so last (`claudeRun_failingReleaseCheckW056`); Templates' own check: 119 sections run, 119 passed (`claudeRun_releaseCheckTemplates`, which now also stops on a failure). The installer updated itself to this release.
 - 2026-12-24 W053: the kit's style skill allows names for families of three or more functions (its W114, Kit commit 53fe910); the new words read in the installed skill `matlab-ivsg-style`, MUST 1, 22:54.
 - 2026-12-24 W061: the cloud-folder warning (bootstrap v1.7) shows in a real OneDrive folder and reads well: T007 passed 21:43, Sean: "good warning". Not tested: a Mac, and the other cloud services in their real folders.
 - 2026-12-24 W052, W054, W055, W058 (D040, Sean 20:59: "Let's merge to close out nearly all cards now"): release Templates_2026_12_24b (template v1.10). Merged by Sean as 84d862d (PR #22, MRG006) and published 21:33; GitHub shows it as the latest full release, and its content equals the pushed commit 837ddaf. Tests, hidden: `claudeRun_releaseCheckTemplates`, `claudeRun_testDemoMenuTemplates`, `claudeRun_testDemoScriptsTemplates` passed about 21:04; only a README sentence and records changed after them.
