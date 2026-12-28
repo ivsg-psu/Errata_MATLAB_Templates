@@ -231,3 +231,13 @@ Affects: W052, W054, W055, W056-W061.
 "Let's mark W067 as done in Templates. There's nothing in that reply or in Kit's work that changes code or templates within Kit, so it's silly to leave that card open simply for a verification that, effectively, won't change anything in Templates." (Sean corrected the number right after: "W057".)
 Why: a card that only waits to verify another repo's work, with no effect on Templates, is not open work here.
 Affects: W057.
+
+## D042 · 2026-12-28 08:04 ET · Sean Brennan
+"A: GPSClass's form": the template's form for class files starts from the one GPSClass released; Claude drafts an example class and its test script from it, and Sean reviews it point by point.  ← Q084
+Why: not stated by Sean. (The option's known weak point: the form is shaped by a single class.)
+Affects: W062.
+
+## D043 · 2026-12-28 08:04 ET · Sean Brennan
+"B: Solid lines only": no dotted and no dashed lines in demos; lines are told apart by color, width or marker.  ← Q085
+Why: not stated by Sean. It extends Sean's 2026-12-26 words, "Avoid dotted lines in demos" (request Kit W124).
+Affects: W064: the closestPoint, slidingWindow, smoothSignal and measurePath demos, their explanation files and pictures.

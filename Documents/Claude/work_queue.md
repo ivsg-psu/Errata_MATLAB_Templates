@@ -1,5 +1,5 @@
-# Work queue: Templates   (updated 2026-12-24)
-Next IDs: Q084 · S001 · W062 · D042 · T008 · B002 · L013 · R001
+# Work queue: Templates   (updated 2026-12-28)
+Next IDs: Q086 · S001 · W066 · D044 · T008 · B002 · L013 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,15 +12,47 @@ Next IDs: Q084 · S001 · W062 · D042 · T008 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-25 00:15*
+*As of: 2026-12-28 08:04*
 
-(no open cards)
+### #1 The next template release has a fast demo player, clearer demo rules, and a place for deprecated code
+*Three requests from other repos, taken 2026-12-28. Nothing is built yet. Sean chose solid lines only for demos (D043).*
+- **Status:** Now
+- **Goal:** G2
+- **What:** fix a slowdown in the demo player, add two rules for demos (solid lines only, a unit on every number), and write down where deprecated functions go.
+- **Why:** repos that copy the template also copy its slowdown and its habits; without a written place for deprecated code, a release elsewhere was stopped.
+- **Then:** Claude tests, then asks Sean for one merge and release.
+- **Next by:** Claude
+- **Next:** write a test that shows the demo player's leftover toolbars, before fixing it.
+- **Sean's part:** Light: look at the changed demos on screen; merge and release.
+- **Duration:** Claude not estimated, Sean 15 min (a guess)
+- **Can start:** now
+- **As of:** 2026-12-28 08:04
+- **W-items:**
+  - W065 (Claude, now): demo steps stay fast when a demo's own drawing touches the plot's toolbar (request VertexSkeleton W069); next: a failing test in `script_test_fcn_Templates_demoPanels.m`, then the fix
+  - W063 (Claude, now): the README says deprecated functions and their wrappers go in `Functions/DEPRECATED/` (request Kit W130); next: test that the folder is on the path, and whether the release check runs the tests there
+  - W064 (Claude, now): solid lines only in the demos, and a unit on every axis and number (request Kit W124, D043); next: the closestPoint, slidingWindow, smoothSignal and measurePath demos, then their pictures
+
+### #2 The template has a form for class files and their test scripts
+*The template covers functions, tests and demos, but not classes. GPSClass released the first class under template v1.10 with a form its agent chose. Sean chose that form as the starting point (D042); each point still gets Sean's review.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** an example class with its test script, and the rules for both: names, header, history, properties, input checks, test sections.
+- **Why:** the next repo with a class has nothing to copy, and the kit's template check cannot check one.
+- **Next by:** Claude
+- **Next:** read the released class file `Functions/GPS.m` and its test script in the public GPSClass repo (release GPSClass_v2026_12_27), then draft the example.
+- **Sean's part:** Heavy: review the example class point by point.
+- **Duration:** not estimated yet
+- **Can start:** now
+- **As of:** 2026-12-28 08:04
+- **W-items:**
+  - W062 (Claude, now): a class form is in a template release (requests Kit W131, W132, W134, read together); next: draft the example class and its test script from GPSClass's form
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
 - (none open)
+- (Q084, Q085 answered 2026-12-28 by 08:04, "A: GPSClass's form" and "B: Solid lines only": D042, D043.)
 - (Q082, Q083 answered 2026-12-24, "A: With next code change" and "A: Yes, add room": D039.)
 - (Q081 answered 2026-12-24 02:28, "A: Yes, for families": D038.)
 - (Q080 answered 2026-12-24 02:20, "Release now": D037.)
