@@ -336,6 +336,7 @@ File versions in release v1.11 (only the changes from v1.10; the rest as listed 
 | Demo scripts (DemoScripts/script_demo_&lt;Repo&gt;_&lt;topic&gt;.m) | demo script v2.2 (2026-12-28) |
 | Test script (Functions/script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.m) | test script v1.3 (2026-12-28) |
 | fcn_&lt;Repo&gt;_demoPanels.m | function v1.2 (unchanged kind; see its revision history, 2026_12_28) |
+| Installer/fcn_DebugTools_autoInstallRepos.m | copy from DebugTools_2026_12_24 (it updates itself) |
 
 ### Templates_2026_12_24b: Template v1.10
 
