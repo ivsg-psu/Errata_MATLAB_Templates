@@ -246,3 +246,9 @@ Affects: W064: the closestPoint, slidingWindow, smoothSignal and measurePath dem
 "X- and Y-axis labels are usually capitalized, and units are in []. So, for example, Demo 5, Panel 5 would be: "Time [s]" and "Signal [V]". Since Templates is the exemplar, let's fix this minor detail throughout."  ← T008
 Why: other repos copy the template's look.
 Affects: W064: all seven demos, the test scripts' timing plots, rule 14 of the DemoScripts design file. The example function's own plot keeps "X" and "Y": the function takes any unit.
+
+## D045 · 2026-12-28 11:08 ET · Sean Brennan
+"I'm sure there's going to be additional items that come up, and we can add the class specification into that next release."  ← Q087
+Meaning, as Claude reads it: Templates_2026_12_28 stays; the class form goes in the next template release that other changes call for, with no release of its own.
+Why: "Template releases should be rare, as they impact every other repo." (Sean, 10:33)
+Affects: W062, L013.

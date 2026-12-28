@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-28)
-Next IDs: Q086 · S001 · W066 · D045 · T009 · B002 · L013 · R001
+Next IDs: Q088 · S001 · W066 · D046 · T009 · B002 · L014 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,28 +12,30 @@ Next IDs: Q086 · S001 · W066 · D045 · T009 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-28 09:14*
+*As of: 2026-12-28 11:08*
 
 ### #1 The template has a form for class files and their test scripts
-*The template covers functions, tests and demos, but not classes. GPSClass released the first class under template v1.10 with a form its agent chose. Sean chose that form as the starting point (D042); each point still gets Sean's review.*
-- **Status:** Now
+*The template covers functions, tests and demos, but not classes. GPSClass released the first class under template v1.10 with a form its agent chose. Sean chose that form as the starting point (D042); each point still gets Sean's review. It was left out of Templates_2026_12_28; it goes in the next template release that other changes call for, with no release of its own (D045).*
+- **Status:** Waiting
 - **Goal:** G2
 - **What:** an example class with its test script, and the rules for both: names, header, history, properties, input checks, test sections.
 - **Why:** the next repo with a class has nothing to copy, and the kit's template check cannot check one.
 - **Next by:** Claude
-- **Next:** read the released class file `Functions/GPS.m` and its test script in the public GPSClass repo (release GPSClass_v2026_12_27), then draft the example.
+- **Next:** when the next change to the template comes up, ask Sean Q086 (how Claude may read GPSClass's two files), then draft the example, so it is reviewed before that release is asked for.
 - **Sean's part:** Heavy: review the example class point by point.
 - **Duration:** not estimated yet
-- **Can start:** now
-- **As of:** 2026-12-28 09:14
+- **Can start:** when another change to the template comes up
+- **Waits on:** another change that calls for a template release (D045). No template release goes out without the class form.
+- **As of:** 2026-12-28 11:08
 - **W-items:**
-  - W062 (Claude, now): a class form is in a template release (requests Kit W131, W132, W134, read together); next: draft the example class and its test script from GPSClass's form
+  - W062 (Claude, waiting): a class form is in the next template release (requests Kit W131, W132, W134, read together); next: Q086, then draft the example class and its test script from GPSClass's form. Resumes when: another change calls for a template release
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix moves to Next or Bugs.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- (none open)
+- (Q087 answered 2026-12-28 11:08, keep the release; the class form goes in the next one: D045.)
+- Q086 (W062; can wait until W062 resumes): how may Claude read GPSClass's `Functions/GPS.m` and `script_test_GPS.m`? (A, recommended) Download the two from the public release GPSClass_v2026_12_27, without the GitHub sign-in, into Project_Templates\scratch. (B) Sean gives the local folder's path and approves reading those two files. (C) A request to GPSClass's session for copies.
 - (Q084, Q085 answered 2026-12-28 by 08:04, "A: GPSClass's form" and "B: Solid lines only": D042, D043.)
 - (Q082, Q083 answered 2026-12-24, "A: With next code change" and "A: Yes, add room": D039.)
 - (Q081 answered 2026-12-24 02:28, "A: Yes, for families": D038.)
@@ -75,6 +77,7 @@ Next IDs: Q086 · S001 · W066 · D045 · T009 · B002 · L013 · R001
 - L009 (Sean Brennan, 2026-12-16 01:46) "For next rounds, please re-show the button profiles (fast) before updating the demo (slow), until button profiles are final. The button profiles need edits, not the demos." Then (02:10) the same for the main menu: "Let's do mock-ups of this also, to lock in styling before actual use." → proposed layer: skill (`matlab-ivsg-style` or a GUI-design note): for any user-facing layout, show a mockup and get it approved before changing code or rerunning slow demos. Applied here from 01:46 (mockups L1-L3, M1-M2).
 - L010 (Sean Brennan, 2026-12-16 03:46) "It's unclear what function Sean is supposed to call to check at this point." and "Mentioning the specific subfunction in the chat was confusing." Said after Claude's 3:43 AM report named the helper fcn_Templates_demoIcon among the changes, and Sean tried running it. → proposed layer: global ("Questions from Claude" / T-steps): a request to check something gives the one command to run and what to look at; helper functions are not named in a check request unless the user is to run them. Applied here from 03:46.
 - L011 (Sean Brennan, 2026-12-16 04:31) "Please use MATLAB for time test, it's fine" and (04:32) "Use of MATLAB avoids permission requests". Said after the PowerShell clock command (`Get-Date`, pre-approved by the kit) began asking for permission in this session. → proposed layer: global ("Time"): where the MATLAB MCP tool is available, read the clock with `fprintf('%s\n', char(datetime('now','Format','yyyy_MM_dd_HHmm  h:mm a')));` in the shared MATLAB (creates no variable); PowerShell `Get-Date` stays the fallback. Applied here from 04:32.
+- L013 (Sean Brennan, 2026-12-28 10:33) "Template releases should be rare, as they impact every other repo." Said after the release request for Templates_2026_12_28 listed W062 as "Still open" without saying that nothing blocked it: Claude had chosen to leave it for later, and Sean read the line as waiting on the Kit. → In a release request, every item still open says what blocks it and who; if nothing does, it goes in, or Sean is asked by a numbered question before the request.
 - L012 (Claude, 2026-12-23 04:49): GitHub Desktop and Claude share one checkout. Sean switched to `main` to pull while Claude was editing records, so Claude's next commit (530e2b6) landed on local `main`. Not pushed; moved to `claude/2026-12-23-records` and `main` set back to `origin/main` with Sean's OK (Q079 A). Rule: run `git branch --show-current` on its own right before every commit, wait for its answer, and commit only on a `claude/` branch. → proposed layer: skill (`git-workflow` §2) or a kit hook that refuses a commit on `main`. Applied here now: `CLAUDE.md`, Gotchas.
 - Note for Sean's debugging (not an L-item): this session moved from permission mode default to acceptEdits between 02:16 and 02:21 (`permission_requests.tsv`), so Claude's edits stopped prompting and the 02:33 `git commit` was the first prompt Sean saw; Sean set it back to Manual at 02:42.
 
