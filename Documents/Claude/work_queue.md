@@ -12,23 +12,23 @@ Next IDs: Q086 · S001 · W066 · D044 · T008 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-28 08:04*
+*As of: 2026-12-28 08:20*
 
 ### #1 The next template release has a fast demo player, clearer demo rules, and a place for deprecated code
-*Three requests from other repos, taken 2026-12-28. Nothing is built yet. Sean chose solid lines only for demos (D043).*
+*Three requests from other repos, taken 2026-12-28. The demo player is fixed; the demo rules and the place for deprecated code are left. Sean chose solid lines only for demos (D043).*
 - **Status:** Now
 - **Goal:** G2
 - **What:** fix a slowdown in the demo player, add two rules for demos (solid lines only, a unit on every number), and write down where deprecated functions go.
 - **Why:** repos that copy the template also copy its slowdown and its habits; without a written place for deprecated code, a release elsewhere was stopped.
 - **Then:** Claude tests, then asks Sean for one merge and release.
 - **Next by:** Claude
-- **Next:** write a test that shows the demo player's leftover toolbars, before fixing it.
+- **Next:** test whether `Functions/DEPRECATED/` is on the path and whether the release check runs the tests there, then write the rule in the README.
 - **Sean's part:** Light: look at the changed demos on screen; merge and release.
 - **Duration:** Claude not estimated, Sean 15 min (a guess)
 - **Can start:** now
-- **As of:** 2026-12-28 08:04
+- **As of:** 2026-12-28 08:20
 - **W-items:**
-  - W065 (Claude, now): demo steps stay fast when a demo's own drawing touches the plot's toolbar (request VertexSkeleton W069); next: a failing test in `script_test_fcn_Templates_demoPanels.m`, then the fix
+  - W065 (Claude, waiting): demo steps stay fast when a demo's own drawing touches the plot's toolbar (request VertexSkeleton W069). Fixed and tested 2026-12-28 (case 90006 failed before, passes after; toolbars left over 80 steps: 80 before, 1 after); next: `Done:` on the receipt. Resumes when: the release's last commit is made
   - W063 (Claude, now): the README says deprecated functions and their wrappers go in `Functions/DEPRECATED/` (request Kit W130); next: test that the folder is on the path, and whether the release check runs the tests there
   - W064 (Claude, now): solid lines only in the demos, and a unit on every axis and number (request Kit W124, D043); next: the closestPoint, slidingWindow, smoothSignal and measurePath demos, then their pictures
 
