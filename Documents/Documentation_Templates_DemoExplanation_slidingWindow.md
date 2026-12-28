@@ -1,6 +1,6 @@
 # Demo: slide along a changing sine wave, and jump to its changes
 
-*Script `DemoScripts/script_demo_Templates_slidingWindow.m`. Menu option 7 of `script_demo_Templates`. The template's example of a **continuous animation that a reader can still jump into**: panel 2 plays smoothly at every speed, can be zoomed, and the moments worth jumping to are marks on the progress bar.*
+*Script `DemoScripts/script_demo_Templates_slidingWindow.m`. Menu option 7 of `script_demo_Templates`. The template's example of a **continuous animation that a reader can still jump into**: panel 2 plays smoothly at every speed, can be zoomed, and the moments worth jumping to are marks on the progress bar. The signal is in volts: that unit belongs to this example.*
 
 ## How to run it
 
@@ -17,9 +17,9 @@ demoStartPanel = 2; script_demo_Templates_slidingWindow
 
 | Panel | What it shows | What to notice |
 |---|---|---|
-| 1 of 3 | The whole signal, 24 s long, with its 4 changes (dashed) and the window's size (shaded) | Each change alters both the amplitude and the frequency; the y axis stays -2 to 2 throughout |
+| 1 of 3 | The whole signal, 24 s long, with its 4 changes (thin purple lines) and the window's size (shaded) | Each change alters both the amplitude and the frequency; the y axis stays -2 V to 2 V throughout |
 | 2 of 3 (91 steps) | A window 6 s wide slides along the signal; the time axis moves and the changes pass through the view | The progress bar shows no dot per step, just a smooth bar, and a **blue tick for each change**. Click a tick: the window jumps to put that change in the middle, paused. Press Play to go on from there. The narration names the change in view, with its values before and after. The small minus and plus at the plot's top right corner zoom out and in, and the zoom stays while the window slides |
-| 3 of 3 | The amplitude (left axis, solid) and frequency (right axis, dashed) of each segment over time | They hold steady between changes; the summary |
+| 3 of 3 | The amplitude (left axis, wide blue) and frequency (right axis, narrow orange) of each segment over time | They hold steady between changes; the summary |
 
 ## The idea
 
@@ -52,15 +52,15 @@ The signal itself is built so that the wave never jumps. Its phase counts cycles
 
 The whole signal (panel 1):
 
-![Panel 1: a sine wave 24 s long whose amplitude and frequency change at 5, 10, 14 and 19 s (dashed orange lines), with the first 6 s shaded to show the window's size](../Images/DemoExplanation_slidingWindow_wholeSignal.png)
+![Panel 1: a sine wave 24 s long whose amplitude and frequency change at 5, 10, 14 and 19 s (thin purple lines), with the first 6 s shaded to show the window's size](../Images/DemoExplanation_slidingWindow_wholeSignal.png)
 
 The window at change 2, where a click on the second blue tick lands (panel 2, step 36):
 
-![Panel 2 at step 36: the window shows 7 s to 13 s, with change 2 at 10 s in the middle; the wave changes from amplitude 1.6 at 0.9 Hz to amplitude 0.7 at 0.75 Hz](../Images/DemoExplanation_slidingWindow_windowAtChange2.png)
+![Panel 2 at step 36: the window shows 7 s to 13 s, with change 2 at 10 s in the middle; the wave changes from amplitude 1.6 V at 0.9 Hz to amplitude 0.7 V at 0.75 Hz](../Images/DemoExplanation_slidingWindow_windowAtChange2.png)
 
 The amplitude and frequency over time (panel 3):
 
-![Panel 3: the amplitude of each segment as a solid blue step line on the left axis, the frequency as a dashed orange step line on the right axis, with the four changes dashed](../Images/DemoExplanation_slidingWindow_amplitudeFrequency.png)
+![Panel 3: the amplitude of each segment as a wide blue step line on the left axis, the frequency as a narrow orange step line on the right axis, with the four changes as thin purple lines](../Images/DemoExplanation_slidingWindow_amplitudeFrequency.png)
 
 ## Try this
 

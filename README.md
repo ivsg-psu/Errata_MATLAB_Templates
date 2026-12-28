@@ -42,7 +42,12 @@ IVSG template: README v1.1 (2026-12-12)
       </ul>
     </li>
     <li><a href="#starting-a-new-repo">Starting a new repo</a></li>
-    <li><a href="#updating-an-existing-repo">Updating an existing repo</a></li>
+    <li>
+      <a href="#updating-an-existing-repo">Updating an existing repo</a>
+      <ul>
+        <li><a href="#deprecated-functions-and-old-names">Deprecated functions and old names</a></li>
+      </ul>
+    </li>
     <li><a href="#making-a-release">Making a release</a></li>
     <li><a href="#functions">Functions</a></li>
     <li>
@@ -108,7 +113,7 @@ The following are the top level directories within the repository:
  <li>/DemoScripts folder: Demo scripts, named script_demo_&lt;Repo&gt;_&lt;topic&gt;, that show the functions at work, each as panels a reader can step through; the demo script's menu runs them. They are not functions and have no test scripts; each has an explanation file, Documents/Documentation_&lt;Repo&gt;_DemoExplanation_&lt;topic&gt;.md. Purpose and rules: Documents/Documentation_Templates_DemoScripts.md.</li>
  <li>/Data folder: Small data files used by the library, with README_DATA.md describing them. Large data does not go here (see /LargeData).</li>
  <li>/Documents folder: Descriptions of the functionality and usage of the functions and scripts in the repository.</li>
- <li>/Functions folder: All functions of the library, each named fcn_&lt;Repo&gt;_&lt;verbNoun&gt; and each with a test script named script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;. A family of three or more related functions may instead start with the words they share, so that they stay together in a folder listing and in tab completion: fcn_&lt;Repo&gt;_&lt;familyStem&gt;&lt;Topic&gt; (for example fcn_Templates_demoPanels, fcn_Templates_demoMenu and fcn_Templates_demoIcon), with the test script named the same way.</li>
+ <li>/Functions folder: All functions of the library, each named fcn_&lt;Repo&gt;_&lt;verbNoun&gt; and each with a test script named script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;. A family of three or more related functions may instead start with the words they share, so that they stay together in a folder listing and in tab completion: fcn_&lt;Repo&gt;_&lt;familyStem&gt;&lt;Topic&gt; (for example fcn_Templates_demoPanels, fcn_Templates_demoMenu and fcn_Templates_demoIcon), with the test script named the same way. A function that has been replaced, or a wrapper that keeps an old name working, goes in the subfolder /Functions/DEPRECATED (see <a href="#deprecated-functions-and-old-names">Deprecated functions and old names</a>).</li>
  <li>/Images folder: Long-term home of the images this README and the Markdown documents in /Documents use, each named after its use (for example DemoExplanation_findHalfway_lastPanel.png), never after a work item. Scratch and review pictures do not go here. Rules: Images/README_IMAGES.md.</li>
  <li>/Installer folder: The installer function that the demo script uses to download and install the dependencies, when dependencies.json lists any. It is a verbatim copy of fcn_DebugTools_autoInstallRepos from DebugTools. This repo lists none, but keeps the folder so every repo made from it has the installer (see Documents/Documentation_Templates_Dependencies.md).</li>
  <li>/LargeData folder: Data files too large for GitHub. Not part of the repo (it is in .gitignore); it is backed up internally.</li>
@@ -178,6 +183,28 @@ A file is current when its version matches the one listed for the repo's release
 * **From template v1.7 to v1.8:** copy the bootstrap block, and Installer/fcn_DebugTools_autoInstallRepos.m with it; search the repo's functions, tests and demos for `fcn_DebugTools_` calls, replace them with MATLAB's own functions where practical, and list DebugTools in dependencies.json if any stay; if the repo has a copy of the demoPanels test script that holds case 90004, copy the newer one.
 * **From template v1.8 to v1.9:** copy the newer fcn_Templates_demoPanels.m with its test script, renamed as before. The bootstrap block has not changed.
 * **From template v1.9 to v1.10:** copy the newer fcn_Templates_demoPanels.m with its test script, renamed as before. The bootstrap block has not changed, and no function needs a new name.
+* **Functions with new names:** when a function gets a new name and other code still calls the old one, put a wrapper with the old name in Functions/DEPRECATED, never beside the new function (see below).
+
+### Deprecated functions and old names
+
+Code that has been replaced goes in the folder `Functions/DEPRECATED` (this spelling, in capitals), so that Functions shows only what is in use:
+
+* **What goes there:** a function that has been replaced, or a wrapper that keeps an old name working after a function was renamed; each with its test script, if it has one. Move files with `git mv`, so their history is kept.
+* **What a wrapper does:** it warns, naming the new function, and calls it. Nothing else:
+
+  ```matlab
+  function varargout = fcn_Laps_oldName(varargin)
+  % fcn_Laps_oldName
+  % DEPRECATED: use fcn_Laps_newName.
+  warning('Laps:deprecated', 'fcn_Laps_oldName is deprecated: use fcn_Laps_newName.');
+  [varargout{1:nargout}] = fcn_Laps_newName(varargin{:});
+  end
+  ```
+
+* **Names:** files there may keep names that do not follow `fcn_<Repo>_<verbNoun>`. Everywhere else the naming rule holds.
+* **Who may call them:** only older code outside the repo. Nothing else in the repo calls a function in this folder.
+* **On the path:** yes. The bootstrap adds Functions with its subfolders, so old callers keep working.
+* **The release check** (fcn_DebugTools_testRepoForRelease) leaves the folder out: it does not check the files there or run their test scripts.
 
 <a href="#errata_matlab_templates">Back to top</a>
 

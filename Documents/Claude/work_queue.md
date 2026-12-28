@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-28)
-Next IDs: Q086 · S001 · W066 · D044 · T008 · B002 · L013 · R001
+Next IDs: Q086 · S001 · W066 · D044 · T009 · B002 · L013 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,25 +12,27 @@ Next IDs: Q086 · S001 · W066 · D044 · T008 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-28 08:20*
+*As of: 2026-12-28 08:36*
 
 ### #1 The next template release has a fast demo player, clearer demo rules, and a place for deprecated code
-*Three requests from other repos, taken 2026-12-28. The demo player is fixed; the demo rules and the place for deprecated code are left. Sean chose solid lines only for demos (D043).*
-- **Status:** Now
+*Three requests from other repos, taken 2026-12-28. All three are built and pass their hidden tests; none is released. Sean's look at the changed demos is left, then the release.*
+- **Status:** Waiting
 - **Goal:** G2
 - **What:** fix a slowdown in the demo player, add two rules for demos (solid lines only, a unit on every number), and write down where deprecated functions go.
 - **Why:** repos that copy the template also copy its slowdown and its habits; without a written place for deprecated code, a release elsewhere was stopped.
-- **Then:** Claude tests, then asks Sean for one merge and release.
-- **Next by:** Claude
-- **Next:** test whether `Functions/DEPRECATED/` is on the path and whether the release check runs the tests there, then write the rule in the README.
-- **Sean's part:** Light: look at the changed demos on screen; merge and release.
+- **Then:** Claude prepares the release (notes, version lines, release check), then asks Sean for one merge and release.
+- **Next by:** Sean
+- **Next:** T008, a look at three demos on screen.
+- **Sean's part:** Light: T008; merge and release.
 - **Duration:** Claude not estimated, Sean 15 min (a guess)
 - **Can start:** now
-- **As of:** 2026-12-28 08:20
+- **Waits on:** Sean's result for T008
+- **As of:** 2026-12-28 08:36
 - **W-items:**
   - W065 (Claude, waiting): demo steps stay fast when a demo's own drawing touches the plot's toolbar (request VertexSkeleton W069). Fixed and tested 2026-12-28 (case 90006 failed before, passes after; toolbars left over 80 steps: 80 before, 1 after); next: `Done:` on the receipt. Resumes when: the release's last commit is made
-  - W063 (Claude, now): the README says deprecated functions and their wrappers go in `Functions/DEPRECATED/` (request Kit W130); next: test that the folder is on the path, and whether the release check runs the tests there
-  - W064 (Claude, now): solid lines only in the demos, and a unit on every axis and number (request Kit W124, D043); next: the closestPoint, slidingWindow, smoothSignal and measurePath demos, then their pictures
+  - T008 (Sean, light): the look of the solid lines and units in demos 1, 5 and 7
+  - W063 (Claude, waiting): the README says deprecated functions and their wrappers go in `Functions/DEPRECATED/` (request Kit W130). Written and tested 2026-12-28 (`claudeRun_deprecatedFolderW063`): the folder is on the path, with and without DebugTools; the release check leaves it out. Two of its rules (what a wrapper does, which names are allowed) are the Kit's reading, not Sean's words; next: `Done:` on the receipt. Resumes when: the release's last commit is made
+  - W064 (Claude, waiting): solid lines only in the demos, and a unit on every axis and number (request Kit W124, D043). Done in all seven demos, their explanation files and pictures 2026-12-28; the rules are 13 and 14 in the DemoScripts design file; next: `Done:` on the receipt. Resumes when: T008 passed and the release's last commit is made
 
 ### #2 The template has a form for class files and their test scripts
 *The template covers functions, tests and demos, but not classes. GPSClass released the first class under template v1.10 with a form its agent chose. Sean chose that form as the starting point (D042); each point still gets Sean's review.*
@@ -68,6 +70,7 @@ Next IDs: Q086 · S001 · W066 · D044 · T008 · B002 · L013 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
+- T008 (W064): run `script_demo_Templates`, then demos 1, 5 and 7 from its menu. Judge the look only: do the lines tell apart easily now that all are solid, and do the units read well? Steps in `Documents/Documentation_Templates_DemoScripts.md`, "Tests for the user".
 - (T006 passed 2026-12-24 21:35, Sean: "TOO6 - pass": the plot's own title, and a color bar while the window is dragged, on screen.)
 - (T007 passed 2026-12-24 21:43, Sean: "T007 pass - good warning": the demo run from a throwaway clone in Sean's OneDrive.)
 - (T005 passed 2026-12-22 10:40, the v1.7 navigator and menu, on screen: results in the DemoScripts design file's Change log.)

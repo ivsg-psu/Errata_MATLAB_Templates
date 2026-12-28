@@ -47,6 +47,12 @@
 %   % whole signal, so zooming out shows more of it (Templates W043, W045)
 % - No longer puts back the y axis colour: each step starts with a clean
 %   % plot (Templates W044)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Solid lines only (the changes are thin and purple; the frequency is
+%   % narrow, the amplitude wide), and a unit (V) on the signal, the
+%   % amplitude and every number (the kit's request W124; Templates W064,
+%   % D043)
 
 % TO-DO:
 %
@@ -67,7 +73,7 @@ sampleTime = 0.01;       % the signal's sample spacing, in seconds
 % but the last a whole number of half-cycles (duration x frequency x 2 a
 % whole number), so each change falls where the wave crosses zero.
 changeTimes = [5 10 14 19];           % seconds; the signal runs 0 to 24 s
-segmentAmplitudes = [1.0 1.6 0.7 1.4 0.9];
+segmentAmplitudes = [1.0 1.6 0.7 1.4 0.9]; % volts (this example's choice)
 segmentFrequencies = [0.5 0.9 0.75 1.3 0.4]; % Hz; half-cycles per segment: 5, 9, 6, 13
 endTime = 24;
 
@@ -143,7 +149,7 @@ sceneData.WindowStarts = windowStarts;
 drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepIndex);
 moveWindow = @(demoAxes, stepIndex, fraction) fcn_INTERNAL_moveWindow(demoAxes, sceneData, stepIndex, fraction);
 panels = [ ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 1 (setup): a sine wave, %.0f s long, changes its amplitude and frequency at %.0f moments (dashed lines).', endTime, numel(changeTimes)); ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 1 (setup): a sine wave, %.0f s long, changes its amplitude and frequency at %.0f moments (purple lines).', endTime, numel(changeTimes)); ...
 	sprintf('Next, a window %.0f s wide (shaded) slides along it.', windowWidth)}, ...
 	1, secondsPerStep, drawStage(1), [], [], false); ...
 	fcn_INTERNAL_makePanel({'Panel 2: the window slides along the signal. The blue ticks on the progress bar mark the changes:'; ...
@@ -191,7 +197,7 @@ function stepLines = fcn_INTERNAL_drawScene(demoAxes, sceneData, stage, stepInde
 % window sliding along it (stepIndex is the frame), stage 3 the amplitude
 % and frequency over time.
 stepLines = {};
-changeColor = [0.85 0.33 0.10];
+changeColor = [0.5 0.0 0.5]; % purple: unlike the signal's blue and the frequency's orange
 switch stage
 	case 1
 		% The whole signal, the changes, and the window's size at the start
@@ -202,7 +208,7 @@ switch stage
 		xlim(demoAxes, [0 sceneData.EndTime]);
 		ylim(demoAxes, [-2 2]);
 		xlabel(demoAxes, 'time (s)');
-		ylabel(demoAxes, 'signal');
+		ylabel(demoAxes, 'signal (V)');
 		grid(demoAxes, 'on');
 		legend(demoAxes); % fcn_Templates_demoPanels places it under the plot, centered (Sean, T003, Q057 A)
 
@@ -219,7 +225,7 @@ switch stage
 		xlim(demoAxes, windowStart + [0 sceneData.WindowWidth]);
 		ylim(demoAxes, [-2 2]);
 		xlabel(demoAxes, 'time (s)');
-		ylabel(demoAxes, 'signal');
+		ylabel(demoAxes, 'signal (V)');
 		grid(demoAxes, 'on');
 		% No legend in the animation: building one takes about 60 ms, far
 		% longer than the rest of the frame, and would make the window
@@ -234,16 +240,18 @@ switch stage
 		stairsTimes = [0, sceneData.ChangeTimes, sceneData.EndTime];
 		amplitudeBlue = [0.2 0.4 0.8];
 		frequencyOrange = [0.85 0.55 0.0];
-		stairs(demoAxes, stairsTimes, sceneData.SegmentAmplitudes([1:end end]), '-', 'Color', amplitudeBlue, 'LineWidth', 2.5, ...
+		% The amplitude is wide and the frequency narrow, so both show where
+		% they run over each other; the changes go under both
+		fcn_INTERNAL_drawChanges(demoAxes, sceneData.ChangeTimes, changeColor);
+		stairs(demoAxes, stairsTimes, sceneData.SegmentAmplitudes([1:end end]), '-', 'Color', amplitudeBlue, 'LineWidth', 5, ...
 			'DisplayName', 'Amplitude (left axis)');
 		% Drawn here only for the legend: the frequency line itself is in
 		% the tile, which has no legend of its own
-		plot(demoAxes, NaN, NaN, '--', 'Color', frequencyOrange, 'LineWidth', 2.5, 'DisplayName', 'Frequency (right axis)');
-		fcn_INTERNAL_drawChanges(demoAxes, sceneData.ChangeTimes, changeColor);
+		plot(demoAxes, NaN, NaN, '-', 'Color', frequencyOrange, 'LineWidth', 2, 'DisplayName', 'Frequency (right axis)');
 		xlim(demoAxes, [0 sceneData.EndTime]);
 		ylim(demoAxes, [0 2]);
 		xlabel(demoAxes, 'time (s)');
-		ylabel(demoAxes, 'amplitude');
+		ylabel(demoAxes, 'amplitude (V)');
 		set(demoAxes, 'YColor', amplitudeBlue);
 		grid(demoAxes, 'on');
 		legend(demoAxes);
@@ -252,7 +260,7 @@ switch stage
 			'Position', get(demoAxes, 'InnerPosition'), 'Color', 'none', 'Tag', 'demoPanels_tile', ...
 			'YAxisLocation', 'right', 'XTick', [], 'XColor', 'none', 'YColor', frequencyOrange, 'Box', 'off');
 		hold(frequencyAxes, 'on'); % without hold, the plot below would reset the axes, Tag included
-		stairs(frequencyAxes, stairsTimes, sceneData.SegmentFrequencies([1:end end]), '--', 'Color', frequencyOrange, 'LineWidth', 2.5);
+		stairs(frequencyAxes, stairsTimes, sceneData.SegmentFrequencies([1:end end]), '-', 'Color', frequencyOrange, 'LineWidth', 2);
 		xlim(frequencyAxes, [0 sceneData.EndTime]);
 		ylim(frequencyAxes, [0 2]);
 		ylabel(frequencyAxes, 'frequency (Hz)');
@@ -280,7 +288,7 @@ windowLines = {sprintf('The window shows t = %.1f s to %.1f s.', windowStart, wi
 for ith_change = 1:numel(sceneData.ChangeTimes)
 	changeTime = sceneData.ChangeTimes(ith_change);
 	if changeTime >= windowStart && changeTime <= windowEnd
-		windowLines{end+1} = sprintf('Change %.0f at t = %.0f s: amplitude %.2g to %.2g, frequency %.2g to %.2g Hz.', ...
+		windowLines{end+1} = sprintf('Change %.0f at t = %.0f s: amplitude %.2g V to %.2g V, frequency %.2g Hz to %.2g Hz.', ...
 			ith_change, changeTime, sceneData.SegmentAmplitudes(ith_change), sceneData.SegmentAmplitudes(ith_change+1), ...
 			sceneData.SegmentFrequencies(ith_change), sceneData.SegmentFrequencies(ith_change+1)); %#ok<AGROW>
 	end
@@ -289,11 +297,11 @@ end % Ends fcn_INTERNAL_describeWindow
 
 %% fcn_INTERNAL_drawChanges
 function fcn_INTERNAL_drawChanges(demoAxes, changeTimes, changeColor)
-% A dashed vertical line at each change, as one line (NaN between the
+% A thin vertical line at each change, as one line (NaN between the
 % pieces) so the legend has one entry, and a label at the top of each
 changeX = reshape([changeTimes; changeTimes; NaN(size(changeTimes))], 1, []);
 changeY = repmat([-2 2 NaN], 1, numel(changeTimes));
-plot(demoAxes, changeX, changeY, '--', 'Color', changeColor, 'LineWidth', 2, 'DisplayName', 'A change');
+plot(demoAxes, changeX, changeY, '-', 'Color', changeColor, 'LineWidth', 1.5, 'DisplayName', 'A change');
 for ith_change = 1:numel(changeTimes)
 	text(demoAxes, changeTimes(ith_change), 1.85, sprintf(' change %.0f', ith_change), 'Color', changeColor, ...
 		'FontWeight', 'bold', 'HorizontalAlignment', 'left', 'VerticalAlignment', 'middle', 'Clipping', 'on');

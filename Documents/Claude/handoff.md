@@ -1,13 +1,13 @@
-# Handoff — 2026-12-28 08:20 ET
-Was doing: W065, the slow demo player: fixed, tested, committed with this file. W062 to W064 not started.
-Files touched (uncommitted): none after this commit. Branch `claude/2026-12-24-records-b` now holds code (the demo player's fix) that `main` lacks: it goes into the next template release with W063 and W064; no merge request yet.
+# Handoff — 2026-12-28 08:36 ET
+Was doing: W065 (demo player), W063 (deprecated code) and W064 (solid lines, units): built, tested hidden, committed. Not released.
+Files touched (uncommitted): none after this commit. Branch `claude/2026-12-24-records-b` holds code that `main` lacks; no merge request yet: it goes in with the release.
 Running now: nothing.
-Next step: W063: test whether `Functions/DEPRECATED/` is on the path and whether the release check runs the tests there; then the README rule. Then W064 (solid lines only, D043; units), then W062 (class form from GPSClass's, D042).
+Next step: T008 (Sean's look at demos 1, 5, 7), then prepare the release. Meanwhile W062, the class form: read `Functions/GPS.m` and its test script in the public GPSClass repo (release GPSClass_v2026_12_27) and draft an example class (D042).
 Open questions: none.
-Waiting on the user: nothing.
+Waiting on the user: T008.
 Waiting on other repos: nothing.
-Before the release: README "Release notes" and "Updating an existing repo" for the new version, the demo's release line and history; `Done:` on the receipts (VertexSkeleton W069; Kit W124, W130).
-Gotchas found this session: `claudeRun_testPanelDemosTemplates` warns about a DebugTools folder that no longer exists; harmless. The template check says FAIL for uncommitted changes alone: run it after the commit. Kept from before: the release check ends with "TEST RESULTS:"; a failed section gives no error, so an automatic run checks the third output, as `claudeRun_releaseCheckTemplates` does.
-Not checked: the fix on screen (hidden runs only). The cloud-folder warning on a Mac. What slows the processor now and then (W060), and which screen MATLAB saw at 703 x 423 (W059).
+Before the release: README "Release notes" and "Updating an existing repo" for the new version (the wrapper line there is already written); the demo's release line and history; a new version for the "demo script" kind (rules 13 and 14 changed it) in the seven demos and the README table; `Done:` on the receipts (VertexSkeleton W069; Kit W124, W130); skill `merge-and-release`.
+Gotchas found this session: pictures caught what the tests did not (labels made longer by a unit covered each other): look at both the picture and the demo's own size (`script_demo_Templates_<topic>_panels_final.png` in scratch). Fast mode of the example function saves time only when the two MATLABFLAG variables are set, as the main demo sets them; the picture script now sets them. `fcn_DebugTools_cleanPath` takes folders outside the repo off the path, a test's own tools folder too.
+Not checked: anything on screen (hidden runs only). VertexSkeleton's demos with the fixed player. The cloud-folder warning on a Mac. What slows the processor now and then (W060), and which screen MATLAB saw at 703 x 423 (W059).
 Commit message ready: none pending (all committed).
 Context not carried over: none.

@@ -1,6 +1,6 @@
 # Demo: find the point halfway along a path
 
-*Script `DemoScripts/script_demo_Templates_findHalfway.m`; it uses `fcn_Templates_calculatePathLength` at each step. Menu option 3 of `script_demo_Templates`.*
+*Script `DemoScripts/script_demo_Templates_findHalfway.m`; it uses `fcn_Templates_calculatePathLength` at each step. Menu option 3 of `script_demo_Templates`. Lengths are in meters: that unit belongs to this example; the function takes any unit.*
 
 ## How to run it
 
@@ -18,11 +18,11 @@ demoStartPanel = 4; script_demo_Templates_findHalfway
 | Panel | What it shows | What to notice |
 |---|---|---|
 | 1 of 7 | The goal: where the path is half done, by distance along it | Halfway by distance, not by the number of points |
-| 2 of 7 | The setup: 4 points, segments of different lengths | The segments are 5, 4 and 5 long |
-| 3 of 7 | s at each point, under its name | s = 0, 5, 9, 14: the path is 14 long |
-| 4 of 7 | Half the length (7), and the segment where s passes 7 (orange) | s passes 7 between P2 (s = 5) and P3 (s = 9) |
-| 5 of 7 | The halfway point (a red star), 2 of that segment's 4 past P2 | A point inside a segment: here (5.0, 2.0) |
-| 6 of 7 | A check: the path up to the point, and the rest, measured (green, magenta) | Both halves are 7.0 long |
+| 2 of 7 | The setup: 4 points, segments of different lengths | The segments are 5 m, 4 m and 5 m long |
+| 3 of 7 | s at each point, under its name | s = 0 m, 5 m, 9 m, 14 m: the path is 14 m long |
+| 4 of 7 | Half the length (7 m), and the segment where s passes 7 m (orange) | s passes 7 m between P2 (s = 5 m) and P3 (s = 9 m) |
+| 5 of 7 | The halfway point (a red star), 2 m of that segment's 4 m past P2 | A point inside a segment: here (5.0 m, 2.0 m) |
+| 6 of 7 | A check: the path up to the point, and the rest, measured (green, magenta) | Both halves are 7.0 m long |
 | 7 of 7 | The summary | Halfway is by distance along the path, not the middle of the list of points |
 
 ## The idea

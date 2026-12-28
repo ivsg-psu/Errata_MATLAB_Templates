@@ -1,6 +1,6 @@
 # Demo: measure a path, then close it into a loop
 
-*Script `DemoScripts/script_demo_Templates_measurePath.m`; it shows `fcn_Templates_calculatePathLength`. Menu option 1 of `script_demo_Templates`.*
+*Script `DemoScripts/script_demo_Templates_measurePath.m`; it shows `fcn_Templates_calculatePathLength`. Menu option 1 of `script_demo_Templates`. Lengths are in meters: that unit belongs to this example; the function takes any unit.*
 
 ## How to run it
 
@@ -18,11 +18,11 @@ demoStartPanel = 3; script_demo_Templates_measurePath
 | Panel | What it shows | What to notice |
 |---|---|---|
 | 1 of 6 | The goal: the length of a path, and the distance along it to each point | An empty grid: nothing is measured yet |
-| 2 of 6 | The setup: 4 points, P1 to P4, visited in order (no units) | The order of the points is the path: P1, P2, P3, P4 |
-| 3 of 6 (3 steps) | Each segment, one per step, with its length | Each segment is a straight line, so its length is the distance between its two points: 5, 4, then 3 |
-| 4 of 6 | s, the distance along the path, at each point | s is the running sum of the segment lengths: 0, 5, 9, 12; the path is 12 long |
-| 5 of 6 | The closing segment, from P4 back to P1 (`IsClosed=true`) | Closing adds one more segment, 8 long: the loop is 20 long |
-| 6 of 6 | The summary | The open path is 12 long, the closed loop 20 |
+| 2 of 6 | The setup: 4 points, P1 to P4, visited in order, in meters | The order of the points is the path: P1, P2, P3, P4 |
+| 3 of 6 (3 steps) | Each segment, one per step, with its length | Each segment is a straight line, so its length is the distance between its two points: 5 m, 4 m, then 3 m |
+| 4 of 6 | s, the distance along the path, at each point | s is the running sum of the segment lengths: 0 m, 5 m, 9 m, 12 m; the path is 12 m long |
+| 5 of 6 | The closing segment, from P4 back to P1 (`IsClosed=true`; orange) | Closing adds one more segment, 8 m long: the loop is 20 m long |
+| 6 of 6 | The summary | The open path is 12 m long, the closed loop 20 m |
 
 ## The idea
 
@@ -36,7 +36,7 @@ totalLengthClosed = fcn_Templates_calculatePathLength(pathXY, IsClosed=true);
 
 ## The last panel
 
-![The last panel of the demo: the path P1 to P4 with each segment's length, s at each point, and the dashed closing segment](../Images/DemoExplanation_measurePath_lastPanel.png)
+![The last panel of the demo: the path P1 to P4 with each segment's length, s at each point, and the closing segment in orange](../Images/DemoExplanation_measurePath_lastPanel.png)
 
 ## Try this
 
