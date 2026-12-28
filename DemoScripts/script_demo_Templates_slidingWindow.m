@@ -30,7 +30,7 @@
 % This script was written on 2026_12_16 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -207,8 +207,8 @@ switch stage
 		fcn_INTERNAL_drawChanges(demoAxes, sceneData.ChangeTimes, changeColor);
 		xlim(demoAxes, [0 sceneData.EndTime]);
 		ylim(demoAxes, [-2 2]);
-		xlabel(demoAxes, 'time (s)');
-		ylabel(demoAxes, 'signal (V)');
+		xlabel(demoAxes, 'Time [s]');
+		ylabel(demoAxes, 'Signal [V]');
 		grid(demoAxes, 'on');
 		legend(demoAxes); % fcn_Templates_demoPanels places it under the plot, centered (Sean, T003, Q057 A)
 
@@ -224,8 +224,8 @@ switch stage
 		fcn_INTERNAL_drawChanges(demoAxes, sceneData.ChangeTimes, changeColor);
 		xlim(demoAxes, windowStart + [0 sceneData.WindowWidth]);
 		ylim(demoAxes, [-2 2]);
-		xlabel(demoAxes, 'time (s)');
-		ylabel(demoAxes, 'signal (V)');
+		xlabel(demoAxes, 'Time [s]');
+		ylabel(demoAxes, 'Signal [V]');
 		grid(demoAxes, 'on');
 		% No legend in the animation: building one takes about 60 ms, far
 		% longer than the rest of the frame, and would make the window
@@ -250,8 +250,8 @@ switch stage
 		plot(demoAxes, NaN, NaN, '-', 'Color', frequencyOrange, 'LineWidth', 2, 'DisplayName', 'Frequency (right axis)');
 		xlim(demoAxes, [0 sceneData.EndTime]);
 		ylim(demoAxes, [0 2]);
-		xlabel(demoAxes, 'time (s)');
-		ylabel(demoAxes, 'amplitude (V)');
+		xlabel(demoAxes, 'Time [s]');
+		ylabel(demoAxes, 'Amplitude [V]');
 		set(demoAxes, 'YColor', amplitudeBlue);
 		grid(demoAxes, 'on');
 		legend(demoAxes);
@@ -263,7 +263,7 @@ switch stage
 		stairs(frequencyAxes, stairsTimes, sceneData.SegmentFrequencies([1:end end]), '-', 'Color', frequencyOrange, 'LineWidth', 2);
 		xlim(frequencyAxes, [0 sceneData.EndTime]);
 		ylim(frequencyAxes, [0 2]);
-		ylabel(frequencyAxes, 'frequency (Hz)');
+		ylabel(frequencyAxes, 'Frequency [Hz]');
 end
 end % Ends fcn_INTERNAL_drawScene
 

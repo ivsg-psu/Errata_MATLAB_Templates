@@ -20,7 +20,7 @@
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -170,7 +170,7 @@ grid(demoAxes,'on');
 xlim(demoAxes,[0.4 2.6]);
 xticks(demoAxes,[1 2]);
 xticklabels(demoAxes,{'Input checks on', 'Fast mode (FigNum=-1)'});
-ylabel(demoAxes,'Time per call (microseconds)');
+ylabel(demoAxes,'Time per call [microseconds]');
 ylim(demoAxes, [0 1.3*sceneData.MicrosecondsChecked]);
 
 % Stage 2: the setup, in a box at the top right

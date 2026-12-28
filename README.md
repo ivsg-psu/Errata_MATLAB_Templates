@@ -183,6 +183,7 @@ A file is current when its version matches the one listed for the repo's release
 * **From template v1.7 to v1.8:** copy the bootstrap block, and Installer/fcn_DebugTools_autoInstallRepos.m with it; search the repo's functions, tests and demos for `fcn_DebugTools_` calls, replace them with MATLAB's own functions where practical, and list DebugTools in dependencies.json if any stay; if the repo has a copy of the demoPanels test script that holds case 90004, copy the newer one.
 * **From template v1.8 to v1.9:** copy the newer fcn_Templates_demoPanels.m with its test script, renamed as before. The bootstrap block has not changed.
 * **From template v1.9 to v1.10:** copy the newer fcn_Templates_demoPanels.m with its test script, renamed as before. The bootstrap block has not changed, and no function needs a new name.
+* **From template v1.10 to v1.11:** copy the newer fcn_Templates_demoPanels.m with its test script, renamed as before. In the demos (and their explanation files and pictures), use solid lines only, put a unit on every measured number, and write axis labels as "Time [s]" (rules 13 and 14 of Documents/Documentation_Templates_DemoScripts.md). In the test scripts, the timing plot's label is "Execution time [ms]". Move replaced functions, and wrappers that keep an old name working, into Functions/DEPRECATED. The bootstrap block has not changed.
 * **Functions with new names:** when a function gets a new name and other code still calls the old one, put a wrapper with the old name in Functions/DEPRECATED, never beside the new function (see below).
 
 ### Deprecated functions and old names
@@ -313,6 +314,28 @@ Distributed under the MIT License. See `LICENSE` for more information.
 ## Release notes
 
 Releases are listed newest first. Each release's full notes are cut from the demo script's revision history at release time.
+
+### Templates_2026_12_28: Template v1.11
+
+Clearer demos, a faster demo player, and a place for deprecated code. From requests by VertexSkeleton and the lab's Claude kit.
+
+* **Fixed: demos that touch the plot's toolbar no longer slow down.** When a demo's own drawing set or read the plot's toolbar (for example to hide it), fcn_Templates_demoPanels left one old, hidden toolbar behind at every step, and each step took longer than the last. The old toolbars are now deleted.
+* **Solid lines only in demos.** Dotted and dashed lines are gone from the seven example demos. Lines are told apart by color, width or a marker.
+* **A unit on every measured number and every axis.** In the plot, the legend and the narration: "s = 5 m". Axis labels start with a capital letter and give the unit in square brackets: "Time [s]". The unit is the example's own choice; the functions still take any unit.
+* **Functions/DEPRECATED.** A function that has been replaced, or a wrapper that keeps an old name working, has its own folder. It is on the path, so old callers keep working, and the release check leaves it out. See <a href="#deprecated-functions-and-old-names">Deprecated functions and old names</a>.
+* **Fast mode, stated correctly.** The fastMode demo's explanation said that fast mode was several times faster. Since the example function checks its inputs with MATLAB's own functions (v1.6), it takes about half the time.
+
+**How to update a repo to v1.11:** see <a href="#updating-an-existing-repo">Updating an existing repo</a>, "From template v1.10 to v1.11".
+
+**What may break:** nothing known. No function's inputs or results have changed.
+
+File versions in release v1.11 (only the changes from v1.10; the rest as listed under v1.10 and older):
+
+| File | Version line |
+|---|---|
+| Demo scripts (DemoScripts/script_demo_&lt;Repo&gt;_&lt;topic&gt;.m) | demo script v2.2 (2026-12-28) |
+| Test script (Functions/script_test_fcn_&lt;Repo&gt;_&lt;verbNoun&gt;.m) | test script v1.3 (2026-12-28) |
+| fcn_&lt;Repo&gt;_demoPanels.m | function v1.2 (unchanged kind; see its revision history, 2026_12_28) |
 
 ### Templates_2026_12_24b: Template v1.10
 

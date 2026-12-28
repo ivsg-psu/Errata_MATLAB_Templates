@@ -19,7 +19,7 @@
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -183,8 +183,8 @@ grid(demoAxes,'on');
 axis(demoAxes,'equal');
 xlim(demoAxes,[-2 8]);
 ylim(demoAxes,[-2 8]);
-xlabel(demoAxes,'x (m)');
-ylabel(demoAxes,'y (m)');
+xlabel(demoAxes,'X [m]');
+ylabel(demoAxes,'Y [m]');
 
 % Stage 2: the path and its point names
 if stage >= 2

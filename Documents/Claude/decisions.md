@@ -241,3 +241,8 @@ Affects: W062.
 "B: Solid lines only": no dotted and no dashed lines in demos; lines are told apart by color, width or marker.  ← Q085
 Why: not stated by Sean. It extends Sean's 2026-12-26 words, "Avoid dotted lines in demos" (request Kit W124).
 Affects: W064: the closestPoint, slidingWindow, smoothSignal and measurePath demos, their explanation files and pictures.
+
+## D044 · 2026-12-28 09:07 ET · Sean Brennan
+"X- and Y-axis labels are usually capitalized, and units are in []. So, for example, Demo 5, Panel 5 would be: "Time [s]" and "Signal [V]". Since Templates is the exemplar, let's fix this minor detail throughout."  ← T008
+Why: other repos copy the template's look.
+Affects: W064: all seven demos, the test scripts' timing plots, rule 14 of the DemoScripts design file. The example function's own plot keeps "X" and "Y": the function takes any unit.

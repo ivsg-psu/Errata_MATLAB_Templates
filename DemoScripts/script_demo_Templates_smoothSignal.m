@@ -20,7 +20,7 @@
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -190,8 +190,8 @@ halfWindow = (sceneData.WindowSize-1)/2;
 grid(demoAxes,'on');
 xlim(demoAxes,[0 10]);
 ylim(demoAxes,[-2 2]);
-xlabel(demoAxes,'time (s)');
-ylabel(demoAxes,'signal (V)');
+xlabel(demoAxes,'Time [s]');
+ylabel(demoAxes,'Signal [V]');
 
 % Stage 2: the true signal
 if stage >= 2

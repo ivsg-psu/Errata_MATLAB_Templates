@@ -1,5 +1,5 @@
 # Work queue: Templates   (updated 2026-12-28)
-Next IDs: Q086 · S001 · W066 · D044 · T009 · B002 · L013 · R001
+Next IDs: Q086 · S001 · W066 · D045 · T009 · B002 · L013 · R001
 <!-- Kit v0.9. Read at session start by the startup hook (first ~120 lines), so keep the important parts near the top and the file under ~150 lines. Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,29 +12,9 @@ Next IDs: Q086 · S001 · W066 · D044 · T009 · B002 · L013 · R001
 - **Mailbox**: `%USERPROFILE%\Desktop\Claude\Requests\<Repo>\`, where repos leave each other requests (`REQ_`) and receipts (`RCPT_`).
 
 ## Priorities
-*As of: 2026-12-28 08:36*
+*As of: 2026-12-28 09:14*
 
-### #1 The next template release has a fast demo player, clearer demo rules, and a place for deprecated code
-*Three requests from other repos, taken 2026-12-28. All three are built and pass their hidden tests; none is released. Sean's look at the changed demos is left, then the release.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** fix a slowdown in the demo player, add two rules for demos (solid lines only, a unit on every number), and write down where deprecated functions go.
-- **Why:** repos that copy the template also copy its slowdown and its habits; without a written place for deprecated code, a release elsewhere was stopped.
-- **Then:** Claude prepares the release (notes, version lines, release check), then asks Sean for one merge and release.
-- **Next by:** Sean
-- **Next:** T008, a look at three demos on screen.
-- **Sean's part:** Light: T008; merge and release.
-- **Duration:** Claude not estimated, Sean 15 min (a guess)
-- **Can start:** now
-- **Waits on:** Sean's result for T008
-- **As of:** 2026-12-28 08:36
-- **W-items:**
-  - W065 (Claude, waiting): demo steps stay fast when a demo's own drawing touches the plot's toolbar (request VertexSkeleton W069). Fixed and tested 2026-12-28 (case 90006 failed before, passes after; toolbars left over 80 steps: 80 before, 1 after); next: `Done:` on the receipt. Resumes when: the release's last commit is made
-  - T008 (Sean, light): the look of the solid lines and units in demos 1, 5 and 7
-  - W063 (Claude, waiting): the README says deprecated functions and their wrappers go in `Functions/DEPRECATED/` (request Kit W130). Written and tested 2026-12-28 (`claudeRun_deprecatedFolderW063`): the folder is on the path, with and without DebugTools; the release check leaves it out. Two of its rules (what a wrapper does, which names are allowed) are the Kit's reading, not Sean's words; next: `Done:` on the receipt. Resumes when: the release's last commit is made
-  - W064 (Claude, waiting): solid lines only in the demos, and a unit on every axis and number (request Kit W124, D043). Done in all seven demos, their explanation files and pictures 2026-12-28; the rules are 13 and 14 in the DemoScripts design file; next: `Done:` on the receipt. Resumes when: T008 passed and the release's last commit is made
-
-### #2 The template has a form for class files and their test scripts
+### #1 The template has a form for class files and their test scripts
 *The template covers functions, tests and demos, but not classes. GPSClass released the first class under template v1.10 with a form its agent chose. Sean chose that form as the starting point (D042); each point still gets Sean's review.*
 - **Status:** Now
 - **Goal:** G2
@@ -45,7 +25,7 @@ Next IDs: Q086 · S001 · W066 · D044 · T009 · B002 · L013 · R001
 - **Sean's part:** Heavy: review the example class point by point.
 - **Duration:** not estimated yet
 - **Can start:** now
-- **As of:** 2026-12-28 08:04
+- **As of:** 2026-12-28 09:14
 - **W-items:**
   - W062 (Claude, now): a class form is in a template release (requests Kit W131, W132, W134, read together); next: draft the example class and its test script from GPSClass's form
 
@@ -70,7 +50,7 @@ Next IDs: Q086 · S001 · W066 · D044 · T009 · B002 · L013 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- T008 (W064): run `script_demo_Templates`, then demos 1, 5 and 7 from its menu. Judge the look only: do the lines tell apart easily now that all are solid, and do the units read well? Steps in `Documents/Documentation_Templates_DemoScripts.md`, "Tests for the user".
+- (T008 passed 2026-12-28 09:07, solid lines and units in demos 1, 5 and 7, on screen; Sean asked for axis labels like "Time [s]", done: results in the DemoScripts design file's Change log.)
 - (T006 passed 2026-12-24 21:35, Sean: "TOO6 - pass": the plot's own title, and a color bar while the window is dragged, on screen.)
 - (T007 passed 2026-12-24 21:43, Sean: "T007 pass - good warning": the demo run from a throwaway clone in Sean's OneDrive.)
 - (T005 passed 2026-12-22 10:40, the v1.7 navigator and menu, on screen: results in the DemoScripts design file's Change log.)
@@ -103,6 +83,10 @@ Next IDs: Q086 · S001 · W066 · D044 · T009 · B002 · L013 · R001
 - (From the old "Parked / Someday": none; W006 and W007, parked 2026-12-06 03:37, became kit change requests at 10:57; W006 closed 2026-12-10, D016.)
 
 ## Done (last two weeks)
+- 2026-12-28 W063, W064, W065: closed by the release Templates_2026_12_28 (template v1.11; MRG007). Tests, hidden, 09:12 to 09:14: release check 121 sections run, 121 passed (`claudeRun_releaseCheckTemplates`); `claudeRun_testPanelDemosTemplates`, `claudeRun_testBootstrapV18`, `claudeRun_testBootstrapV18network` passed.
+  - W065 (VertexSkeleton W069): the demo player deletes the plot's old toolbars at each step (case 90006 failed before, passes after; over 80 steps, 80 toolbars left before, 1 after).
+  - W063 (Kit W130): README, "Deprecated functions and old names": `Functions/DEPRECATED`. Tested (`claudeRun_deprecatedFolderW063`): on the path with and without DebugTools; the release check leaves it out. What a wrapper does, and which names are allowed there, are the Kit's reading, not Sean's words.
+  - W064 (Kit W124; D043, D044): solid lines only, a unit on every axis and number, axis labels like "Time [s]"; rules 13 and 14 of the DemoScripts design file. T008 passed on screen 09:07.
 - 2026-12-25 W057 (D041): the idea of a hook that refuses commits on `main` is with the kit, taken as its W116, not built yet. Closed here on Sean's word: the kit's result changes nothing in Templates. Until the hook exists, the written rule stands (`CLAUDE.md`, Gotchas, L012).
 - 2026-12-24 W056: DebugTools' release check ends with a count of passed and failed test sections, names the failed ones, and returns the results (release DebugTools_2026_12_24, its W076). Checked here about 23:47: with a test made to fail it says so last (`claudeRun_failingReleaseCheckW056`); Templates' own check: 119 sections run, 119 passed (`claudeRun_releaseCheckTemplates`, which now also stops on a failure). The installer updated itself to this release.
 - 2026-12-24 W053: the kit's style skill allows names for families of three or more functions (its W114, Kit commit 53fe910); the new words read in the installed skill `matlab-ivsg-style`, MUST 1, 22:54.
