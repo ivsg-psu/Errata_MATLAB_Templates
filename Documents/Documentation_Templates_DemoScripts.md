@@ -6,8 +6,9 @@
 
 ## Review now
 
-- Nothing waiting: T005 passed (2026-12-22 10:40; results in the Change log).
+- Nothing waiting: T008 passed (2026-12-28 09:07; results in the Change log).
 - New in this file for v1.7: section 3, rules 1, 3, 4 and 10, and the new rules 11 and 12.
+- New in this file for v1.11 (2026-12-28, release Templates_2026_12_28): section 3, rules 13 (solid lines only) and 14 (a unit on every number).
 
 ## 1. What it is for
 
@@ -24,7 +25,7 @@ So demo scripts go in their own folder, `DemoScripts/`, beside `Functions/` (Sea
 2. **On the path:** `'DemoScripts'` is listed in the demo's `repoSettings.ProjectFolders` (EDIT HERE), so its scripts can be run by name.
 3. **Names:** `script_demo_<Repo>_<topic>.m`, where `<topic>` is lowerCamelCase and says what the demo shows (`script_demo_Templates_measurePath`). The short name `<Repo>` keeps names unique when several repos are on the path.
 4. **What is in one:** one demo, on one topic, that a person can read top to bottom. Each script:
-   - starts with a header: its name, what it shows, how to run it (by name, and with `demoStartPanel`), the written-by line, and the line `% IVSG template: demo script v2.1 (YYYY-MM-DD)`;
+   - starts with a header: its name, what it shows, how to run it (by name, and with `demoStartPanel`), the written-by line, and the line `% IVSG template: demo script v2.2 (YYYY-MM-DD)`;
    - has a REVISION HISTORY and a TO-DO, like every template file;
    - checks first that the repo is set up (the repo's function and `fcn_<Repo>_demoPanels` are on the path), and if not, stops with an error that says to run `script_demo_<Repo>` first;
    - uses only the repo's functions and its installed libraries; it installs nothing and changes no path;
@@ -67,6 +68,9 @@ Standard practice for every demo. Sean's rules of 2026-12-06 12:41 still hold (t
     4. What helped there: link the legend to a stand-in, `scatter(ax, NaN, NaN, ...)`, not to a plot that grows (15 to 28 ms); read `geolimits` once, not every frame (22 ms); move the map's camera along the route once before playing, behind a waitbar, so its tiles are loaded (jumps of 0.6 to 1.8 s).
     5. What did not help there: hiding axes toolbars, turning off interactions, legend `AutoUpdate` off, `drawnow limitrate`.
     6. Time a long run, not just the first frames: something left behind at each step shows only later (the navigator's test case 90004).
+
+13. **Solid lines only** (Sean, 2026-12-26 and 2026-12-28; W064, D043): no dotted and no dashed lines in a demo. Lines are told apart by color, width or a marker. Where two lines run over each other, the lower one is wide and the upper one narrow, so both show (smoothSignal, slidingWindow).
+14. **A unit on every axis and on every number** (Sean, 2026-12-26; W064), in the plot, the legend and the narration: "s = 5 m", "(3 m, 4 m)". **Axis labels** start with a capital letter and give the unit in square brackets: "Time [s]", "Signal [V]", "X [m]" (Sean, 2026-12-28, T008); the plots of the test scripts too. Counts and fractions have none. The unit is the example's own choice; the functions still take any unit. The demo's script and its explanation file say so in one line.
 
 ## 4. The examples in this repo
 
@@ -126,7 +130,7 @@ Run with `matlab -batch "<script>" -noFigureWindows -sd "<Project_Templates>\scr
 
 ## Tests for the user
 
-(none open: T005 passed 2026-12-22; see the Change log)
+(none open: T008 passed 2026-12-28; see the Change log)
 
 ## Open questions
 
@@ -156,6 +160,10 @@ Run with `matlab -batch "<script>" -noFigureWindows -sd "<Project_Templates>\scr
   - The menu's Close during demo 1 of Play all stops everything: "Confirmed."
   - Demo 7, panel 2, with Play, Pause and 0.25x: "Confirmed. Smooth, buttons do not blank."
   - The zoom controls' place and look: "Confirmed. Looks good".
+- 2026-12-28, Sean Brennan (W064, from the kit's request W124; D043): rules 13 and 14 of section 3. "Avoid dotted lines in demos", units on x and y (both 2026-12-26, about another repo's demo), and "Solid lines only" (Q085 B). Claude changed the seven demos, their explanation files and pictures: paths in meters, signals in volts (Claude's choice of units).
+- 2026-12-28 09:07, Sean Brennan, T008 (solid lines and units, on screen), passed:
+  - Demo 1, the orange closing segment against the blue path: "Yes, very easily differentiated". Demo 5, the red average over the wide gray signal: "Yes". Demo 7, purple changes, blue amplitude, orange frequency: "Yes, clearly".
+  - The units: "Yes. X- and Y-axis labels are usually capitalized, and units are in []. So, for example, Demo 5, Panel 5 would be: "Time [s]" and "Signal [V]". Since Templates is the exemplar, let's fix this minor detail throughout." Done in all seven demos and the test scripts' timing plots; rule 14 says so.
 
 ## Sources
 

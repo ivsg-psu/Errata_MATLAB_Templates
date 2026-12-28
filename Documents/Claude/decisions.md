@@ -226,3 +226,23 @@ Affects: W052, W054, W055; `Functions/fcn_Templates_demoPanels.m` and its test s
 "Let's merge to close out nearly all cards now." Release W052, W054 and W055 now, as Templates_2026_12_24b (template v1.10). Supersedes D039 item 1 (wait for the next code change).
 In the same message: then check Dijkstra's remark on the release check (W056), look at the title room and color bars on screen (W058), investigate the figure size and the slower steps in hidden runs (W059, W060), send the kit the idea of a hook that refuses commits on `main` (W057), and test the cloud-folder warning with Sean's OneDrive "if the setup is clear" (W061).
 Affects: W052, W054, W055, W056-W061.
+
+## D041 · 2026-12-25 00:15 ET · Sean Brennan
+"Let's mark W067 as done in Templates. There's nothing in that reply or in Kit's work that changes code or templates within Kit, so it's silly to leave that card open simply for a verification that, effectively, won't change anything in Templates." (Sean corrected the number right after: "W057".)
+Why: a card that only waits to verify another repo's work, with no effect on Templates, is not open work here.
+Affects: W057.
+
+## D042 · 2026-12-28 08:04 ET · Sean Brennan
+"A: GPSClass's form": the template's form for class files starts from the one GPSClass released; Claude drafts an example class and its test script from it, and Sean reviews it point by point.  ← Q084
+Why: not stated by Sean. (The option's known weak point: the form is shaped by a single class.)
+Affects: W062.
+
+## D043 · 2026-12-28 08:04 ET · Sean Brennan
+"B: Solid lines only": no dotted and no dashed lines in demos; lines are told apart by color, width or marker.  ← Q085
+Why: not stated by Sean. It extends Sean's 2026-12-26 words, "Avoid dotted lines in demos" (request Kit W124).
+Affects: W064: the closestPoint, slidingWindow, smoothSignal and measurePath demos, their explanation files and pictures.
+
+## D044 · 2026-12-28 09:07 ET · Sean Brennan
+"X- and Y-axis labels are usually capitalized, and units are in []. So, for example, Demo 5, Panel 5 would be: "Time [s]" and "Signal [V]". Since Templates is the exemplar, let's fix this minor detail throughout."  ← T008
+Why: other repos copy the template's look.
+Affects: W064: all seven demos, the test scripts' timing plots, rule 14 of the DemoScripts design file. The example function's own plot keeps "X" and "Y": the function takes any unit.

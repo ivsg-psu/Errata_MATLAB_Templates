@@ -19,7 +19,7 @@
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -50,6 +50,11 @@
 % 2026_12_22 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - The narration's labels are the panel numbers ("Panel 3:"), as the
 %   % figure counts them, where "Step 1" was on panel 3 (Templates D034)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Solid lines only (the closing segment is orange, no longer dashed), and
+%   % a unit (m) on both axes and on every number (the kit's request W124;
+%   % Templates W064, D043)
 
 % TO-DO:
 %
@@ -85,6 +90,7 @@ else
 end
 
 %% The work: every result the panels show, computed first
+% The path, in meters (this example's choice: the function takes any unit)
 pathXY = [0 0; 3 4; 3 8; 0 8];
 numPoints = size(pathXY,1);
 [totalLength, cumulativeDistance] = fcn_Templates_calculatePathLength(pathXY);
@@ -105,15 +111,15 @@ drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sce
 panels = [ ...
 	fcn_INTERNAL_makePanel({'Panel 1 (goal): find the length of a path, and the distance along it to each point'}, ...
 	1, secondsPerStep, drawStage(1)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 2 (setup): %.0f points, visited in order P1 to P%.0f (no units)', numPoints, numPoints)}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 2 (setup): %.0f points, visited in order P1 to P%.0f, in meters', numPoints, numPoints)}, ...
 	1, secondsPerStep, drawStage(2)); ...
 	fcn_INTERNAL_makePanel({'Panel 3: each segment''s length, one segment at a time'}, ...
 	numPoints-1, secondsPerStep, drawStage(3)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 4: adding the segments gives s at each point; the path is %.1f long', totalLength)}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 4: adding the segments gives s at each point; the path is %.1f m long', totalLength)}, ...
 	1, secondsPerStep, drawStage(4)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 5: IsClosed=true adds the segment from P%.0f back to P1: the loop is %.1f long', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 5: IsClosed=true adds the segment from P%.0f back to P1: the loop is %.1f m long', ...
 	numPoints, totalLengthClosed)}, 1, secondsPerStep, drawStage(5)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 6 (summary): the open path is %.1f long, the closed loop %.1f.', totalLength, totalLengthClosed); ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 6 (summary): the open path is %.1f m long, the closed loop %.1f m.', totalLength, totalLengthClosed); ...
 	'Notice: s at each point is the running sum of the segment lengths.'; ...
 	['Press the ' char(215) ' button (or q) to end the demo; the arrow keys step back and forward through it.']}, ...
 	1, secondsPerStep, drawStage(5))];
@@ -154,10 +160,10 @@ pathXY = sceneData.PathXY;
 numPoints = size(pathXY,1);
 grid(demoAxes,'on');
 axis(demoAxes,'equal');
-xlim(demoAxes,[-2 6]);
+xlim(demoAxes,[-3 5]);
 ylim(demoAxes,[-1 10]);
-xlabel(demoAxes,'x');
-ylabel(demoAxes,'y');
+xlabel(demoAxes,'X [m]');
+ylabel(demoAxes,'Y [m]');
 
 % Stage 2: the path's points
 if stage >= 2
@@ -182,11 +188,11 @@ if stage >= 3
 			set(segmentLine, 'HandleVisibility', 'off'); % one legend entry for all segments
 		end
 		middleXY = mean(segmentXY,1);
-		text(demoAxes, middleXY(1), middleXY(2), sprintf('%.0f', sceneData.SegmentLengths(ith_segment)), ...
+		text(demoAxes, middleXY(1), middleXY(2), sprintf('%.0f m', sceneData.SegmentLengths(ith_segment)), ...
 			'BackgroundColor', 'w', 'EdgeColor', 'b', 'HorizontalAlignment', 'center');
 	end
 	if 3 == stage
-		stepLines = {sprintf('Segment P%.0f to P%.0f is %.1f long (a straight line)', ...
+		stepLines = {sprintf('Segment P%.0f to P%.0f is %.1f m long (a straight line)', ...
 			stepIndex, stepIndex+1, sceneData.SegmentLengths(stepIndex))};
 	end
 end
@@ -195,19 +201,20 @@ end
 if stage >= 4
 	plot(demoAxes, NaN, NaN, 'rs', 'DisplayName', 's: distance along the path');
 	for ith_point = 1:numPoints
-		text(demoAxes, pathXY(ith_point,1)-0.3, pathXY(ith_point,2)+0.5, ...
-			sprintf('s = %.0f', sceneData.CumulativeDistance(ith_point)), 'Color', 'r', 'HorizontalAlignment', 'right');
+		text(demoAxes, pathXY(ith_point,1)-0.3, pathXY(ith_point,2)+0.8, ...
+			sprintf('s = %.0f m', sceneData.CumulativeDistance(ith_point)), 'Color', 'r', 'HorizontalAlignment', 'right');
 	end
 end
 
 % Stage 5: the closing segment, from the last point back to the first
 if stage >= 5
 	closingXY = pathXY([numPoints 1],:);
-	plot(demoAxes, closingXY(:,1), closingXY(:,2), 'b--', 'LineWidth', 2, ...
+	closingColor = [0.85 0.55 0.0]; % orange, to tell it from the path's own segments
+	plot(demoAxes, closingXY(:,1), closingXY(:,2), '-', 'Color', closingColor, 'LineWidth', 2, ...
 		'DisplayName', 'Closing segment (IsClosed=true)');
 	middleXY = mean(closingXY,1);
-	text(demoAxes, middleXY(1), middleXY(2), sprintf('%.0f', sceneData.ClosingLength), ...
-		'BackgroundColor', 'w', 'EdgeColor', 'b', 'HorizontalAlignment', 'center');
+	text(demoAxes, middleXY(1), middleXY(2), sprintf('%.0f m', sceneData.ClosingLength), ...
+		'BackgroundColor', 'w', 'EdgeColor', closingColor, 'HorizontalAlignment', 'center');
 end
 
 if stage >= 2

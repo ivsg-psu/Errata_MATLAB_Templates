@@ -1,6 +1,6 @@
 # Demo: find the point on a path closest to a given point
 
-*Script `DemoScripts/script_demo_Templates_closestPoint.m`; it uses `fcn_Templates_calculatePathLength` for the distance along the path. Menu option 6 of `script_demo_Templates`.*
+*Script `DemoScripts/script_demo_Templates_closestPoint.m`; it uses `fcn_Templates_calculatePathLength` for the distance along the path. Menu option 6 of `script_demo_Templates`. Lengths are in meters: that unit belongs to this example; the function takes any unit.*
 
 ## How to run it
 
@@ -18,10 +18,10 @@ demoStartPanel = 3; script_demo_Templates_closestPoint
 | Panel | What it shows | What to notice |
 |---|---|---|
 | 1 of 6 | The goal: where the path comes nearest to a point Q, and how far along the path that is | Nearest to the path, not just to its points |
-| 2 of 6 | The setup: a path of 3 segments, and Q = (3, 3) (yellow) | |
-| 3 of 6 (3 steps) | Each segment's closest point to Q, one per step, with its distance (dotted) | 3.00, then 2.50, then 1.80 |
+| 2 of 6 | The setup: a path of 3 segments, and Q = (3 m, 3 m) (yellow) | |
+| 3 of 6 (3 steps) | Each segment's closest point to Q, one per step, with its distance (thin gray lines) | 3.00 m, then 2.50 m, then 1.80 m |
 | 4 of 6 | The nearest of the three (red, a star) | It lies inside segment P3 to P4, not at one of the path's points |
-| 5 of 6 | How far along the path it is (green) | s = 10.01: P3 is at s = 7.61 (segments of 4 and 3.61), plus 0.48 of that segment's 5.00 |
+| 5 of 6 | How far along the path it is (green) | s = 10.01 m: P3 is at s = 7.61 m (segments of 4 m and 3.61 m), plus a fraction 0.48 of that segment's 5.00 m |
 | 6 of 6 | The summary | The nearest point need not be one of the path's own points |
 
 ## The idea
@@ -37,7 +37,7 @@ closestXY = pathXY(k,:) + f*segmentVector;
 
 ## The last panel
 
-![The last panel of the demo: the path, the point Q, dotted lines to each segment's closest point with their distances, the nearest in red with a star, and the path up to it in green](../Images/DemoExplanation_closestPoint_lastPanel.png)
+![The last panel of the demo: the path, the point Q, thin gray lines to each segment's closest point with their distances, the nearest in red with a star, and the path up to it in green](../Images/DemoExplanation_closestPoint_lastPanel.png)
 
 ## Try this
 

@@ -20,7 +20,7 @@
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -44,6 +44,11 @@
 % 2026_12_22 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - The narration's labels are the panel numbers ("Panel 3:"), as the
 %   % figure counts them, where "Step 1" was on panel 3 (Templates D034)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - A unit (m) on both axes and on every number (the kit's request W124;
+%   % Templates W064); the s labels moved to the upper left of each point,
+%   % where the longer text covers nothing
 
 % TO-DO:
 %
@@ -53,7 +58,7 @@
 
 %% Settings for this demo
 secondsPerStep = 2; % how long each step shows while playing
-spacing = 2;        % the even spacing wanted along the path
+spacing = 2;        % the even spacing wanted along the path, in meters
 
 %% Check that this repo is set up
 % Demo scripts use the repo's functions, so the path must be set first.
@@ -80,7 +85,8 @@ else
 end
 
 %% The work: every result the panels show, computed first
-% A path whose points are unevenly spaced
+% A path whose points are unevenly spaced, in meters (this example's
+% choice: the function takes any unit)
 pathXY = [0 0; 4 0; 4 3; 8 6];
 
 % The distance along the path at each of its points
@@ -108,17 +114,17 @@ sceneData.Spacing = spacing;
 % (its "stage"), from scratch, so any panel can be shown again.
 drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sceneData, stage);
 panels = [ ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 1 (goal): replace the path''s points with points every %.0f units along it', spacing)}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 1 (goal): replace the path''s points with points every %.0f m along it', spacing)}, ...
 	1, secondsPerStep, drawStage(1)); ...
 	fcn_INTERNAL_makePanel({sprintf('Panel 2 (setup): a path of %.0f points, with segments of different lengths', size(pathXY,1))}, ...
 	1, secondsPerStep, drawStage(2)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 3: s, the distance along the path, at each point (%s): %.1f in all', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 3: s, the distance along the path, at each point (%s m): %.1f m in all', ...
 	mat2str(cumulativeDistance'), totalLength)}, 1, secondsPerStep, drawStage(3)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 4: new points at s = %s, found by interpolating x and y in s', mat2str(wantedDistance'))}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 4: new points at s = %s m, found by interpolating x and y in s', mat2str(wantedDistance'))}, ...
 	1, secondsPerStep, drawStage(4)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 5: check: joined by straight lines, the new points make a path %.2f long, not %.1f', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 5: check: joined by straight lines, the new points make a path %.2f m long, not %.1f m', ...
 	newTotalLength, totalLength)}, 1, secondsPerStep, drawStage(5)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 6 (summary): %.0f new points, every %.0f units along the %.1f-long path.', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 6 (summary): %.0f new points, every %.0f m along the path, which is %.1f m long.', ...
 	size(newXY,1), spacing, totalLength); ...
 	'Notice: the spacing is even along the path; where it turns a corner, the straight gap (red) is shorter.'; ...
 	['Press the ' char(215) ' button (or q) to end the demo; the arrow keys step back and forward through it.']}, ...
@@ -159,10 +165,10 @@ pathXY = sceneData.PathXY;
 newXY = sceneData.NewXY;
 grid(demoAxes,'on');
 axis(demoAxes,'equal');
-xlim(demoAxes,[-1 11]);
+xlim(demoAxes,[-2 10]);
 ylim(demoAxes,[-2 8]);
-xlabel(demoAxes,'x');
-ylabel(demoAxes,'y');
+xlabel(demoAxes,'X [m]');
+ylabel(demoAxes,'Y [m]');
 
 % Stage 2: the path's own points
 if stage >= 2
@@ -170,11 +176,12 @@ if stage >= 2
 		'DisplayName', 'The path''s own points');
 end
 
-% Stage 3: s at each of the path's points
+% Stage 3: s at each of the path's points, up and to the left of each, where
+% no line runs and no gap's length is written
 if stage >= 3
 	for ith_point = 1:size(pathXY,1)
-		text(demoAxes, pathXY(ith_point,1)+0.3, pathXY(ith_point,2)-0.6, ...
-			sprintf('s = %.0f', sceneData.CumulativeDistance(ith_point)), 'Color', 'b');
+		text(demoAxes, pathXY(ith_point,1)-0.3, pathXY(ith_point,2)+0.5, ...
+			sprintf('s = %.0f m', sceneData.CumulativeDistance(ith_point)), 'Color', 'b', 'HorizontalAlignment', 'right');
 	end
 end
 
@@ -186,7 +193,7 @@ if stage >= 5
 			middleXY = mean(newXY(ith_gap:ith_gap+1,:),1);
 			plot(demoAxes, newXY(ith_gap:ith_gap+1,1), newXY(ith_gap:ith_gap+1,2), 'r-', 'LineWidth', 2.5, ...
 				'HandleVisibility', 'off');
-			text(demoAxes, middleXY(1)+0.35, middleXY(2), sprintf('%.2f', sceneData.StraightGaps(ith_gap)), ...
+			text(demoAxes, middleXY(1)+0.35, middleXY(2), sprintf('%.2f m', sceneData.StraightGaps(ith_gap)), ...
 				'Color', 'r', 'HorizontalAlignment', 'left', 'BackgroundColor', 'w');
 		end
 	end
@@ -195,7 +202,7 @@ end
 % Stage 4: the new points, evenly spaced along the path
 if stage >= 4
 	plot(demoAxes, newXY(:,1), newXY(:,2), 'o', 'MarkerSize', 9, 'MarkerFaceColor', [0.2 0.7 0.3], ...
-		'MarkerEdgeColor', 'k', 'DisplayName', sprintf('New points, every %.0f along the path', sceneData.Spacing));
+		'MarkerEdgeColor', 'k', 'DisplayName', sprintf('New points, every %.0f m along the path', sceneData.Spacing));
 end
 if stage >= 5
 	plot(demoAxes, NaN, NaN, 'r-', 'LineWidth', 2.5, 'DisplayName', 'A straight gap shorter than the spacing');

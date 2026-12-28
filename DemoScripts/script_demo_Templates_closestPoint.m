@@ -19,7 +19,7 @@
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -48,6 +48,10 @@
 % 2026_12_22 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - The narration's labels are the panel numbers ("Panel 3:"), as the
 %   % figure counts them, where "Step 1" was on panel 3 (Templates D034)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Solid lines only, and a unit (m) on both axes and on every number (the
+%   % kit's request W124; Templates W064, D043)
 
 % TO-DO:
 %
@@ -83,7 +87,8 @@ else
 end
 
 %% The work: every result the panels show, computed first
-% The path and the point Q
+% The path and the point Q, in meters (this example's choice: the function
+% takes any unit)
 pathXY = [0 0; 4 0; 6 3; 2 6];
 queryXY = [3 3];
 numSegments = size(pathXY,1) - 1;
@@ -129,16 +134,16 @@ drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sce
 panels = [ ...
 	fcn_INTERNAL_makePanel({'Panel 1 (goal): find where a path comes nearest to a point Q, and how far along the path that is'}, ...
 	1, secondsPerStep, drawStage(1)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 2 (setup): a path of %.0f segments, and the point Q = (%.0f, %.0f)', numSegments, queryXY(1), queryXY(2))}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 2 (setup): a path of %.0f segments, and the point Q = (%.0f m, %.0f m)',numSegments, queryXY(1), queryXY(2))}, ...
 	1, secondsPerStep, drawStage(2)); ...
 	fcn_INTERNAL_makePanel({'Panel 3: the closest point to Q on each segment, one segment at a time'}, ...
 	numSegments, secondsPerStep, drawStage(3)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 4: the nearest of the %.0f is on segment P%.0f to P%.0f, %.2f from Q', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 4: the nearest of the %.0f is on segment P%.0f to P%.0f, %.2f m from Q', ...
 	numSegments, nearestSegment, nearestSegment+1, nearestDistance)}, 1, secondsPerStep, drawStage(4)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 5: it is s = %.2f along the path: P%.0f is at s = %.2f, plus %.2f of that segment''s %.2f', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 5: it is s = %.2f m along the path: P%.0f is at s = %.2f m, plus a fraction %.2f of that segment''s %.2f m', ...
 	stationOfNearest, nearestSegment, cumulativeDistance(nearestSegment), closestFraction(nearestSegment), ...
 	segmentLengths(nearestSegment))}, 1, secondsPerStep, drawStage(5)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 6 (summary): the path comes nearest to Q at (%.2f, %.2f), %.2f away, s = %.2f along the path.', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 6 (summary): the path comes nearest to Q at (%.2f m, %.2f m), %.2f m away, s = %.2f m along the path.', ...
 	nearestXY(1), nearestXY(2), nearestDistance, stationOfNearest); ...
 	'Notice: the nearest point need not be one of the path''s own points: here it is inside a segment.'; ...
 	['Press the ' char(215) ' button (or q) to end the demo; the arrow keys step back and forward through it.']}, ...
@@ -184,8 +189,8 @@ grid(demoAxes,'on');
 axis(demoAxes,'equal');
 xlim(demoAxes,[-1 9]);
 ylim(demoAxes,[-1 8]);
-xlabel(demoAxes,'x');
-ylabel(demoAxes,'y');
+xlabel(demoAxes,'X [m]');
+ylabel(demoAxes,'Y [m]');
 
 % Stage 2: the path and the point Q
 if stage >= 2
@@ -208,7 +213,7 @@ if stage >= 3
 	end
 	for ith_segment = 1:numSegmentsShown
 		gapLine = plot(demoAxes, [queryXY(1) closestXY(ith_segment,1)], [queryXY(2) closestXY(ith_segment,2)], ...
-			':', 'Color', [0.4 0.4 0.4], 'LineWidth', 1.5, 'DisplayName', 'From Q to each segment''s closest point');
+			'-', 'Color', [0.4 0.4 0.4], 'LineWidth', 1.5, 'DisplayName', 'From Q to each segment''s closest point');
 		if ith_segment > 1
 			set(gapLine, 'HandleVisibility', 'off'); % one legend entry for all of them
 		end
@@ -216,7 +221,7 @@ if stage >= 3
 			'MarkerFaceColor', 'w', 'HandleVisibility', 'off');
 	end
 	if 3 == stage
-		stepLines = {sprintf('On segment P%.0f to P%.0f, the closest point to Q is %.2f away', ...
+		stepLines = {sprintf('On segment P%.0f to P%.0f, the closest point to Q is %.2f m away', ...
 			stepIndex, stepIndex+1, sceneData.ClosestDistance(stepIndex))};
 	end
 end
@@ -226,22 +231,22 @@ end
 if stage >= 5
 	alongXY = [pathXY(1:sceneData.NearestSegment,:); sceneData.NearestXY];
 	plot(demoAxes, alongXY(:,1), alongXY(:,2), 'g-', 'LineWidth', 4, ...
-		'DisplayName', sprintf('Along the path to it: s = %.2f', sceneData.StationOfNearest));
+		'DisplayName', sprintf('Along the path to it: s = %.2f m', sceneData.StationOfNearest));
 end
 
 % Stage 4: the nearest of the closest points
 if stage >= 4
 	nearestXY = sceneData.NearestXY;
 	plot(demoAxes, [queryXY(1) nearestXY(1)], [queryXY(2) nearestXY(2)], 'r-', 'LineWidth', 2.5, ...
-		'DisplayName', sprintf('Nearest: %.2f away', sceneData.NearestDistance));
+		'DisplayName', sprintf('Nearest: %.2f m away', sceneData.NearestDistance));
 	plot(demoAxes, nearestXY(1), nearestXY(2), 'p', 'MarkerSize', 18, 'MarkerFaceColor', 'r', ...
-		'MarkerEdgeColor', 'k', 'DisplayName', sprintf('Closest point on the path (%.2f, %.2f)', nearestXY(1), nearestXY(2)));
+		'MarkerEdgeColor', 'k', 'DisplayName', sprintf('Closest point on the path (%.2f m, %.2f m)', nearestXY(1), nearestXY(2)));
 end
 
 % The distance labels last, so they stay readable above every line
 for ith_segment = 1:numSegmentsShown
 	middleXY = (queryXY + closestXY(ith_segment,:))/2;
-	text(demoAxes, middleXY(1), middleXY(2), sprintf('%.2f', sceneData.ClosestDistance(ith_segment)), ...
+	text(demoAxes, middleXY(1), middleXY(2), sprintf('%.2f m', sceneData.ClosestDistance(ith_segment)), ...
 		'BackgroundColor', 'w', 'EdgeColor', [0.4 0.4 0.4], 'HorizontalAlignment', 'center');
 end
 

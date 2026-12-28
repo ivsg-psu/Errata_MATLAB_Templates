@@ -19,7 +19,7 @@
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -48,6 +48,10 @@
 % 2026_12_22 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - The narration's labels are the panel numbers ("Panel 3:"), as the
 %   % figure counts them, where "Step 1" was on panel 3 (Templates D034)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - A unit (m) on both axes and on every number (the kit's request W124;
+%   % Templates W064)
 
 % TO-DO:
 %
@@ -83,6 +87,7 @@ else
 end
 
 %% The work: every result the panels show, computed first
+% The path, in meters (this example's choice: the function takes any unit)
 pathXY = [0 0; 5 0; 5 4; 1 7];
 numPoints = size(pathXY,1);
 
@@ -125,16 +130,16 @@ panels = [ ...
 	1, secondsPerStep, drawStage(1)); ...
 	fcn_INTERNAL_makePanel({sprintf('Panel 2 (setup): a path of %.0f points, P1 to P%.0f, with segments of different lengths', numPoints, numPoints)}, ...
 	1, secondsPerStep, drawStage(2)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 3: the distance along the path, s, at each point; the whole path is %.1f long', totalLength)}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 3: the distance along the path, s, at each point; the whole path is %.1f m long', totalLength)}, ...
 	1, secondsPerStep, drawStage(3)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 4: half of %.1f is %.1f; s passes %.1f between P%.0f (s = %.0f) and P%.0f (s = %.0f)', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 4: half of %.1f m is %.1f m; s passes %.1f m between P%.0f (s = %.0f m) and P%.0f (s = %.0f m)', ...
 	totalLength, halfDistance, halfDistance, segmentIndex, cumulativeDistance(segmentIndex), ...
 	segmentIndex+1, cumulativeDistance(segmentIndex+1))}, 1, secondsPerStep, drawStage(4)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 5: go %.1f of the segment''s %.1f (a fraction %.2f) past P%.0f: the halfway point', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 5: go %.1f m of the segment''s %.1f m (a fraction %.2f) past P%.0f: the halfway point', ...
 	distanceIntoSegment, segmentLength, fractionOfSegment, segmentIndex)}, 1, secondsPerStep, drawStage(5)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 6: check: the path up to the point is %.1f long, the rest %.1f', firstHalfLength, secondHalfLength)}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 6: check: the path up to the point is %.1f m long, the rest %.1f m', firstHalfLength, secondHalfLength)}, ...
 	1, secondsPerStep, drawStage(6)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 7 (summary): halfway along this %.1f-long path is (%.1f, %.1f), on the segment P%.0f to P%.0f.', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 7 (summary): halfway along this path, %.1f m long, is (%.1f m, %.1f m), on the segment P%.0f to P%.0f.', ...
 	totalLength, halfwayXY(1), halfwayXY(2), segmentIndex, segmentIndex+1); ...
 	'Notice: halfway is by distance along the path, not the middle of the list of points.'; ...
 	['Press the ' char(215) ' button (or q) to end the demo; the arrow keys step back and forward through it.']}, ...
@@ -176,10 +181,10 @@ numPoints = size(pathXY,1);
 segmentIndex = sceneData.SegmentIndex;
 grid(demoAxes,'on');
 axis(demoAxes,'equal');
-xlim(demoAxes,[-1 9]);
-ylim(demoAxes,[-1 8]);
-xlabel(demoAxes,'x');
-ylabel(demoAxes,'y');
+xlim(demoAxes,[-2 8]);
+ylim(demoAxes,[-2 8]);
+xlabel(demoAxes,'X [m]');
+ylabel(demoAxes,'Y [m]');
 
 % Stage 2: the path and its point names
 if stage >= 2
@@ -191,28 +196,28 @@ end
 % Stage 3: the s value goes under each point's name, outside the corner
 if stage >= 3
 	for ith_point = 1:numPoints
-		set(pointLabels(ith_point), 'String', {sprintf('P%.0f', ith_point); sprintf('s = %.0f', sceneData.CumulativeDistance(ith_point))});
+		set(pointLabels(ith_point), 'String', {sprintf('P%.0f', ith_point); sprintf('s = %.0f m', sceneData.CumulativeDistance(ith_point))});
 	end
 end
 
 % Stage 4: the segment where s passes half the length
 if stage >= 4
 	plot(demoAxes, pathXY(segmentIndex:segmentIndex+1,1), pathXY(segmentIndex:segmentIndex+1,2), ...
-		'-', 'Color', [1 0.6 0], 'LineWidth', 6, 'DisplayName', sprintf('The segment where s = %.1f', sceneData.HalfDistance));
+		'-', 'Color', [1 0.6 0], 'LineWidth', 6, 'DisplayName', sprintf('The segment where s = %.1f m', sceneData.HalfDistance));
 end
 
 % Stage 6 (drawn before the star, so the star stays on top): the two halves
 if stage >= 6
 	plot(demoAxes, sceneData.FirstHalfXY(:,1), sceneData.FirstHalfXY(:,2), 'g-', 'LineWidth', 3, ...
-		'DisplayName', sprintf('First half: %.1f long', sceneData.FirstHalfLength));
+		'DisplayName', sprintf('First half: %.1f m long', sceneData.FirstHalfLength));
 	plot(demoAxes, sceneData.SecondHalfXY(:,1), sceneData.SecondHalfXY(:,2), 'm-', 'LineWidth', 3, ...
-		'DisplayName', sprintf('Second half: %.1f long', sceneData.SecondHalfLength));
+		'DisplayName', sprintf('Second half: %.1f m long', sceneData.SecondHalfLength));
 end
 
 % Stage 5: the halfway point
 if stage >= 5
 	plot(demoAxes, sceneData.HalfwayXY(1), sceneData.HalfwayXY(2), 'p', 'MarkerSize', 18, 'MarkerFaceColor', 'r', 'MarkerEdgeColor', 'k', ...
-		'DisplayName', sprintf('Halfway point (%.1f, %.1f)', sceneData.HalfwayXY(1), sceneData.HalfwayXY(2)));
+		'DisplayName', sprintf('Halfway point (%.1f m, %.1f m)', sceneData.HalfwayXY(1), sceneData.HalfwayXY(2)));
 end
 
 if stage >= 2

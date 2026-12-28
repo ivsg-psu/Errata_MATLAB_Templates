@@ -9,7 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.9 (2026-12-23)
-% IVSG template release: v1.10 (2026-12-24)
+% IVSG template release: v1.11 (2026-12-28)
 %
 % The purpose of the code is to show, in one small working repo, how every
 % IVSG MATLAB repo is laid out: this demo script (the only file a user runs
@@ -76,6 +76,11 @@
 %   % no longer fail by chance, room for a plot's own title in short
 %   % figures; see README.md, "Release notes", release
 %   % Templates_2026_12_24b
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Template v1.11 (demo script v2.2, test script v1.3): demos with solid
+%   % lines and units, a faster demo player, a place for deprecated code;
+%   % see README.md, "Release notes", release Templates_2026_12_28
 
 % TO-DO:
 %

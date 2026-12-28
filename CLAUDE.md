@@ -31,7 +31,7 @@ The IVSG template for MATLAB code repos, used by hundreds of other repos. It set
 - Release check (slow, every test script): `fcn_DebugTools_testRepoForRelease('_Templates_', 999999)` (the `if 1==0` block in the demo).
 
 ## Layout (only what differs from the profile's standard)
-- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_23c, copied in by the installer on 2026-12-24). Never edited here; the installer also copies itself in at each install.
+- `Installer/`: `fcn_DebugTools_autoInstallRepos.m`, a byte-for-byte copy from a DebugTools release (now DebugTools_2026_12_24, copied in by the installer on 2026-12-24). Never edited here; the installer also copies itself in at each install.
 - `DemoScripts/`: demo scripts (`script_demo_Templates_<topic>.m`), run by the demo's menu; no test pairs. Purpose and rules: `Documents/Documentation_Templates_DemoScripts.md`.
 - `dependencies.json` (root): the repo's direct dependencies; `[]` here, so since bootstrap v1.6 nothing is installed and there is no `Utilities/` (the release check installs DebugTools on demand). A repo with libraries: `Documents/Documentation_Templates_Dependencies.md`.
 - `Functions/fcn_Templates_demoPanels.m`, `_demoMenu.m`, `_demoIcon.m`: the demo navigator, menu and icons (template v1.6); copied into other repos renamed `fcn_<Repo>_...`. Rules: `Documents/Documentation_Templates_DemoScripts.md`; one `Documentation_Templates_DemoExplanation_<topic>.md` per demo.

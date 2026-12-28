@@ -20,7 +20,7 @@
 % This script was written on 2026_12_06 by S. Brennan
 % Questions or comments? sbrennan@psu.edu
 %
-% IVSG template: demo script v2.1 (2026-12-22)
+% IVSG template: demo script v2.2 (2026-12-28)
 
 % REVISION HISTORY:
 %
@@ -47,6 +47,11 @@
 % 2026_12_22 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - The narration's labels are the panel numbers ("Panel 3:"), as the
 %   % figure counts them, where "Step 1" was on panel 3 (Templates D034)
+%
+% 2026_12_28 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Solid lines only (the true signal is a wide light gray line, no longer
+%   % dashed), and a unit (V) on the signal's axis and on every number (the
+%   % kit's request W124; Templates W064, D043)
 
 % TO-DO:
 %
@@ -58,7 +63,7 @@
 secondsPerStep = 2;    % how long each step shows while playing
 secondsPerFrame = 0.25; % how long each frame of the sliding window shows
 windowSize = 7;        % points averaged in each window (odd, so it is centered)
-noiseSize = 0.3;       % standard deviation of the noise
+noiseSize = 0.3;       % standard deviation of the noise, in volts
 frameStride = 5;       % the sliding window moves this many samples per frame
 
 %% Check that this repo is set up
@@ -86,7 +91,7 @@ else
 end
 
 %% The work: every result the panels show, computed first
-% The true signal
+% The true signal, in volts (this example's choice: any unit works)
 timeValues = (0:0.1:10)';
 trueSignal = sin(timeValues);
 
@@ -132,15 +137,15 @@ drawStage = @(stage) @(demoAxes, stepIndex) fcn_INTERNAL_drawScene(demoAxes, sce
 panels = [ ...
 	fcn_INTERNAL_makePanel({'Panel 1 (goal): recover a signal from noisy measurements by averaging neighboring points'}, ...
 	1, secondsPerStep, drawStage(1)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 2 (setup): the true signal is sin(t), sampled every 0.1 s (%.0f samples)', numel(timeValues))}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 2 (setup): the true signal is sin(t), in volts, sampled every 0.1 s (%.0f samples)', numel(timeValues))}, ...
 	1, secondsPerStep, drawStage(2)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 3: each measurement is the true value plus random noise (standard deviation %.1f)', noiseSize)}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 3: each measurement is the true value plus random noise (standard deviation %.1f V)', noiseSize)}, ...
 	1, secondsPerStep, drawStage(3)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 4: the %.0f points around t = %.1f s average to %.2f (true value %.2f)', ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 4: the %.0f points around t = %.1f s average to %.2f V (true value %.2f V)', ...
 	windowSize, timeValues(centerIndex), windowAverage, trueSignal(centerIndex))}, 1, secondsPerStep, drawStage(4)); ...
 	fcn_INTERNAL_makePanel({'Panel 5: the same average, centered on every point in turn, gives the smoothed signal'}, ...
 	numel(frameCenters), secondsPerFrame, drawStage(5)); ...
-	fcn_INTERNAL_makePanel({sprintf('Panel 6: the error from the true signal drops from %.2f to %.2f', measuredError, smoothedError)}, ...
+	fcn_INTERNAL_makePanel({sprintf('Panel 6: the error from the true signal drops from %.2f V to %.2f V', measuredError, smoothedError)}, ...
 	1, secondsPerStep, drawStage(6)); ...
 	fcn_INTERNAL_makePanel({sprintf('Panel 7 (summary): a %.0f-point moving average cut the error about %.0f times.', ...
 	windowSize, measuredError/smoothedError); ...
@@ -185,12 +190,13 @@ halfWindow = (sceneData.WindowSize-1)/2;
 grid(demoAxes,'on');
 xlim(demoAxes,[0 10]);
 ylim(demoAxes,[-2 2]);
-xlabel(demoAxes,'time (s)');
-ylabel(demoAxes,'signal');
+xlabel(demoAxes,'Time [s]');
+ylabel(demoAxes,'Signal [V]');
 
 % Stage 2: the true signal
 if stage >= 2
-	plot(demoAxes, timeValues, sceneData.TrueSignal, '--', 'Color', [0.5 0.5 0.5], 'LineWidth', 2, ...
+	% A wide, light line, so the moving average stays readable on top of it
+	plot(demoAxes, timeValues, sceneData.TrueSignal, '-', 'Color', [0.7 0.7 0.7], 'LineWidth', 6, ...
 		'DisplayName', 'True signal, sin(t)');
 end
 
@@ -225,14 +231,14 @@ if stage >= 5
 		lastIndex = min(centerNow+halfWindow, numel(timeValues));
 		patch(demoAxes, timeValues([firstIndex lastIndex lastIndex firstIndex]), [-2 -2 2 2], [1 0.8 0.4], ...
 			'FaceAlpha', 0.3, 'EdgeColor', 'none', 'DisplayName', sprintf('The window of %.0f points', sceneData.WindowSize));
-		stepLines = {sprintf('Window centered at t = %.1f s: average %.2f', timeValues(centerNow), sceneData.SmoothedSignal(centerNow))};
+		stepLines = {sprintf('Window centered at t = %.1f s: average %.2f V', timeValues(centerNow), sceneData.SmoothedSignal(centerNow))};
 	end
 end
 
 % Stage 6: how much closer to the true signal
 if stage >= 6
-	text(demoAxes, 0.98, 0.97, {sprintf('RMS error, measured: %.2f', sceneData.MeasuredError); ...
-		sprintf('RMS error, smoothed: %.2f', sceneData.SmoothedError)}, 'Units', 'normalized', ...
+	text(demoAxes, 0.98, 0.97, {sprintf('RMS error, measured: %.2f V', sceneData.MeasuredError); ...
+		sprintf('RMS error, smoothed: %.2f V', sceneData.SmoothedError)}, 'Units', 'normalized', ...
 		'HorizontalAlignment', 'right', 'VerticalAlignment', 'top', 'BackgroundColor', 'w', 'EdgeColor', 'k');
 end
 
